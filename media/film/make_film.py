@@ -228,7 +228,7 @@ def timeline_short(numbers):
 
 
 def load_numbers():
-    p = ROOT / "site" / "data" / "site.json"
+    p = ROOT / "docs" / "data" / "site.json"
     n = dict(longest="283", gpu_w="450", gpu_rise="–", gpu_hot="–", heat_w="592", gpu_dp="–", gpu_die_w="390", steel_hot="–", fea_mpa="–", fea_sf="–")
     if p.exists():
         d = json.loads(p.read_text())

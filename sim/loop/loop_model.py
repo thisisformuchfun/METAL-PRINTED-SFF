@@ -119,10 +119,12 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
         Tm_in = T
         T += (load["cpu"] + load["vrm"] + load.get("aux", 0.0)) / C
         Tr_in = T
+        mids = []
         for _ in range(2):
             T -= eff * (T - a["ambient_c"])
+            mids.append(T)
         T += a["pump_heat_w"] * pump_speed ** 3 / C
-        return T, Tg_in, Tm_in, Tr_in
+        return T, Tg_in, Tm_in, Tr_in, mids
     lo, hi = a["ambient_c"], a["ambient_c"] + 120.0
     for _ in range(80):
         mid = 0.5 * (lo + hi)
@@ -131,7 +133,7 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
         else:
             hi = mid
     T0 = 0.5 * (lo + hi)
-    _, Tg_in, Tm_in, Tr_in = loop(T0)
+    _, Tg_in, Tm_in, Tr_in, (Tra_out, Trb_out) = loop(T0)
     Rg = g["R_k"] * q ** g["R_n"]
     Rc = m["R_k"] * q ** m["R_n"]
     p_die = load["gpu"] * g["die_share"]
@@ -139,6 +141,16 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
     gpu_hot = gpu_die + a["gpu_hotspot_k"]
     cpu_ihs = Tm_in + Rc * load["cpu"]
     cpu_tj = cpu_ihs + (a["cpu_tim_k_per_w"] + a["cpu_package_k_per_w"]) * load["cpu"]
+    # coolant temperature in each tube, in loop order (pump -> 4090 -> monoblock -> radiator A -> radiator B -> pump)
+    tubes = dict(T1_heart_gpu=Tg_in, T2_gpu_mono=Tm_in, T3_mono_radA=Tr_in, T4_radA_radB=Tra_out, T5_radB_heart=Trb_out)
+    # where the degrees go, from the room to each chip
+    budget = dict(
+        gpu=[["Room", a["ambient_c"]], ["Radiators", Tg_in - a["ambient_c"]], ["Cold plate", Rg * p_die],
+             ["Paste", a["gpu_tim_k_per_w"] * p_die], ["Hot-spot offset", a["gpu_hotspot_k"]]],
+        cpu=[["Room", a["ambient_c"]], ["Radiators", Tm_in - a["ambient_c"]], ["Cold plate", Rc * load["cpu"]],
+             ["Paste", a["cpu_tim_k_per_w"] * load["cpu"]], ["Inside the chip", a["cpu_package_k_per_w"] * load["cpu"]]])
+    parts_dp = dict(gpu_block=g["k"] * q ** g["n"], monoblock=m["k"] * q ** m["n"], radiators=2 * a["k_radiator"] * q ** 2,
+                    fittings=a["n_fittings"] * a["k_fittings"] * q ** 2, pump_top=a["k_heart"] * q ** 2)
     return dict(material=material, rpm=rpm, flow_lpm=round(q, 2), loop_dp_kpa=round(sys_dp(q), 1),
                 dp_gpu_kpa=round(g["k"] * q ** g["n"], 2), dp_mono_kpa=round(m["k"] * q ** m["n"], 2),
                 heat_w=round(p_tot, 0), coolant_gpu_in_c=round(Tg_in, 1), coolant_mono_in_c=round(Tm_in, 2),
@@ -146,7 +158,10 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
                 coolant_rise_k=round(Tr_in - Tg_in, 1), delta_coolant_ambient_k=round(Tr_in - a["ambient_c"], 1),
                 R_gpu_k_per_w=round(Rg, 4), R_cpu_k_per_w=round(Rc, 4),
                 gpu_die_c=round(gpu_die, 1), gpu_hotspot_c=round(gpu_hot, 1),
-                cpu_ihs_c=round(cpu_ihs, 1), cpu_tj_c=round(cpu_tj, 1))
+                cpu_ihs_c=round(cpu_ihs, 1), cpu_tj_c=round(cpu_tj, 1),
+                tubes_c={k: round(v, 2) for k, v in tubes.items()},
+                budget={k: [[n_, round(v, 2)] for n_, v in rows] for k, rows in budget.items()},
+                dp_parts_kpa={k: round(v, 2) for k, v in parts_dp.items()})
 
 
 def gather_blocks():
@@ -197,6 +212,14 @@ def main():
                 r["gpu_hotspot_band_c"] = [r_hi["gpu_hotspot_c"], r_lo["gpu_hotspot_c"]]
                 r["cpu_tj_band_c"] = [r_hi["cpu_tj_c"], r_lo["cpu_tj_c"]]
                 res["sweep"].append(r)
+    # pump curve against the system curve (aluminium blocks), for the operating-point chart
+    g, m = blocks["gpu_block"]["AlSi10Mg"], blocks["monoblock"]["AlSi10Mg"]
+    a = ASSUME
+    qs = [round(0.25 * i, 2) for i in range(1, 49)]
+    res["curves"] = dict(
+        q_lpm=qs, pump_kpa=[round(pump_dp(q), 2) for q in qs],
+        system_kpa=[round(g["k"] * q ** g["n"] + m["k"] * q ** m["n"] + 2 * a["k_radiator"] * q ** 2
+                          + a["n_fittings"] * a["k_fittings"] * q ** 2 + a["k_heart"] * q ** 2, 2) for q in qs])
     (OUTD / "loop").mkdir(parents=True, exist_ok=True)
     (OUTD / "loop" / "loop.json").write_text(json.dumps(res, indent=1))
     hdr = "material   load    rpm  L/min  dp_kPa  coolant_C  GPU_hot  CPU_Tj"

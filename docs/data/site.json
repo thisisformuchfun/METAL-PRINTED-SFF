@@ -1534,6 +1534,66 @@
      "gpu_hotspot_c": 73.1,
      "cpu_ihs_c": 52.5,
      "cpu_tj_c": 76.5,
+     "tubes_c": {
+      "T1_heart_gpu": 46.9,
+      "T2_gpu_mono": 47.94,
+      "T3_mono_radA": 48.2,
+      "T4_radA_radB": 47.52,
+      "T5_radB_heart": 46.86
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        21.9
+       ],
+       [
+        "Cold plate",
+        17.96
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        22.94
+       ],
+       [
+        "Cold plate",
+        4.59
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       69.4,
@@ -1563,6 +1623,66 @@
      "gpu_hotspot_c": 69.8,
      "cpu_ihs_c": 49.2,
      "cpu_tj_c": 73.2,
+     "tubes_c": {
+      "T1_heart_gpu": 43.55,
+      "T2_gpu_mono": 44.6,
+      "T3_mono_radA": 44.86,
+      "T4_radA_radB": 44.18,
+      "T5_radB_heart": 43.52
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        18.55
+       ],
+       [
+        "Cold plate",
+        17.96
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        19.6
+       ],
+       [
+        "Cold plate",
+        4.59
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       66.6,
@@ -1592,6 +1712,66 @@
      "gpu_hotspot_c": 67.4,
      "cpu_ihs_c": 46.8,
      "cpu_tj_c": 70.8,
+     "tubes_c": {
+      "T1_heart_gpu": 41.2,
+      "T2_gpu_mono": 42.24,
+      "T3_mono_radA": 42.5,
+      "T4_radA_radB": 41.82,
+      "T5_radB_heart": 41.16
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        16.2
+       ],
+       [
+        "Cold plate",
+        17.96
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        17.24
+       ],
+       [
+        "Cold plate",
+        4.59
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       64.6,
@@ -1621,6 +1801,66 @@
      "gpu_hotspot_c": 64.9,
      "cpu_ihs_c": 44.3,
      "cpu_tj_c": 68.3,
+     "tubes_c": {
+      "T1_heart_gpu": 38.7,
+      "T2_gpu_mono": 39.75,
+      "T3_mono_radA": 40.01,
+      "T4_radA_radB": 39.32,
+      "T5_radB_heart": 38.66
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        13.7
+       ],
+       [
+        "Cold plate",
+        17.96
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        14.75
+       ],
+       [
+        "Cold plate",
+        4.59
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       62.5,
@@ -1650,6 +1890,66 @@
      "gpu_hotspot_c": 63.2,
      "cpu_ihs_c": 42.6,
      "cpu_tj_c": 66.6,
+     "tubes_c": {
+      "T1_heart_gpu": 36.94,
+      "T2_gpu_mono": 37.99,
+      "T3_mono_radA": 38.24,
+      "T4_radA_radB": 37.56,
+      "T5_radB_heart": 36.9
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        11.94
+       ],
+       [
+        "Cold plate",
+        17.96
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        12.99
+       ],
+       [
+        "Cold plate",
+        4.59
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       61.1,
@@ -1679,6 +1979,66 @@
      "gpu_hotspot_c": 62.3,
      "cpu_ihs_c": 41.7,
      "cpu_tj_c": 65.7,
+     "tubes_c": {
+      "T1_heart_gpu": 36.02,
+      "T2_gpu_mono": 37.07,
+      "T3_mono_radA": 37.33,
+      "T4_radA_radB": 36.64,
+      "T5_radB_heart": 35.99
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        11.02
+       ],
+       [
+        "Cold plate",
+        17.96
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        12.07
+       ],
+       [
+        "Cold plate",
+        4.59
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       60.3,
@@ -1708,6 +2068,66 @@
      "gpu_hotspot_c": 83.1,
      "cpu_ihs_c": 61.4,
      "cpu_tj_c": 99.8,
+     "tubes_c": {
+      "T1_heart_gpu": 52.82,
+      "T2_gpu_mono": 54.06,
+      "T3_mono_radA": 54.49,
+      "T4_radA_radB": 53.62,
+      "T5_radB_heart": 52.78
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        27.82
+       ],
+       [
+        "Cold plate",
+        21.27
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        29.06
+       ],
+       [
+        "Cold plate",
+        7.34
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       78.4,
@@ -1737,6 +2157,66 @@
      "gpu_hotspot_c": 78.9,
      "cpu_ihs_c": 57.2,
      "cpu_tj_c": 95.6,
+     "tubes_c": {
+      "T1_heart_gpu": 48.57,
+      "T2_gpu_mono": 49.81,
+      "T3_mono_radA": 50.24,
+      "T4_radA_radB": 49.37,
+      "T5_radB_heart": 48.53
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        23.57
+       ],
+       [
+        "Cold plate",
+        21.27
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        24.81
+       ],
+       [
+        "Cold plate",
+        7.34
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       74.8,
@@ -1766,6 +2246,66 @@
      "gpu_hotspot_c": 75.9,
      "cpu_ihs_c": 54.2,
      "cpu_tj_c": 92.6,
+     "tubes_c": {
+      "T1_heart_gpu": 45.58,
+      "T2_gpu_mono": 46.82,
+      "T3_mono_radA": 47.24,
+      "T4_radA_radB": 46.37,
+      "T5_radB_heart": 45.54
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        20.58
+       ],
+       [
+        "Cold plate",
+        21.27
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        21.82
+       ],
+       [
+        "Cold plate",
+        7.34
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       72.3,
@@ -1795,6 +2335,66 @@
      "gpu_hotspot_c": 72.7,
      "cpu_ihs_c": 51.0,
      "cpu_tj_c": 89.4,
+     "tubes_c": {
+      "T1_heart_gpu": 42.4,
+      "T2_gpu_mono": 43.65,
+      "T3_mono_radA": 44.07,
+      "T4_radA_radB": 43.2,
+      "T5_radB_heart": 42.37
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        17.4
+       ],
+       [
+        "Cold plate",
+        21.27
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        18.65
+       ],
+       [
+        "Cold plate",
+        7.34
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       69.7,
@@ -1824,6 +2424,66 @@
      "gpu_hotspot_c": 70.5,
      "cpu_ihs_c": 48.8,
      "cpu_tj_c": 87.2,
+     "tubes_c": {
+      "T1_heart_gpu": 40.17,
+      "T2_gpu_mono": 41.41,
+      "T3_mono_radA": 41.83,
+      "T4_radA_radB": 40.96,
+      "T5_radB_heart": 40.13
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        15.17
+       ],
+       [
+        "Cold plate",
+        21.27
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        16.41
+       ],
+       [
+        "Cold plate",
+        7.34
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       67.8,
@@ -1853,6 +2513,66 @@
      "gpu_hotspot_c": 69.3,
      "cpu_ihs_c": 47.6,
      "cpu_tj_c": 86.0,
+     "tubes_c": {
+      "T1_heart_gpu": 39.0,
+      "T2_gpu_mono": 40.24,
+      "T3_mono_radA": 40.67,
+      "T4_radA_radB": 39.79,
+      "T5_radB_heart": 38.96
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        14.0
+       ],
+       [
+        "Cold plate",
+        21.27
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        15.24
+       ],
+       [
+        "Cold plate",
+        7.34
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       66.9,
@@ -1882,6 +2602,66 @@
      "gpu_hotspot_c": 144.5,
      "cpu_ihs_c": 70.5,
      "cpu_tj_c": 94.5,
+     "tubes_c": {
+      "T1_heart_gpu": 46.9,
+      "T2_gpu_mono": 47.94,
+      "T3_mono_radA": 48.2,
+      "T4_radA_radB": 47.52,
+      "T5_radB_heart": 46.86
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        21.9
+       ],
+       [
+        "Cold plate",
+        89.38
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        22.94
+       ],
+       [
+        "Cold plate",
+        22.54
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       140.8,
@@ -1911,6 +2691,66 @@
      "gpu_hotspot_c": 141.2,
      "cpu_ihs_c": 67.1,
      "cpu_tj_c": 91.1,
+     "tubes_c": {
+      "T1_heart_gpu": 43.55,
+      "T2_gpu_mono": 44.6,
+      "T3_mono_radA": 44.86,
+      "T4_radA_radB": 44.18,
+      "T5_radB_heart": 43.52
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        18.55
+       ],
+       [
+        "Cold plate",
+        89.38
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        19.6
+       ],
+       [
+        "Cold plate",
+        22.54
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       138.0,
@@ -1940,6 +2780,66 @@
      "gpu_hotspot_c": 138.8,
      "cpu_ihs_c": 64.8,
      "cpu_tj_c": 88.8,
+     "tubes_c": {
+      "T1_heart_gpu": 41.2,
+      "T2_gpu_mono": 42.24,
+      "T3_mono_radA": 42.5,
+      "T4_radA_radB": 41.82,
+      "T5_radB_heart": 41.16
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        16.2
+       ],
+       [
+        "Cold plate",
+        89.38
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        17.24
+       ],
+       [
+        "Cold plate",
+        22.54
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       136.0,
@@ -1969,6 +2869,66 @@
      "gpu_hotspot_c": 136.3,
      "cpu_ihs_c": 62.3,
      "cpu_tj_c": 86.3,
+     "tubes_c": {
+      "T1_heart_gpu": 38.7,
+      "T2_gpu_mono": 39.75,
+      "T3_mono_radA": 40.01,
+      "T4_radA_radB": 39.32,
+      "T5_radB_heart": 38.66
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        13.7
+       ],
+       [
+        "Cold plate",
+        89.38
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        14.75
+       ],
+       [
+        "Cold plate",
+        22.54
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       134.0,
@@ -1998,6 +2958,66 @@
      "gpu_hotspot_c": 134.6,
      "cpu_ihs_c": 60.5,
      "cpu_tj_c": 84.5,
+     "tubes_c": {
+      "T1_heart_gpu": 36.94,
+      "T2_gpu_mono": 37.99,
+      "T3_mono_radA": 38.24,
+      "T4_radA_radB": 37.56,
+      "T5_radB_heart": 36.9
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        11.94
+       ],
+       [
+        "Cold plate",
+        89.38
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        12.99
+       ],
+       [
+        "Cold plate",
+        22.54
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       132.5,
@@ -2027,6 +3047,66 @@
      "gpu_hotspot_c": 133.7,
      "cpu_ihs_c": 59.6,
      "cpu_tj_c": 83.6,
+     "tubes_c": {
+      "T1_heart_gpu": 36.02,
+      "T2_gpu_mono": 37.07,
+      "T3_mono_radA": 37.33,
+      "T4_radA_radB": 36.64,
+      "T5_radB_heart": 35.99
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        11.02
+       ],
+       [
+        "Cold plate",
+        89.38
+       ],
+       [
+        "Paste",
+        4.26
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        12.07
+       ],
+       [
+        "Cold plate",
+        22.54
+       ],
+       [
+        "Paste",
+        1.5
+       ],
+       [
+        "Inside the chip",
+        22.5
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "gaming",
      "gpu_hotspot_band_c": [
       131.7,
@@ -2056,6 +3136,66 @@
      "gpu_hotspot_c": 167.7,
      "cpu_ihs_c": 90.1,
      "cpu_tj_c": 128.5,
+     "tubes_c": {
+      "T1_heart_gpu": 52.82,
+      "T2_gpu_mono": 54.06,
+      "T3_mono_radA": 54.49,
+      "T4_radA_radB": 53.62,
+      "T5_radB_heart": 52.78
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        27.82
+       ],
+       [
+        "Cold plate",
+        105.85
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        29.06
+       ],
+       [
+        "Cold plate",
+        36.06
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       162.9,
@@ -2085,6 +3225,66 @@
      "gpu_hotspot_c": 163.5,
      "cpu_ihs_c": 85.9,
      "cpu_tj_c": 124.3,
+     "tubes_c": {
+      "T1_heart_gpu": 48.57,
+      "T2_gpu_mono": 49.81,
+      "T3_mono_radA": 50.24,
+      "T4_radA_radB": 49.37,
+      "T5_radB_heart": 48.53
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        23.57
+       ],
+       [
+        "Cold plate",
+        105.85
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        24.81
+       ],
+       [
+        "Cold plate",
+        36.06
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       159.4,
@@ -2114,6 +3314,66 @@
      "gpu_hotspot_c": 160.5,
      "cpu_ihs_c": 82.9,
      "cpu_tj_c": 121.3,
+     "tubes_c": {
+      "T1_heart_gpu": 45.58,
+      "T2_gpu_mono": 46.82,
+      "T3_mono_radA": 47.24,
+      "T4_radA_radB": 46.37,
+      "T5_radB_heart": 45.54
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        20.58
+       ],
+       [
+        "Cold plate",
+        105.85
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        21.82
+       ],
+       [
+        "Cold plate",
+        36.06
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       156.9,
@@ -2143,6 +3403,66 @@
      "gpu_hotspot_c": 157.3,
      "cpu_ihs_c": 79.7,
      "cpu_tj_c": 118.1,
+     "tubes_c": {
+      "T1_heart_gpu": 42.4,
+      "T2_gpu_mono": 43.65,
+      "T3_mono_radA": 44.07,
+      "T4_radA_radB": 43.2,
+      "T5_radB_heart": 42.37
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        17.4
+       ],
+       [
+        "Cold plate",
+        105.85
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        18.65
+       ],
+       [
+        "Cold plate",
+        36.06
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       154.3,
@@ -2172,6 +3492,66 @@
      "gpu_hotspot_c": 155.1,
      "cpu_ihs_c": 77.5,
      "cpu_tj_c": 115.9,
+     "tubes_c": {
+      "T1_heart_gpu": 40.17,
+      "T2_gpu_mono": 41.41,
+      "T3_mono_radA": 41.83,
+      "T4_radA_radB": 40.96,
+      "T5_radB_heart": 40.13
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        15.17
+       ],
+       [
+        "Cold plate",
+        105.85
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        16.41
+       ],
+       [
+        "Cold plate",
+        36.06
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       152.4,
@@ -2201,6 +3581,66 @@
      "gpu_hotspot_c": 153.9,
      "cpu_ihs_c": 76.3,
      "cpu_tj_c": 114.7,
+     "tubes_c": {
+      "T1_heart_gpu": 39.0,
+      "T2_gpu_mono": 40.24,
+      "T3_mono_radA": 40.67,
+      "T4_radA_radB": 39.79,
+      "T5_radB_heart": 38.96
+     },
+     "budget": {
+      "gpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        14.0
+       ],
+       [
+        "Cold plate",
+        105.85
+       ],
+       [
+        "Paste",
+        5.05
+       ],
+       [
+        "Hot-spot offset",
+        4.0
+       ]
+      ],
+      "cpu": [
+       [
+        "Room",
+        25.0
+       ],
+       [
+        "Radiators",
+        15.24
+       ],
+       [
+        "Cold plate",
+        36.06
+       ],
+       [
+        "Paste",
+        2.4
+       ],
+       [
+        "Inside the chip",
+        36.0
+       ]
+      ]
+     },
+     "dp_parts_kpa": {
+      "gpu_block": 16.7,
+      "monoblock": 16.91,
+      "radiators": 4.83,
+      "fittings": 2.11,
+      "pump_top": 1.32
+     },
      "load": "full",
      "gpu_hotspot_band_c": [
       151.4,
@@ -2211,7 +3651,159 @@
       118.4
      ]
     }
-   ]
+   ],
+   "curves": {
+    "q_lpm": [
+     0.25,
+     0.5,
+     0.75,
+     1.0,
+     1.25,
+     1.5,
+     1.75,
+     2.0,
+     2.25,
+     2.5,
+     2.75,
+     3.0,
+     3.25,
+     3.5,
+     3.75,
+     4.0,
+     4.25,
+     4.5,
+     4.75,
+     5.0,
+     5.25,
+     5.5,
+     5.75,
+     6.0,
+     6.25,
+     6.5,
+     6.75,
+     7.0,
+     7.25,
+     7.5,
+     7.75,
+     8.0,
+     8.25,
+     8.5,
+     8.75,
+     9.0,
+     9.25,
+     9.5,
+     9.75,
+     10.0,
+     10.25,
+     10.5,
+     10.75,
+     11.0,
+     11.25,
+     11.5,
+     11.75,
+     12.0
+    ],
+    "pump_kpa": [
+     52.72,
+     52.57,
+     52.36,
+     52.1,
+     51.81,
+     51.47,
+     51.1,
+     50.7,
+     50.26,
+     49.79,
+     49.3,
+     48.78,
+     48.23,
+     47.65,
+     47.05,
+     46.43,
+     45.78,
+     45.11,
+     44.41,
+     43.69,
+     42.95,
+     42.19,
+     41.41,
+     40.61,
+     39.79,
+     38.94,
+     38.08,
+     37.2,
+     36.3,
+     35.38,
+     34.44,
+     33.49,
+     32.51,
+     31.52,
+     30.51,
+     29.48,
+     28.44,
+     27.37,
+     26.3,
+     25.2,
+     24.09,
+     22.96,
+     21.81,
+     20.65,
+     19.48,
+     18.28,
+     17.08,
+     15.85
+    ],
+    "system_kpa": [
+     0.11,
+     0.41,
+     0.89,
+     1.55,
+     2.37,
+     3.36,
+     4.51,
+     5.83,
+     7.3,
+     8.93,
+     10.71,
+     12.65,
+     14.74,
+     16.99,
+     19.39,
+     21.93,
+     24.63,
+     27.48,
+     30.48,
+     33.62,
+     36.91,
+     40.35,
+     43.93,
+     47.66,
+     51.54,
+     55.55,
+     59.72,
+     64.02,
+     68.47,
+     73.06,
+     77.8,
+     82.68,
+     87.69,
+     92.85,
+     98.15,
+     103.59,
+     109.18,
+     114.9,
+     120.76,
+     126.76,
+     132.9,
+     139.18,
+     145.59,
+     152.15,
+     158.84,
+     165.67,
+     172.64,
+     179.74
+    ]
+   }
   },
   "m2_sink": {
    "power_w": {

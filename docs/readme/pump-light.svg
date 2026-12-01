@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 452" width="860" height="452" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Pump curve against loop resistance, and where the pressure drop goes</title>
+<desc>The pump curve and the loop's resistance curve cross at 5.6 litres per minute and 42 kilopascals. Of that drop: gpu block 16.7, monoblock 16.9, radiators 4.8, fittings 2.1, pump top 1.3 kPa.</desc>
+<rect x="0.5" y="0.5" width="859" height="451" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="24.0" y="32.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">Where the loop settles</text>
+<text x="24.0" y="51.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">A DDC-class pump against the resistance of the whole loop (aluminium blocks).</text>
+<line x1="24" y1="72" x2="40" y2="72" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<text x="46.0" y="76.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Pump</text>
+<line x1="91.6" y1="72" x2="107.6" y2="72" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<text x="113.6" y="76.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Loop resistance</text>
+<line x1="56.0" y1="318.0" x2="710.0" y2="318.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48.0" y="322.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">0</text>
+<line x1="56.0" y1="244.0" x2="710.0" y2="244.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48.0" y="248.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">20</text>
+<line x1="56.0" y1="170.0" x2="710.0" y2="170.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48.0" y="174.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">40</text>
+<line x1="56.0" y1="96.0" x2="710.0" y2="96.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48.0" y="100.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">60</text>
+<text x="56.0" y="336.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">0</text>
+<text x="219.5" y="336.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">3</text>
+<text x="383.0" y="336.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">6</text>
+<text x="546.5" y="336.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">9</text>
+<text x="710.0" y="336.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">12</text>
+<line x1="56.0" y1="318.0" x2="710.0" y2="318.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="22.0" y="88.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">kPa</text>
+<text x="710.0" y="354.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="400">flow, L/min</text>
+<polyline points="69.6,122.9 83.2,123.5 96.9,124.3 110.5,125.2 124.1,126.3 137.8,127.6 151.4,128.9 165.0,130.4 178.6,132.0 192.2,133.8 205.9,135.6 219.5,137.5 233.1,139.5 246.8,141.7 260.4,143.9 274.0,146.2 287.6,148.6 301.2,151.1 314.9,153.7 328.5,156.3 342.1,159.1 355.8,161.9 369.4,164.8 383.0,167.7 396.6,170.8 410.2,173.9 423.9,177.1 437.5,180.4 451.1,183.7 464.8,187.1 478.4,190.6 492.0,194.1 505.6,197.7 519.2,201.4 532.9,205.1 546.5,208.9 560.1,212.8 573.8,216.7 587.4,220.7 601.0,224.8 614.6,228.9 628.2,233.0 641.9,237.3 655.5,241.6 669.1,245.9 682.8,250.4 696.4,254.8 710.0,259.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="69.6,317.6 83.2,316.5 96.9,314.7 110.5,312.3 124.1,309.2 137.8,305.6 151.4,301.3 165.0,296.4 178.6,291.0 192.2,285.0 205.9,278.4 219.5,271.2 233.1,263.5 246.8,255.1 260.4,246.3 274.0,236.9 287.6,226.9 301.2,216.3 314.9,205.2 328.5,193.6 342.1,181.4 355.8,168.7 369.4,155.5 383.0,141.7 396.6,127.3 410.2,112.5 423.9,97.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="718.0" y="263.4" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Pump</text>
+<text x="431.9" y="101.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Loop resistance</text>
+<line x1="361.7" y1="163.0" x2="361.7" y2="318.0" stroke="#59636e" stroke-width="1"/>
+<circle cx="361.7" cy="163.0" r="5.5" fill="#1f2328" stroke="#ffffff" stroke-width="2"/>
+<text x="375.7" y="143.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">5.6 L/min at 42 kPa</text>
+<text x="24.0" y="372.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Where the 42 kPa goes</text>
+<rect x="24.0" y="384.0" width="323.9" height="28.0" fill="#257de0" rx="4"/>
+<text x="33.0" y="403.0" font-size="12" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">40%</text>
+<rect x="349.9" y="384.0" width="325.9" height="28.0" fill="#f47230" rx="4"/>
+<text x="356.9" y="403.0" font-size="12" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">40%</text>
+<rect x="677.8" y="384.0" width="91.7" height="28.0" fill="#00b894" rx="4"/>
+<text x="684.8" y="403.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">12%</text>
+<rect x="771.5" y="384.0" width="38.9" height="28.0" fill="#f2a600" rx="4"/>
+<text x="778.5" y="403.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">5%</text>
+<rect x="812.4" y="384.0" width="23.6" height="28.0" fill="#ee7fac" rx="4"/>
+<rect x="24.0" y="425.0" width="10.0" height="10.0" fill="#257de0" rx="2"/>
+<text x="39.0" y="434.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">4090 block 16.7</text>
+<rect x="144.4" y="425.0" width="10.0" height="10.0" fill="#f47230" rx="2"/>
+<text x="159.4" y="434.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">CPU + VRM block 16.9</text>
+<rect x="297.8" y="425.0" width="10.0" height="10.0" fill="#00b894" rx="2"/>
+<text x="312.8" y="434.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Two radiators 4.8</text>
+<rect x="432.4" y="425.0" width="10.0" height="10.0" fill="#f2a600" rx="2"/>
+<text x="447.4" y="434.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Tubes and fittings 2.1</text>
+<rect x="593.8" y="425.0" width="10.0" height="10.0" fill="#ee7fac" rx="2"/>
+<text x="608.8" y="434.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Pump top 1.3</text>
+</svg>
