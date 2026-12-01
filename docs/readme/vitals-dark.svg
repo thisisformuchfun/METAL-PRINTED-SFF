@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 112" width="860" height="112" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Headline numbers</title>
+<desc>Envelope: 300 × 305 × 376 (mm, width × depth × height); Printed steel: 2.31 kg (five frame segments, 316L); 4090 hot spot: 73 °C (full load; 65 °C when gaming); All nine prints: $865–1,278 (JLC3DP to PCBWay quotes).</desc>
+<rect x="0.5" y="0.5" width="859" height="111" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="23.0" y="34.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Envelope</text>
+<text x="23.0" y="68.0" font-size="21" fill="#f0f6fc" text-anchor="start" font-weight="600">300 × 305 × 376</text>
+<text x="23.0" y="90.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">mm, width × depth × height</text>
+<line x1="215.5" y1="18.0" x2="215.5" y2="94.0" stroke="#30363d" stroke-width="1"/>
+<text x="237.5" y="34.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Printed steel</text>
+<text x="237.5" y="68.0" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="600">2.31 kg</text>
+<text x="237.5" y="90.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">five frame segments, 316L</text>
+<line x1="430.0" y1="18.0" x2="430.0" y2="94.0" stroke="#30363d" stroke-width="1"/>
+<text x="452.0" y="34.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">4090 hot spot</text>
+<text x="452.0" y="68.0" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="600">73 °C</text>
+<text x="452.0" y="90.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">full load; 65 °C when gaming</text>
+<line x1="644.5" y1="18.0" x2="644.5" y2="94.0" stroke="#30363d" stroke-width="1"/>
+<text x="666.5" y="34.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">All nine prints</text>
+<text x="666.5" y="68.0" font-size="24" fill="#f0f6fc" text-anchor="start" font-weight="600">$865–1,278</text>
+<text x="666.5" y="90.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">JLC3DP to PCBWay quotes</text>
+</svg>

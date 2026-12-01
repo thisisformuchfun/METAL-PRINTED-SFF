@@ -23,7 +23,7 @@ from design import params as P
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTD = ROOT / "sim" / "out"
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 BUILD = ROOT / "build"
 
 BG = "#0a1016"
@@ -333,6 +333,33 @@ def pack_lines(lines):
 
 
 # ----------------------------------------------------------------------------
+def theatre_data():
+    """Everything the 3-D theatre needs besides the models: the explode table, the tube centre-lines
+    (from render/dump_loop_paths.py) and a few anchors for the labels, all in WORLD mm."""
+    data = dict(explode=json.loads((ROOT / "design" / "explode.json").read_text()), tubes={}, ports={}, anchors={})
+    lp = BUILD / "loop_paths.json"
+    if lp.exists():
+        d = json.loads(lp.read_text())
+        data["tubes"], data["ports"] = d["tubes"], d["ports"]
+    gw = lambda x, y, z: [round(float(v), 2) for v in P.gpu_to_world(x, y, z)]
+    cx, cy = GB.CX, GB.CY
+    data["anchors"]["inside"] = [
+        dict(key="inlet", at=gw(cx, cy, GB.Z_BOSS - 1.0), label="Inlet", note="G1/4, straight over the die"),
+        dict(key="nozzle", at=gw(cx, cy, GB.Z_CORE1 + 0.5), label="Slot nozzle", note="4 x 24 mm jet onto the die"),
+        dict(key="core", at=gw(cx + 26.0, cy, GB.Z_FLOOR + 3.2), label="Gyroid core", note="5 mm cells, 0.85 mm walls"),
+        dict(key="divider", at=gw(cx - 20.0, cy, GB.Z_CORE1 + 0.5), label="Divider", note="core below, gallery above"),
+        dict(key="gallery", at=gw(cx + 38.0, cy, GB.Z_DIV1 + 2.5), label="Gallery", note="8 mm cells, return path"),
+        dict(key="outlet", at=gw(GB.B["outlet"][0], cy, GB.Z_BOSS - 1.0), label="Outlet", note="back to the loop"),
+        dict(key="die", at=gw(cx, cy, GB.Z_UNDER - 0.4), label="Die pad", note="390 W through 6 cm2"),
+    ]
+    data["anchors"]["gpu_block_centre"] = gw(cx, cy, GB.Z_CORE1)
+    fr = P.layout()["frames"]
+    data["show"] = fr["show"]
+    data["gpu"] = dict(origin_show=fr["gpu"]["origin_show"], cy=cy)
+    (SITE / "data" / "theatre.json").write_text(json.dumps(data))
+    return data
+
+
 def main():
     (SITE / "sim").mkdir(parents=True, exist_ok=True)
     (SITE / "data").mkdir(parents=True, exist_ok=True)
@@ -364,6 +391,7 @@ def main():
         flows["mono"] = pack_lines(streamlines(ref_m, "board", n=110))
     fig_cell(out)
     fig_fea(out)
+    theatre_data()
     (SITE / "data" / "flow.json").write_text(json.dumps(flows))
     (SITE / "data" / "site.json").write_text(json.dumps(site, indent=1))
     print("site assets written:", sorted(p.name for p in out.glob("*.png")), {k: len(v["counts"]) for k, v in flows.items()})

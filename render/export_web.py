@@ -4,7 +4,7 @@
 
 Writes build/web_parts_raw.glb (printed parts + loop, with simulated-temperature vertex colours on the
 two cold plates) and build/web_host_raw.glb (off-the-shelf hardware). gltfpack then compresses them into
-site/model/ (see tools/build_site.sh).
+docs/model/ (see tools/build_site.sh).
 """
 import pathlib
 import re

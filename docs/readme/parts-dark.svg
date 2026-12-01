@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 396" width="860" height="396" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Mass and print price of the nine printed parts</title>
+<desc>For each part: mass in grams, and the price range from JLC3DP to PCBWay. Organ I · 4090 block: 491 g, $195 to $276; Organ II · CPU + VRM block: 212 g, $84 to $119; Organ III · pump top: 156 g, $62 to $88; Organ IV · M.2 sink: 33 g, $13 to $18; Pelvis: 839 g, $185 to $282; Lumbar: 317 g, $70 to $107; Thoracic: 363 g, $80 to $122; Dorsal: 523 g, $115 to $176; Cervical: 272 g, $60 to $92.</desc>
+<rect x="0.5" y="0.5" width="859" height="395" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="24.0" y="32.0" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="600">Nine prints</text>
+<text x="24.0" y="51.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Mass, and the two automated quotes (JLC3DP to PCBWay). All nine: 3.21 kg, $865 to $1,278.</text>
+<rect x="24.0" y="69.0" width="10.0" height="10.0" fill="#e76624" rx="2"/>
+<text x="39.0" y="78.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">AlSi10Mg aluminium</text>
+<rect x="161.2" y="69.0" width="10.0" height="10.0" fill="#338ced" rx="2"/>
+<text x="176.2" y="78.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">316L steel</text>
+<text x="218.0" y="98.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">Mass, g</text>
+<text x="560.0" y="98.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400">Print price, US$</text>
+<line x1="218.0" y1="108.0" x2="218.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="218.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">0</text>
+<line x1="298.0" y1="108.0" x2="298.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="298.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">300</text>
+<line x1="378.0" y1="108.0" x2="378.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="378.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">600</text>
+<line x1="458.0" y1="108.0" x2="458.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="458.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">900</text>
+<line x1="560.0" y1="108.0" x2="560.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="560.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">0</text>
+<line x1="634.0" y1="108.0" x2="634.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="634.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">100</text>
+<line x1="708.0" y1="108.0" x2="708.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="708.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">200</text>
+<line x1="782.0" y1="108.0" x2="782.0" y2="360.0" stroke="#21262d" stroke-width="1"/>
+<text x="782.0" y="376.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">300</text>
+<text x="24.0" y="126.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Organ I · 4090 block</text>
+<path d="M218.0,115.0 h127.0 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-127.0 z" fill="#e76624"/>
+<text x="355.0" y="126.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">491</text>
+<line x1="704.3" y1="122.0" x2="764.2" y2="122.0" stroke="#e76624" stroke-width="2"/>
+<circle cx="704.3" cy="122.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="764.2" cy="122.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="773.2" y="126.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$195–276</text>
+<text x="24.0" y="154.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Organ II · CPU + VRM block</text>
+<path d="M218.0,143.0 h52.6 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-52.6 z" fill="#e76624"/>
+<text x="280.6" y="154.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">212</text>
+<line x1="622.4" y1="150.0" x2="648.3" y2="150.0" stroke="#e76624" stroke-width="2"/>
+<circle cx="622.4" cy="150.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="648.3" cy="150.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="657.3" y="154.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$84–119</text>
+<text x="24.0" y="182.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Organ III · pump top</text>
+<path d="M218.0,171.0 h37.5 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-37.5 z" fill="#e76624"/>
+<text x="265.5" y="182.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">156</text>
+<line x1="605.8" y1="178.0" x2="624.8" y2="178.0" stroke="#e76624" stroke-width="2"/>
+<circle cx="605.8" cy="178.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="624.8" cy="178.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="633.8" y="182.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$62–88</text>
+<text x="24.0" y="210.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Organ IV · M.2 sink</text>
+<path d="M218.0,199.0 h4.7 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-4.7 z" fill="#e76624"/>
+<text x="232.7" y="210.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">33</text>
+<line x1="569.6" y1="206.0" x2="573.6" y2="206.0" stroke="#e76624" stroke-width="2"/>
+<circle cx="569.6" cy="206.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="573.6" cy="206.0" r="4" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="582.6" y="210.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$13–18</text>
+<text x="24.0" y="238.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Pelvis</text>
+<path d="M218.0,227.0 h219.7 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-219.7 z" fill="#338ced"/>
+<text x="447.7" y="238.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">839</text>
+<line x1="696.9" y1="234.0" x2="768.5" y2="234.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="696.9" cy="234.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="768.5" cy="234.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="777.5" y="238.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$185–282</text>
+<text x="24.0" y="266.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Lumbar</text>
+<path d="M218.0,255.0 h80.6 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-80.6 z" fill="#338ced"/>
+<text x="308.6" y="266.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">317</text>
+<line x1="611.8" y1="262.0" x2="638.9" y2="262.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="611.8" cy="262.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="638.9" cy="262.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="647.9" y="266.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$70–107</text>
+<text x="24.0" y="294.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Thoracic</text>
+<path d="M218.0,283.0 h92.7 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-92.7 z" fill="#338ced"/>
+<text x="320.7" y="294.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">363</text>
+<line x1="619.2" y1="290.0" x2="650.1" y2="290.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="619.2" cy="290.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="650.1" cy="290.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="659.1" y="294.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$80–122</text>
+<text x="24.0" y="322.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Dorsal</text>
+<path d="M218.0,311.0 h135.5 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-135.5 z" fill="#338ced"/>
+<text x="363.5" y="322.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">523</text>
+<line x1="645.4" y1="318.0" x2="690.0" y2="318.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="645.4" cy="318.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="690.0" cy="318.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="699.0" y="322.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$115–176</text>
+<text x="24.0" y="350.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Cervical</text>
+<path d="M218.0,339.0 h68.7 a4,4 0 0 1 4,4 v6.0 a4,4 0 0 1 -4,4 h-68.7 z" fill="#338ced"/>
+<text x="296.7" y="350.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">272</text>
+<line x1="604.5" y1="346.0" x2="627.7" y2="346.0" stroke="#338ced" stroke-width="2"/>
+<circle cx="604.5" cy="346.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="627.7" cy="346.0" r="4" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="636.7" y="350.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">$60–92</text>
+<line x1="218.0" y1="108.0" x2="218.0" y2="360.0" stroke="#3d444d" stroke-width="1"/>
+</svg>

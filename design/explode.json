@@ -1,0 +1,166 @@
+{
+ "note": "Exploded view. Offsets at full explosion in mm, as sums of world axes (x right, y back, z up) and the show-plane axes (en = off the plane toward the viewer, es = up the slope). First matching prefix wins. Every part also rises by 'lift' unless it says nolift (the pelvis stays on the table). Used by render/exploded.py and by the web theatre.",
+ "basis": {
+  "en": [
+   0.0,
+   -0.9063,
+   0.4226
+  ],
+  "es": [
+   0.0,
+   0.4226,
+   0.9063
+  ]
+ },
+ "lift": 140,
+ "parts": [
+  {
+   "match": "frame_pelvis",
+   "label": "pelvis",
+   "nolift": true
+  },
+  {
+   "match": "psu_atx",
+   "x": -290,
+   "z": 0,
+   "nolift": true
+  },
+  {
+   "match": "cable_",
+   "fade": true
+  },
+  {
+   "match": "riser",
+   "en": 48,
+   "es": -28
+  },
+  {
+   "match": "frame_lumbar",
+   "es": -28
+  },
+  {
+   "match": "frame_thoracic",
+   "es": 28
+  },
+  {
+   "match": "gpu_4090",
+   "en": 105,
+   "es": -28
+  },
+  {
+   "match": "itx_board",
+   "en": 105,
+   "es": 28
+  },
+  {
+   "match": "gpu_block",
+   "en": 235,
+   "es": -28
+  },
+  {
+   "match": "m2_sink",
+   "en": 190,
+   "es": 28
+  },
+  {
+   "match": "monoblock",
+   "en": 255,
+   "es": 28
+  },
+  {
+   "match": "scr_m2",
+   "en": 232,
+   "es": 28
+  },
+  {
+   "match": "scr_",
+   "en": 300,
+   "es": 28
+  },
+  {
+   "match": "ddc_pump",
+   "en": 105,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "heart",
+   "en": 215,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "fit_heart_fill",
+   "en": 250,
+   "es": 60,
+   "x": 85
+  },
+  {
+   "match": "fit_heart_in",
+   "en": 160,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "fit_heart_out",
+   "en": 265,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "fit_mono_",
+   "en": 305,
+   "es": 28
+  },
+  {
+   "match": "fit_gpu_",
+   "en": 285,
+   "es": -28
+  },
+  {
+   "match": "T1_",
+   "en": 350
+  },
+  {
+   "match": "T2_",
+   "en": 350
+  },
+  {
+   "match": "T3_",
+   "en": 205,
+   "z": 55
+  },
+  {
+   "match": "T5_",
+   "x": 190,
+   "en": 40
+  },
+  {
+   "match": "fan_120",
+   "y": 85
+  },
+  {
+   "match": "radiator_240",
+   "y": 190
+  },
+  {
+   "match": "fit_rad",
+   "y": 190
+  },
+  {
+   "match": "T4_",
+   "y": 190,
+   "x": 70
+  },
+  {
+   "match": "frame_dorsal",
+   "y": 335,
+   "z": -20
+  },
+  {
+   "match": "frame_cervical",
+   "y": 335,
+   "z": 65
+  }
+ ]
+}

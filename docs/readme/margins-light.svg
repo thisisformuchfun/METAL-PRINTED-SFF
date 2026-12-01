@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Margins: each quantity against its limit</title>
+<desc>RTX 4090 hot spot: 72.7 of 88 °C; CPU junction: 89.4 of 89 °C; Frame stress: 27.2 of 400 MPa; Longest printed part: 282.5 of 300 mm.</desc>
+<rect x="0.5" y="0.5" width="859" height="279" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="24.0" y="32.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">How close to the limits</text>
+<text x="24.0" y="51.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Each bar runs to its own limit. Blue has room, amber is close, red is at or past it.</text>
+<text x="24.0" y="88.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">RTX 4090 hot spot</text>
+<text x="24.0" y="104.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">full load, 1500 rpm</text>
+<rect x="262.0" y="84.0" width="330.0" height="8.0" fill="#cce3fd" rx="4"/>
+<rect x="262.0" y="84.0" width="272.6" height="8.0" fill="#257de0" rx="4"/>
+<text x="606.0" y="93.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">72.7 of 88 °C</text>
+<text x="606.0" y="110.0" font-size="9" fill="#257de0" text-anchor="start" font-weight="400">●</text>
+<text x="619.0" y="110.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">17 % to spare</text>
+<text x="24.0" y="134.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">CPU junction</text>
+<text x="24.0" y="150.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">synthetic 120 W, 1500 rpm</text>
+<rect x="262.0" y="130.0" width="330.0" height="8.0" fill="#f9d5d5" rx="4"/>
+<rect x="262.0" y="130.0" width="330.0" height="8.0" fill="#dc3c3d" rx="4"/>
+<text x="606.0" y="139.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">89.4 of 89 °C</text>
+<text x="606.0" y="156.0" font-size="9" fill="#dc3c3d" text-anchor="start" font-weight="400">■</text>
+<text x="619.0" y="156.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">over by 0.4 °C</text>
+<text x="24.0" y="180.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Frame stress</text>
+<text x="24.0" y="196.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">1 g down + 1 g sideways</text>
+<rect x="262.0" y="176.0" width="330.0" height="8.0" fill="#cce3fd" rx="4"/>
+<rect x="262.0" y="176.0" width="22.3" height="8.0" fill="#257de0" rx="4"/>
+<text x="606.0" y="185.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">27 of 400 MPa</text>
+<text x="606.0" y="202.0" font-size="9" fill="#257de0" text-anchor="start" font-weight="400">●</text>
+<text x="619.0" y="202.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">93 % to spare</text>
+<text x="24.0" y="226.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">Longest printed part</text>
+<text x="24.0" y="242.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">against the 300 mm plate</text>
+<rect x="262.0" y="222.0" width="330.0" height="8.0" fill="#fdebc0" rx="4"/>
+<rect x="262.0" y="222.0" width="311.3" height="8.0" fill="#f2a600" rx="4"/>
+<text x="606.0" y="231.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">283 of 300 mm</text>
+<text x="606.0" y="248.0" font-size="9" fill="#f2a600" text-anchor="start" font-weight="400">▲</text>
+<text x="619.0" y="248.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">close: 17 mm to spare</text>
+</svg>

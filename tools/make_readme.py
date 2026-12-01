@@ -5,7 +5,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-d = json.loads((ROOT / "site" / "data" / "site.json").read_text())
+d = json.loads((ROOT / "docs" / "data" / "site.json").read_text())
 P, S = d["parts"], d["sims"]
 ORDER = ["gpu_block", "monoblock", "heart", "m2_sink", "frame_pelvis", "frame_lumbar", "frame_thoracic", "frame_dorsal", "frame_cervical"]
 NAMES = {
@@ -121,13 +121,13 @@ README = f"""# MARROW
 RTX 4090: five 316L steel "bones", four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm
 metal printer at JLC3DP or PCBWay.
 
-![MARROW](site/media/hero.jpg)
+![MARROW](docs/media/hero.jpg)
 
 > **Status: design study.** Nothing in this repository has been printed, assembled or tested. Every temperature,
 > pressure and stress quoted here comes from the simulations in `sim/`. Read "Before you order" first.
 
-- **Site (source):** `site/index.html` - serve the `site/` folder, or open the published link from the pull request.
-- **Films:** `site/media/film.mp4` (84 s launch film) and `site/media/short.mp4` (30 s engineering cut). The score is original and
+- **Site (source):** `docs/index.html` - serve the `docs/` folder, or open the published link from the pull request.
+- **Films:** `docs/media/film.mp4` (84 s launch film) and `docs/media/short.mp4` (30 s engineering cut). The score is original and
   synthesised; it was checked by measurement only (`media/score/QA.md`), nobody has listened to it.
 - **Print files:** `exports/print/*.3mf` (nine parts).
 
@@ -225,7 +225,7 @@ on the cold-plate temperature rises.
 | `sim/validation/`, `sim/post/` | Kernel validation; figures and site data |
 | `render/` | Procedural PC hardware, scene assembly, shots (Blender 4.5, Cycles) |
 | `media/score/`, `media/film/` | Score synthesiser and its QA; film editor and simulation plates |
-| `site/` | The website (static) |
+| `docs/` | The website (static) |
 | `exports/print/` | 3MF print files; `exports/meta/` per-part mass, size, cost, checks |
 
 Rebuild everything: `tools/build_all.sh` (CAD, simulations, renders, film, site). It needs Python 3.13 with the packages in
