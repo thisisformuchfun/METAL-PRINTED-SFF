@@ -2,6 +2,7 @@
     /opt/venv/bin/python tools/make_readme.py
 """
 import json
+import re
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -115,21 +116,157 @@ env = d["layout"]["envelope"]
 r_full = lp("AlSi10Mg", "full", 1500)
 headline = f"{r_full['gpu_hotspot_c']:.0f} C" if r_full else "n/a"
 
-README = f"""# MARROW
+PAGES = "https://thisisformuchfun.github.io/METAL-PRINTED-SFF"
 
-**Printed bone. Liquid marrow.** An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled
-RTX 4090: five 316L steel "bones", four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm
-metal printer at JLC3DP or PCBWay.
 
-![MARROW](docs/media/hero.jpg)
+def chart(name, alt):
+    """A chart that follows the reader's GitHub theme."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/{name}-dark.svg">'
+            f'<img src="docs/readme/{name}-light.svg" alt="{alt}" width="100%"></picture>')
+
+
+def cell(img, cap, link=None, w="33%"):
+    alt = re.sub(r"<[^>]+>", "", cap)
+    pic = f'<img src="{img}" alt="{alt}" width="100%">'
+    if link:
+        pic = f'<a href="{link}">{pic}</a>'
+    return f'<td width="{w}" valign="top">{pic}<br><sub>{cap}</sub></td>'
+
+
+def grid(cells, per=3):
+    rows_ = ["<tr>" + "".join(cells[i:i + per]) + "</tr>" for i in range(0, len(cells), per)]
+    return "<table>" + "".join(rows_) + "</table>"
+
+
+M = "docs/media"
+gallery = grid([
+    cell(f"{M}/frame.jpg", "<b>The skeleton.</b> Five 316L segments, nine bolts."),
+    cell(f"{M}/organs.jpg", "<b>The organs.</b> Four AlSi10Mg prints, as they come off the plate."),
+    cell(f"{M}/cut_gpu.jpg", "<b>Inside Organ I.</b> Ports, slot nozzle, gyroid core, gallery."),
+    cell(f"{M}/board.jpg", "<b>Organ II.</b> CPU and VRM block with its tail to the M.2 sink."),
+    cell(f"{M}/gpu.jpg", "<b>Organ I.</b> The 4090 under a gyroid skin."),
+    cell(f"{M}/heart.jpg", "<b>Organ III.</b> Pump top with a 41 mL atrium."),
+    cell(f"{M}/rear.jpg", "<b>Lungs.</b> Ribs over two 240 mm radiators."),
+    cell(f"{M}/side.jpg", "<b>Side.</b> The show plane leans back 25°."),
+    cell(f"{M}/top.jpg", "<b>Above.</b> Everything reachable from the front."),
+    cell(f"{M}/macro_ports.jpg", "<b>Port.</b> G1/4, tapped after printing."),
+    cell(f"{M}/macro_knuckle.jpg", "<b>Knuckle.</b> Half-lap joint, two M5 bolts."),
+    cell(f"{M}/macro_tube.jpg", "<b>Blood.</b> Ruby coolant in soft tube."),
+])
+theatre = grid([
+    cell("docs/readme/theatre-exploded.jpg", "<b>Exploded.</b> Every part pulled out, named and selectable.", f"{PAGES}/theatre.html#exploded"),
+    cell("docs/readme/theatre-heat.jpg", "<b>Heat.</b> Metal and coolant temperatures that follow the fan slider.", f"{PAGES}/theatre.html#heat"),
+    cell("docs/readme/theatre-inside.jpg", "<b>Inside.</b> The 4090 block cut open, coloured by temperature.", f"{PAGES}/theatre.html#inside"),
+])
+moving = grid([
+    cell("docs/readme/assembly.gif", "<b>Assembly.</b> The exploded view closing up.", f"{PAGES}/theatre.html#exploded", "50%"),
+    cell("docs/readme/turntable.gif", "<b>Turntable.</b> A rendered camera arc from the film.", f"{PAGES}/#film", "50%"),
+], per=2)
+physics = grid([
+    cell("docs/readme/flow.gif", "<b>Flow.</b> Coolant leaves the slot nozzle over the die and spreads through the gyroid core.", f"{PAGES}/theatre.html#flow", "40%"),
+    cell("docs/readme/heat.gif", "<b>Heat.</b> Simulated metal temperature on the underside of the 4090 block: die, memory, VRM rails.", f"{PAGES}/theatre.html#heat", "60%"),
+], per=2)
+budget_rows = ""
+if r_full and "budget" in r_full:
+    names = [n for n, _ in r_full["budget"]["gpu"]]
+    g_, c_ = r_full["budget"]["gpu"], r_full["budget"]["cpu"]
+    budget_rows = "\n".join(f"| {n} | {a[1]:.1f} | {b[1]:.1f} |" for n, a, b in zip(names, g_, c_))
+    budget_rows += f"\n| **Hottest point** | **{sum(v for _, v in g_):.1f} C** | **{sum(v for _, v in c_):.1f} C** |"
+
+README = f"""<p align="center"><a href="{PAGES}/"><img src="docs/readme/banner.jpg" alt="MARROW. Printed bone. Liquid marrow. A mini-ITX board and an RTX 4090 on a tilted plane, under printed aluminium cold plates, on a thin printed-steel frame." width="100%"></a></p>
+
+<p align="center">
+<b><a href="{PAGES}/">Website</a></b> &nbsp;·&nbsp;
+<b><a href="{PAGES}/theatre.html">3D theatre</a></b> &nbsp;·&nbsp;
+<b><a href="docs/media/film.mp4">Film</a></b> &nbsp;·&nbsp;
+<b><a href="exports/print">Print files</a></b> &nbsp;·&nbsp;
+<b><a href="#before-you-order">Before you order</a></b>
+</p>
+
+An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled RTX 4090. Five 316L steel "bones",
+four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm metal printer at JLC3DP or PCBWay.
 
 > **Status: design study.** Nothing in this repository has been printed, assembled or tested. Every temperature,
-> pressure and stress quoted here comes from the simulations in `sim/`. Read "Before you order" first.
+> pressure and stress quoted here comes from the simulations in `sim/`. Read [Before you order](#before-you-order) first.
 
-- **Site (source):** `docs/index.html` - serve the `docs/` folder, or open the published link from the pull request.
-- **Films:** `docs/media/film.mp4` (84 s launch film) and `docs/media/short.mp4` (30 s engineering cut). The score is original and
-  synthesised; it was checked by measurement only (`media/score/QA.md`), nobody has listened to it.
-- **Print files:** `exports/print/*.3mf` (nine parts).
+{chart("vitals", "Envelope 300 x 305 x 376 mm; 2.3 kg of printed steel; 4090 hot spot 73 C at full load; all nine prints 865 to 1278 US dollars")}
+
+## Take it apart
+
+{moving}
+
+<a href="{PAGES}/theatre.html#exploded"><img src="docs/media/exploded.jpg" alt="Exploded view: frame segments, radiators, fans, boards, the four aluminium parts and the tubes pulled apart; the power supply slid out of its cradle." width="100%"></a>
+
+### The 3D theatre
+
+The [theatre]({PAGES}/theatre.html) is the same model in your browser: orbit it, pull every part out, select one for its mass,
+size and print price, slide the fan speed and watch the coolant temperatures respond, follow the flow round the loop, or
+look into the 4090 block cut through the die. There is a guided tour if you would rather watch.
+
+{theatre}
+
+## Anatomy
+
+{gallery}
+
+Films: [`docs/media/film.mp4`](docs/media/film.mp4) (84 s launch film) and [`docs/media/short.mp4`](docs/media/short.mp4)
+(30 s engineering cut). The score is original and synthesised; it was checked by measurement only
+(`media/score/QA.md`), nobody has listened to it.
+
+## How it cools
+
+One loop: pump, 4090, processor and VRM, upper radiator, lower radiator, pump. Each cold plate is a single
+aluminium print with a sheet-gyroid core that needs no supports and leaves no sealed pockets.
+
+{physics}
+
+{chart("loop", "Simulated temperatures against radiator fan speed, at the gaming load and at full load")}
+
+{chart("budget", "Where the degrees go from the room to each chip: radiators, cold plate, paste, inside the chip")}
+
+<details><summary>The numbers behind that chart</summary>
+
+| Rise, K | RTX 4090 | CPU |
+|---|---|---|
+{budget_rows}
+
+</details>
+
+{chart("pump", "Pump curve against loop resistance, and where the pressure drop goes")}
+
+{cpu_line}
+
+{m2_line}
+
+Why two metals: neither service prints copper, and steel cold plates do not work on a 4090 (the same block in 316L
+puts the hot spot at {lp('316L', 'full', 1500)['gpu_hotspot_c']:.0f} C). So the structure is steel and everything that carries heat is aluminium.
+
+## How close to the limits
+
+{chart("margins", "Each quantity against its limit: 4090 hot spot, CPU junction, frame stress, longest printed part")}
+
+**Frame** (`sim/fea`, {fea['elements']:,} hex elements, {fea['mass_components_kg']:.1f} kg of hardware on a {fea['mass_frame_kg']:.2f} kg frame):
+
+<img src="docs/sim/sim_fea.png" alt="Von Mises stress in the frame for three load cases" width="100%">
+
+| Load case | Peak deflection | Peak stress | Margin on 400 MPa yield |
+|---|---|---|---|
+{fea_rows}
+
+## Nine prints
+
+{chart("parts", "Mass and print price of the nine printed parts")}
+
+Prices are automated, pre-review quotes scaled by volume (JLC3DP / PCBWay, November 2026). JLC3DP adds a surcharge
+above 250 mm, which applies to the pelvis and the dorsal segment and is not included.
+
+<details><summary>The parts as a table</summary>
+
+| File | Part | Metal | Mass | Bounding box (mm) | Fits 300 x 300 x 290 | Watertight | JLC3DP | PCBWay |
+|---|---|---|---|---|---|---|---|---|
+{parts_table}
+
+</details>
 
 ## The build this was designed around
 
@@ -144,17 +281,6 @@ metal printer at JLC3DP or PCBWay.
 
 Envelope {env['width']:.0f} x {env['depth']:.0f} x {env['height']:.0f} mm (W x D x H). The board and the card share one show
 plane leaning back 25 degrees; all external cables (board I/O, display outputs, mains) leave on the left.
-
-## Printed parts
-
-Prices are automated, pre-review quotes scaled by volume (JLC3DP / PCBWay, November 2026).
-
-| File | Part | Metal | Mass | Bounding box (mm) | Fits 300 x 300 x 290 | Watertight | JLC3DP | PCBWay |
-|---|---|---|---|---|---|---|---|---|
-{parts_table}
-
-Why two metals: neither service prints copper, and steel cold plates do not work on a 4090 (see below). So the
-structure is 316L and everything that carries heat is aluminium.
 
 ## What the simulations say
 
@@ -171,21 +297,14 @@ entering the block):
 |---|---|---|---|---|---|---|
 {loop_table}
 
-Headline: **{headline} simulated 4090 hot spot at full load** with aluminium blocks.
-
-{cpu_line}
-
-{m2_line}
-
-**Frame** (`sim/fea`, {fea['elements']:,} hex elements, {fea['mass_components_kg']:.1f} kg of hardware on a {fea['mass_frame_kg']:.2f} kg frame):
-
-| Load case | Peak deflection | Peak stress | Margin on 400 MPa yield |
-|---|---|---|---|
-{fea_rows}
-
 **Checks**
 
 {val_lines}
+
+<table><tr>
+<td width="50%"><img src="docs/sim/sim_cell.png" alt="Resolved flow in the gyroid core" width="100%"><br><sub>Resolved flow in a patch of the 5 mm gyroid core (0.125 mm voxels).</sub></td>
+<td width="50%"><img src="docs/sim/sim_mono.png" alt="Flow path and temperature of the CPU and VRM monoblock" width="100%"><br><sub>Monoblock: coolant path through core, bridge and arm, and the underside temperature.</sub></td>
+</tr></table>
 
 How it works: a patch of each lattice (with its real floor and ceiling) is resolved with a D3Q19 TRT lattice-Boltzmann
 solver and a TVD finite-volume heat solver. That gives each lattice a Darcy-Forchheimer resistance, a volumetric
@@ -219,22 +338,27 @@ on the cold-plate temperature rises.
 | `design/params.py` | Single source of truth for every dimension; writes `design/layout.json` |
 | `design/sdf.py`, `part.py`, `meshfix.py` | Implicit-modelling toolkit (gyroid, Voronoi, bones), meshing, watertight export |
 | `design/gpu_block.py`, `monoblock.py`, `heart.py`, `m2_sink.py`, `frame.py` | Generators for the nine printed parts |
+| `design/explode.json` | The exploded-view offsets, shared by the renders and the web theatre |
 | `sim/cell/` | Resolved lattice flow and heat transfer (LBM + finite volume) |
 | `sim/macro/` | Block-level conjugate model, M.2 sink model |
 | `sim/loop/`, `sim/fea/` | Loop operating point and temperatures; frame FEA |
 | `sim/validation/`, `sim/post/` | Kernel validation; figures and site data |
-| `render/` | Procedural PC hardware, scene assembly, shots (Blender 4.5, Cycles) |
+| `render/` | Procedural PC hardware, scene assembly, shots and exploded views (Blender 4.5, Cycles) |
 | `media/score/`, `media/film/` | Score synthesiser and its QA; film editor and simulation plates |
-| `docs/` | The website (static) |
+| `docs/` | The website, served by GitHub Pages: `index.html`, `theatre.html`, models, data, and the README's images |
 | `exports/print/` | 3MF print files; `exports/meta/` per-part mass, size, cost, checks |
+| `tools/` | Rebuild scripts, README and chart generators, 3MF export, interference check |
+
+**The website** is plain static files in `docs/`. To publish it, open the repository's Settings, Pages, choose
+"Deploy from a branch", branch `main`, folder `/docs`. To look at it locally: `cd docs && python3 -m http.server`.
 
 Rebuild everything: `tools/build_all.sh` (CAD, simulations, renders, film, site). It needs Python 3.13 with the packages in
-`requirements.txt`, Blender 4.5 LTS and ffmpeg; the web viewer is bundled with esbuild and the web models are packed with
+`requirements.txt`, Blender 4.5 LTS and ffmpeg; the web viewers are bundled with esbuild and the web models are packed with
 gltfpack (`tools/build_site.sh`). `pymeshlab` needs the system library `libopengl0`. The scripts look for the tools under
 `/opt`; set `PY`, `BLENDER` and `GLTFPACK` to point elsewhere. Two inputs are not stored in git: the studio light
 (`studio_small_09_2k.hdr` from Poly Haven, CC0, into `render/hdri/`) and the uncompressed score (`media/score/score.py`
-writes it; the MP3 and M4A are in the repository). Path tracing is on the CPU: allow about an hour for the stills
-and another for the camera arc on four cores.
+writes it; the MP3 and M4A are in the repository). Path tracing is on the CPU: allow about two hours for the stills, the
+camera arc and the assembly sequence on four cores.
 
 ## Credits
 
@@ -242,5 +366,6 @@ Studio lighting: "Studio Small 09" from Poly Haven (CC0). Typefaces in the film 
 (SIL Open Font License). The score is original and synthesised by `media/score/score.py`. Product and company names
 are used only to say what the parts fit.
 """
+
 (ROOT / "README.md").write_text(README)
 print("README.md written,", len(README), "chars")

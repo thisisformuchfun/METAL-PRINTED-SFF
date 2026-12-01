@@ -94,6 +94,9 @@ figcaption { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04e
 figcaption b { color: var(--ink-2); font-weight: 500; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.plate video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #05080b; }
+.plate a { display: block; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .stack { display: grid; gap: 1.25rem; }
 
 /* film */
@@ -199,7 +202,8 @@ footer p + p { margin-top: 0.6rem; }
   <a class="wordmark" href="#top">MARROW</a>
   <ul>
     <li><a href="#film">Film</a></li>
-    <li><a href="#anatomy">Anatomy</a></li>
+    <li class="opt"><a href="#anatomy">Anatomy</a></li>
+    <li><a href="theatre.html">Theatre</a></li>
     <li class="opt"><a href="#bones">Bones</a></li>
     <li class="opt"><a href="#organs">Organs</a></li>
     <li><a href="#loop">Loop</a></li>
@@ -249,7 +253,11 @@ footer p + p { margin-top: 0.6rem; }
 <section id="anatomy"><div class="wrap">
   <div class="head">
     <div><div class="mono plate-no">Plate II &middot; Anatomy</div><h2>Take it apart.</h2></div>
-    <div><p>Drag to turn the machine. Switch layers off to see what sits underneath, or change the view to the simulated metal temperature and the coolant's path through the two cold plates.</p></div>
+    <div>
+      <p>Drag to turn the machine. Switch layers off to see what sits underneath, or change the view to the simulated metal temperature and the coolant's path through the two cold plates.</p>
+      <p>The theatre does more, on the whole screen: every part pulled out and named, coolant temperatures that follow the fan speed, the flow through the loop, and the 4090 block cut open.</p>
+      <p style="margin-top:1rem"><a class="btn primary" href="theatre.html">Open the theatre</a></p>
+    </div>
   </div>
   <div class="viewer">
     <div class="stage" id="stage">
@@ -280,6 +288,19 @@ footer p + p { margin-top: 0.6rem; }
       <div><h4><label for="explode">Separate the layers</label></h4><input type="range" id="explode" min="0" max="100" value="0"></div>
       <p class="mono" style="text-transform:none;letter-spacing:0.02em" id="viewer-note">The web model is simplified; the print files carry the full lattice.</p>
     </div>
+  </div>
+
+  <div class="two" style="margin-top:1.25rem">
+    <figure class="plate"><a href="theatre.html#exploded"><img src="media/exploded.jpg" alt="Exploded view: the steel frame segments, radiators, fans, boards, the four aluminium parts and the tubes pulled apart along the machine's axes, with the power supply slid out of its cradle." loading="lazy"></a><figcaption><b>Exploded</b> &nbsp;Five bones, four organs and the hardware they carry, pulled apart along the axes they assemble on.</figcaption></figure>
+    <figure class="plate"><video autoplay loop muted playsinline preload="metadata" poster="media/assembly_poster.jpg"><source src="media/assembly.mp4" type="video/mp4"></video><figcaption><b>Assembly</b> &nbsp;The same view closing up. Rendered from the print geometry, like every other picture here.</figcaption></figure>
+  </div>
+  <div class="three" style="margin-top:1.25rem">
+    <figure class="plate"><img src="media/side.jpg" alt="Side view: the board and the card lean back 25 degrees in front of two stacked radiators." loading="lazy"><figcaption><b>Side</b> &nbsp;The show plane leans back 25°.</figcaption></figure>
+    <figure class="plate"><img src="media/top.jpg" alt="View from above and in front." loading="lazy"><figcaption><b>Above</b> &nbsp;Everything is reachable from the front.</figcaption></figure>
+    <figure class="plate"><img src="media/exploded_top.jpg" alt="The exploded view seen from higher up." loading="lazy"><figcaption><b>Exploded, from above</b></figcaption></figure>
+    <figure class="plate"><img src="media/macro_ports.jpg" alt="Close view of a compression fitting in a printed port, with red coolant in the tube." loading="lazy"><figcaption><b>Port</b> &nbsp;G1/4, tapped after printing.</figcaption></figure>
+    <figure class="plate"><img src="media/macro_knuckle.jpg" alt="Close view of a half-lap joint in the steel frame with two bolts." loading="lazy"><figcaption><b>Knuckle</b> &nbsp;Half-lap, two M5 bolts.</figcaption></figure>
+    <figure class="plate"><img src="media/macro_tube.jpg" alt="Close view of two tubes of red coolant entering the graphics-card block." loading="lazy"><figcaption><b>Blood</b> &nbsp;Ruby coolant, soft tube.</figcaption></figure>
   </div>
 </div></section>
 

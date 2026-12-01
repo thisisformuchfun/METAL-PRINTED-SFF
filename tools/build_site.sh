@@ -46,6 +46,7 @@ if [ -f build/web_parts_raw.glb ]; then
   $GLTFPACK -i build/web_host_raw.glb -o docs/model/marrow_host.glb -cc -kn -km -si 0.22 -vp 13 >/dev/null
   ls -la docs/model
 fi
+if [ -f build/web_cut_raw.glb ]; then $GLTFPACK -i build/web_cut_raw.glb -o docs/model/marrow_cut.glb -cc -kn -km -vp 14 >/dev/null; fi
 
 # artifact page: the part of index.html between the PAGE markers, without the head/body wrapper
 $PY - <<'PYEOF'
@@ -57,7 +58,7 @@ body = re.sub(r'<!--HEADEND-->.*?<!--/HEADEND-->', '', body, flags=re.S)
 import base64, json
 out = pathlib.Path('build/artifact')
 (out / 'model').mkdir(parents=True, exist_ok=True)
-for name in ('marrow', 'marrow_host'):
+for name in ('marrow', 'marrow_host', 'marrow_cut'):
     src = pathlib.Path('docs/model') / (name + '.glb')
     if src.exists():
         (out / 'model' / (name + '.b64.json')).write_text(json.dumps({'b64': base64.b64encode(src.read_bytes()).decode()}))
@@ -65,6 +66,9 @@ flag = '<script>window.MARROW_MODEL_B64 = true;</script>\n'
 i = body.index('<script src="js/app.js">')
 body = body[:i] + flag + body[i:]
 (out / 'marrow.html').write_text(body.strip() + '\n')
+# the theatre is a page of its own there: a whole document, with the same flag
+th = pathlib.Path('docs/theatre.html').read_text().replace('<!--FLAGS-->', flag.strip())
+(out / 'theatre.html').write_text(th)
 print('  artifact page', len(body), 'chars')
 PYEOF
 du -sh docs
