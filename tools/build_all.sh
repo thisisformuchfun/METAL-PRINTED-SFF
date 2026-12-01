@@ -23,7 +23,9 @@ for m in AlSi10Mg 316L; do $PY -m sim.macro.macro_cht monoblock $m 3.0; done
 $PY -m sim.fea.frame_fea 1.5
 $PY -m sim.loop.loop_model
 $PY -m sim.macro.passive_sink        # after the monoblock runs and the loop model: it reads both
+$BLENDER -b --python render/dump_loop_paths.py    # tube centre-lines for the theatre (build/loop_paths.json)
 $PY -m sim.post.site_assets
+PYTHONPATH=. $PY tools/build_cut_model.py           # the 4090 block cut open, for the theatre
 
 # 3. Scene, stills, film (long: path tracing on CPU)
 $BLENDER -b --python render/build_blend.py -- hero
@@ -33,6 +35,11 @@ $BLENDER -b build/marrow_hero.blend --python render/shots.py -- still hero_front
 $BLENDER -b build/marrow_hero.blend --python render/shots.py -- still hero_wide --res 1920x1080 --spp 64 --exposure 0.25
 $BLENDER -b --python render/still_parts.py -- organs
 $BLENDER -b --python render/still_parts.py -- cutaway
+$BLENDER -b build/marrow_hero.blend --python render/shots.py -- still side_profile top_down macro_ports --res 1600x900 --spp 64 --exposure 0.25
+$BLENDER -b build/marrow_hero.blend --python render/exploded.py -- still exploded_front --res 1920x1080 --spp 64 --az -58 --el 20 --dist 2350 --tz 250
+$BLENDER -b build/marrow_hero.blend --python render/exploded.py -- still exploded_top --res 1600x900 --spp 64 --az -38 --el 46 --dist 2500 --tz 230
+$BLENDER -b build/marrow_hero.blend --python render/exploded.py -- anim asm --frames 0:47 --total 48 --res 1280x720 --spp 40 \
+    --az -58 --el 20 --dist 2350 --tz 250 --out build/assembly
 $BLENDER -b build/marrow_hero.blend --python render/shots.py -- orbit orbit --frames 0:59 --total 60 --res 1280x720 --spp 48 \
     --exposure 0.25 --az0 -38 --az1 -17 --side 190 --out build/orbit
 (cd media/score && $PY score.py)
@@ -43,4 +50,8 @@ $PY media/film/make_film.py --short
 # 4. Web model + site
 $BLENDER -b build/marrow_web.blend --python render/export_web.py
 tools/build_site.sh
+# 5. README: charts, banner and animations, then the text. The theatre screenshots need a browser:
+#    (cd docs && python3 -m http.server 8770) & node tools/shoot_theatre.js http://localhost:8770/theatre.html build/theatre_shots
+$PY tools/make_readme_charts.py
+$PY tools/make_readme_media.py
 $PY tools/make_readme.py

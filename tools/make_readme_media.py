@@ -1,6 +1,6 @@
 """Banner and animations for the README and the Pages site, from frames already rendered under build/:
 
-    /opt/venv/bin/python tools/make_readme_media.py [banner] [turntable] [assembly] [flow] [heat]
+    /opt/venv/bin/python tools/make_readme_media.py [banner] [turntable] [assembly] [exploded] [flow] [heat]
 
     docs/readme/banner.jpg        hero render with the wordmark set into it
     docs/readme/turntable.gif     the rendered camera arc, there and back
@@ -102,21 +102,45 @@ def turntable():
     gif(seq, "turntable", 9, colors=112)
 
 
+# The exploded camera frames more floor than machine. This box (in the 1280 x 720 frame of the assembly sequence)
+# holds every part at full separation and stops short of the lit patch of floor at the far right.
+ASM_BOX = (190, 4, 1046, 669)
+
+
 def asm_frames(size):
     fs = sorted((B / "assembly").glob("asm_*.png"))
-    box = (40, 34, 1120, 34 + 608)                            # leaves out the lit edge of the floor at the far right
-    return [Image.open(f).convert("RGB").crop(box).resize(size, Image.LANCZOS) for f in fs]
+    return [Image.open(f).convert("RGB").crop(ASM_BOX).resize(size, Image.LANCZOS) for f in fs]
+
+
+def exploded_stills():
+    """docs/media/exploded.jpg (same framing as the assembly loop) and exploded_top.jpg (cropped to its content)."""
+    src = B / "stills" / "exploded_front.png"                 # 1920 x 1080, same camera as the sequence
+    if src.exists():
+        k = Image.open(src).width / 1280.0
+        im = Image.open(src).convert("RGB").crop(tuple(round(v * k) for v in ASM_BOX))
+        im.save(ROOT / "docs" / "media" / "exploded.jpg", quality=90, optimize=True)
+        print("exploded.jpg", im.size)
+    src = B / "stills" / "exploded_top.png"
+    if src.exists():
+        import numpy as np
+        im = Image.open(src).convert("RGB")
+        m = np.asarray(im.convert("L")).astype(float) > 80
+        cols, rws = np.where(m.sum(0) > 8)[0], np.where(m.sum(1) > 8)[0]
+        box = (max(0, cols.min() - 110), max(0, rws.min() - 60), min(im.width, cols.max() + 24), min(im.height, rws.max() + 70))
+        im = im.crop(box)
+        im.save(ROOT / "docs" / "media" / "exploded_top.jpg", quality=90, optimize=True)
+        print("exploded_top.jpg", im.size)
 
 
 def assembly():
-    ims = asm_frames((720, 405))
+    ims = asm_frames((644, 500))
     if not ims:
         print("no assembly frames yet")
         return
     seq = [ims[0]] * 10 + ims + [ims[-1]] * 16                # hold exploded, close up, hold assembled
     gif(seq, "assembly", 12, colors=128)
     # the site gets a small looping video instead: sharper and a tenth of the size
-    big = asm_frames((960, 540))
+    big = asm_frames((856, 664))
     seq = [big[0]] * 14 + big + [big[-1]] * 22
     if TMP.exists():
         shutil.rmtree(TMP)
@@ -138,7 +162,7 @@ def plate(folder, name, box, size, step, fps, colors):
 
 
 def main():
-    todo = sys.argv[1:] or ["banner", "turntable", "assembly", "flow", "heat"]
+    todo = sys.argv[1:] or ["banner", "turntable", "assembly", "exploded", "flow", "heat"]
     OUT.mkdir(parents=True, exist_ok=True)
     if "banner" in todo:
         banner()
@@ -146,6 +170,8 @@ def main():
         turntable()
     if "assembly" in todo:
         assembly()
+    if "exploded" in todo:
+        exploded_stills()
     if "flow" in todo:
         plate("sim_flow", "flow", (290, 10, 990, 710), (384, 384), 4, 10, 80)
     if "heat" in todo:

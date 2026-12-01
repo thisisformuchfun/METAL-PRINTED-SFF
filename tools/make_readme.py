@@ -166,6 +166,10 @@ physics = grid([
     cell("docs/readme/flow.gif", "<b>Flow.</b> Coolant leaves the slot nozzle over the die and spreads through the gyroid core.", f"{PAGES}/theatre.html#flow", "40%"),
     cell("docs/readme/heat.gif", "<b>Heat.</b> Simulated metal temperature on the underside of the 4090 block: die, memory, VRM rails.", f"{PAGES}/theatre.html#heat", "60%"),
 ], per=2)
+exploded = grid([
+    cell(f"{M}/exploded.jpg", "<b>Exploded.</b> Five bones, four organs and the hardware they carry, pulled apart along the axes they assemble on.", f"{PAGES}/theatre.html#exploded", "58%"),
+    cell(f"{M}/exploded_top.jpg", "<b>From above.</b> The power supply slides out of the pelvis to the left.", f"{PAGES}/theatre.html#exploded", "42%"),
+], per=2)
 budget_rows = ""
 if r_full and "budget" in r_full:
     names = [n for n, _ in r_full["budget"]["gpu"]]
@@ -195,7 +199,7 @@ four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm metal
 
 {moving}
 
-<a href="{PAGES}/theatre.html#exploded"><img src="docs/media/exploded.jpg" alt="Exploded view: frame segments, radiators, fans, boards, the four aluminium parts and the tubes pulled apart; the power supply slid out of its cradle." width="100%"></a>
+{exploded}
 
 ### The 3D theatre
 

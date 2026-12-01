@@ -20,7 +20,7 @@ four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm metal
 
 <table><tr><td width="50%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/theatre.html#exploded"><img src="docs/readme/assembly.gif" alt="Assembly. The exploded view closing up." width="100%"></a><br><sub><b>Assembly.</b> The exploded view closing up.</sub></td><td width="50%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/#film"><img src="docs/readme/turntable.gif" alt="Turntable. A rendered camera arc from the film." width="100%"></a><br><sub><b>Turntable.</b> A rendered camera arc from the film.</sub></td></tr></table>
 
-<a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/theatre.html#exploded"><img src="docs/media/exploded.jpg" alt="Exploded view: frame segments, radiators, fans, boards, the four aluminium parts and the tubes pulled apart; the power supply slid out of its cradle." width="100%"></a>
+<table><tr><td width="58%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/theatre.html#exploded"><img src="docs/media/exploded.jpg" alt="Exploded. Five bones, four organs and the hardware they carry, pulled apart along the axes they assemble on." width="100%"></a><br><sub><b>Exploded.</b> Five bones, four organs and the hardware they carry, pulled apart along the axes they assemble on.</sub></td><td width="42%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/theatre.html#exploded"><img src="docs/media/exploded_top.jpg" alt="From above. The power supply slides out of the pelvis to the left." width="100%"></a><br><sub><b>From above.</b> The power supply slides out of the pelvis to the left.</sub></td></tr></table>
 
 ### The 3D theatre
 

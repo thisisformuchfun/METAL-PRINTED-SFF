@@ -28,9 +28,7 @@ jpg $S/top_down.png     docs/media/top.jpg           1600
 jpg $S/macro_ports.png  docs/media/macro_ports.jpg   1600
 jpg $S/macro_knuckle.png docs/media/macro_knuckle.jpg 1600
 jpg $S/macro_tube.png   docs/media/macro_tube.jpg    1600
-# exploded views: crop away the lit floor edge at the far right of the wide frame
-[ -f $S/exploded_front.png ] && ffmpeg -y -loglevel error -i $S/exploded_front.png -vf "crop=1600:900:35:90" -q:v 3 docs/media/exploded.jpg && echo "  docs/media/exploded.jpg"
-[ -f $S/exploded_top.png ] && ffmpeg -y -loglevel error -i $S/exploded_top.png -vf "crop=1440:810:0:45" -q:v 3 docs/media/exploded_top.jpg && echo "  docs/media/exploded_top.jpg"
+# (the exploded views and the assembly loop are cropped and written by tools/make_readme_media.py)
 # theatre screenshots for the README (tools/shoot_theatre.js)
 for m in whole exploded heat flow inside; do
   [ -f build/theatre_shots/theatre-$m.png ] && ffmpeg -y -loglevel error -i build/theatre_shots/theatre-$m.png -vf "scale=1600:-2:flags=lanczos" -q:v 4 docs/readme/theatre-$m.jpg
@@ -39,6 +37,14 @@ done
 # film
 [ -f build/film/film.mp4 ] && cp build/film/film.mp4 docs/media/film.mp4 && cp build/film/film_poster.jpg docs/media/film_poster.jpg && echo "  film copied"
 [ -f build/film/short.mp4 ] && cp build/film/short.mp4 docs/media/short.mp4 && cp build/film/short_poster.jpg docs/media/short_poster.jpg && echo "  short cut copied"
+
+# viewer bundles (three.js included); skipped where esbuild is not installed
+ESBUILD=${ESBUILD:-/opt/tools/web/node_modules/.bin/esbuild}
+if [ -x "$ESBUILD" ]; then
+  for v in viewer theatre; do
+    NODE_PATH=$(dirname "$(dirname "$ESBUILD")") "$ESBUILD" docs/js/$v.src.js --bundle --minify --format=iife --target=es2019 --outfile=docs/js/$v.bundle.js --log-level=warning
+  done
+fi
 
 # web models (meshopt-compressed)
 if [ -f build/web_parts_raw.glb ]; then

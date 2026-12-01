@@ -93,10 +93,10 @@ figure.plate img, figure.plate video { display: block; width: 100%; height: auto
 figcaption { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--ink-3); padding: 0.6rem 0.8rem; border-top: 1px solid var(--rule); background: var(--plate); line-height: 1.5; }
 figcaption b { color: var(--ink-2); font-weight: 500; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.plate video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #05080b; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.plate video { display: block; width: 100%; height: auto; background: #05080b; }
 .plate a { display: block; }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
 .stack { display: grid; gap: 1.25rem; }
 
 /* film */
@@ -220,7 +220,7 @@ footer p + p { margin-top: 0.6rem; }
     <h1>MARROW</h1>
     <div class="tag">Printed bone. <em>Liquid marrow.</em></div>
     <p class="lede">An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled RTX 4090. Five steel bones, four aluminium organs, one loop. Every part fits a 300&nbsp;mm metal printer.</p>
-    <div class="cta"><a class="btn primary" href="#film">Watch the film</a><a class="btn" href="#print">Get the print files</a></div>
+    <div class="cta"><a class="btn primary" href="#film">Watch the film</a><a class="btn" href="theatre.html">Take it apart in 3D</a><a class="btn" href="#print">Get the print files</a></div>
   </div></div>
 </header>
 
@@ -297,7 +297,7 @@ footer p + p { margin-top: 0.6rem; }
   <div class="three" style="margin-top:1.25rem">
     <figure class="plate"><img src="media/side.jpg" alt="Side view: the board and the card lean back 25 degrees in front of two stacked radiators." loading="lazy"><figcaption><b>Side</b> &nbsp;The show plane leans back 25°.</figcaption></figure>
     <figure class="plate"><img src="media/top.jpg" alt="View from above and in front." loading="lazy"><figcaption><b>Above</b> &nbsp;Everything is reachable from the front.</figcaption></figure>
-    <figure class="plate"><img src="media/exploded_top.jpg" alt="The exploded view seen from higher up." loading="lazy"><figcaption><b>Exploded, from above</b></figcaption></figure>
+    <figure class="plate"><img src="media/hero_low.jpg" alt="Low view from the front left: the machine standing on its four feet." loading="lazy"><figcaption><b>Low</b> &nbsp;Four feet, 300 × 305 mm on the desk.</figcaption></figure>
     <figure class="plate"><img src="media/macro_ports.jpg" alt="Close view of a compression fitting in a printed port, with red coolant in the tube." loading="lazy"><figcaption><b>Port</b> &nbsp;G1/4, tapped after printing.</figcaption></figure>
     <figure class="plate"><img src="media/macro_knuckle.jpg" alt="Close view of a half-lap joint in the steel frame with two bolts." loading="lazy"><figcaption><b>Knuckle</b> &nbsp;Half-lap, two M5 bolts.</figcaption></figure>
     <figure class="plate"><img src="media/macro_tube.jpg" alt="Close view of two tubes of red coolant entering the graphics-card block." loading="lazy"><figcaption><b>Blood</b> &nbsp;Ruby coolant, soft tube.</figcaption></figure>
