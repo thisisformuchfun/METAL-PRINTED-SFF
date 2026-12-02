@@ -3,7 +3,7 @@
     blender -b build/marrow_hero.blend --python render/exploded.py -- still <name> [--factor 1] [--az -52 --el 17 --dist 2500]
     blender -b build/marrow_hero.blend --python render/exploded.py -- anim <name> --frames 0:47 --total 48
 
-Part offsets come from design/explode.json, the same table the web theatre uses.
+Part offsets come from design/explode.json, the same table the web theatre uses (--table explode_v2 for V2).
 """
 import json
 import math
@@ -17,7 +17,9 @@ from mathutils import Vector
 import marrow_scene as ms
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-TABLE = json.loads((REPO / "design" / "explode.json").read_text())
+_argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+_tab = _argv[_argv.index("--table") + 1] if "--table" in _argv else "explode"
+TABLE = json.loads((REPO / "design" / f"{_tab}.json").read_text())
 EN, ES = Vector(TABLE["basis"]["en"]), Vector(TABLE["basis"]["es"])
 
 
@@ -66,7 +68,7 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
     mode, name = argv[0], argv[1]
     o = dict(res="1600x900", spp="64", out=str(ms.BUILD / "stills"), factor="1", az="-52", el="17", dist="2500", lens="50",
-             frames="0:47", total="48", exposure="0.25", tx="0", ty="150", tz="170", fstop="16")
+             frames="0:47", total="48", exposure="0.25", tx="0", ty="150", tz="170", fstop="16", table="explode")
     for i in range(2, len(argv) - 1, 2):
         o[argv[i][2:]] = argv[i + 1]
     res = tuple(int(v) for v in o["res"].split("x"))

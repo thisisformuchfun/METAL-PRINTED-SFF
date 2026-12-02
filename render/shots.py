@@ -44,6 +44,19 @@ SHOTS = {
     "macro_ports": dict(loc=S(-190, 170, 190), tgt=S(-52, 262, 32), lens=90, fstop=6.3),
     "macro_knuckle": dict(loc=Vector((-170, 420, 300)), tgt=Vector((0, 292, 272)), lens=100, fstop=3.5),
     "macro_tube": dict(loc=S(120, 30, 190), tgt=S(-34, 86, 46), lens=90, fstop=5.6),
+    # --- V2 (build/marrow_v2_hero.blend)
+    "v2_hero": dict(loc=ms.orbit(-27, 12, 1300), tgt=C + Vector((0, -10, 8)), lens=50, fstop=10.0),
+    "v2_hero_right": dict(loc=ms.orbit(34, 15, 1300), tgt=C + Vector((8, -10, 8)), lens=50, fstop=10.0),
+    "v2_rear": dict(loc=ms.orbit(150, 11, 1260), tgt=C + Vector((0, 30, 10)), lens=50, fstop=10.0),
+    # the frame as frosted glass, the coolant in it lit: everything that is not frame, organ or sleeve hidden
+    "v2_ghost": dict(loc=ms.orbit(-38, 16, 1240), tgt=C + Vector((4, 10, 12)), lens=50, fstop=12.0, ghost=True,
+                     hide=("gpu_4090", "itx_board", "psu_atx", "radiator_240", "fan_120", "riser", "cable_", "ddc_pump", "scr_")),
+    "v2_ghost_rear": dict(loc=ms.orbit(140, 18, 1240), tgt=C + Vector((0, 20, 12)), lens=50, fstop=12.0, ghost=True,
+                          hide=("gpu_4090", "itx_board", "psu_atx", "radiator_240", "fan_120", "riser", "cable_", "ddc_pump", "scr_")),
+    # macro: the 4090's hilum, two clear sleeves into the frame terminals above the card's top edge
+    "v2_hilum": dict(loc=Vector((210, -130, 285)), tgt=Vector((42, 86, 180)), lens=100, fstop=5.6),
+    # macro: the rear vertebra (J4) under radiator B, two M5 screws across the canal
+    "v2_vertebra": dict(loc=Vector((150, 560, 170)), tgt=Vector((0, 294.5, 100)), lens=105, fstop=5.6),
 }
 
 
@@ -98,6 +111,35 @@ def show_only(prefixes):
 VARIANTS = {"frame_only": ("hero_front", ("frame_",))}
 
 
+_SAVED_MATS = {}
+
+
+def v2_look(sh):
+    """Per-shot V2 dressing: hide listed parts; 'ghost' swaps the frame to frosted glass and shows the coolant."""
+    root = bpy.data.objects["MARROW_ROOT"]
+    ghost = sh.get("ghost", False)
+    hide = sh.get("hide", ())
+    for o in root.children_recursive:
+        top = o
+        while top.parent is not None and top.parent != root:
+            top = top.parent
+        if any(top.name.startswith(p) for p in hide):
+            o.hide_render = True
+        if o.name.startswith("marrow_"):
+            o.hide_render = not ghost
+        if o.name.startswith("frame2_") and o.type == "MESH":
+            if o.name not in _SAVED_MATS:
+                _SAVED_MATS[o.name] = o.data.materials[0]
+            gm = bpy.data.materials.get("MAT_frame_ghost") or ms.mat_ghost()
+            mm = bpy.data.materials.get("MAT_marrow")
+            if mm is not None:                       # the marrow glows a little brighter in the ghost shots
+                mm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.8
+            o.data.materials[0] = gm if ghost else _SAVED_MATS[o.name]
+    fl = bpy.data.objects.get("floor")
+    if fl is not None and "floor" in hide:
+        fl.hide_render = True
+
+
 def render_still(name, out_dir, res=(1920, 1080), spp=96, depth=True, threads=4, exposure=0.0):
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -107,6 +149,8 @@ def render_still(name, out_dir, res=(1920, 1080), spp=96, depth=True, threads=4,
         show_only(only)
     else:
         show_only(None)
+    if bpy.data.objects.get("frame2_pelvis") is not None:
+        v2_look(SHOTS[name])
     sc = ms.render_settings(res=res, spp=spp, threads=threads, exposure=exposure)
     sh = apply_shot(name)
     cam = sc.camera

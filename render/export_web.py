@@ -1,6 +1,7 @@
 """Export the assembled scene for the web viewer (run inside Blender on build/marrow_web.blend):
 
     blender -b build/marrow_web.blend --python render/export_web.py
+    blender -b build/marrow_v2_web.blend --python render/export_web.py      (V2: build/web_v2_*_raw.glb)
 
 Writes build/web_parts_raw.glb (printed parts + loop, with simulated-temperature vertex colours on the
 two cold plates) and build/web_host_raw.glb (off-the-shelf hardware). gltfpack then compresses them into
@@ -15,6 +16,7 @@ import numpy as np
 REPO = pathlib.Path(__file__).resolve().parent.parent
 BUILD = REPO / "build"
 root = bpy.data.objects["MARROW_ROOT"]
+V2 = bpy.data.objects.get("frame2_pelvis") is not None
 groups = {}
 for n in ("steel", "alu", "loop", "host"):
     e = bpy.data.objects.new(n, None)
@@ -22,21 +24,25 @@ for n in ("steel", "alu", "loop", "host"):
     e.parent = root
     groups[n] = e
 
-PRINTED = {"gpu_block": "alu", "monoblock": "alu", "m2_sink": "alu", "heart": "alu"}
+PRINTED = {"gpu_block": "alu", "monoblock": "alu", "m2_sink": "alu", "heart": "alu",
+           "gpu_block_v2": "alu", "monoblock_v2": "alu", "heart_v2": "alu"}
 for o in list(root.children):
     if o.name in groups:
         continue
-    if o.name.startswith("frame_"):
-        o.parent = groups["steel"]
+    if o.name.startswith("marrow_"):                 # V2 coolant curves: the viewer draws its own from docs/data/v2.json
+        bpy.data.objects.remove(o, do_unlink=True)
+        continue
+    if o.name.startswith("frame_") or o.name.startswith("frame2_"):
+        o.parent = groups["steel"]                   # (in V2 the frame is aluminium; the group keeps its V1 name)
     elif o.name in PRINTED:
         o.parent = groups["alu"]
-    elif o.name.startswith("fit_") or re.match(r"T\d_", o.name):
+    elif o.name.startswith(("fit_", "sleeve_", "oring_", "adapter_")) or re.match(r"T\d_", o.name):
         o.parent = groups["loop"]
     else:
         o.parent = groups["host"]
 
 # simulated temperature -> vertex colours (linear RGB) on the two cold plates
-for name in ("gpu_block", "monoblock"):
+for name in (() if V2 else ("gpu_block", "monoblock")):
     p = BUILD / f"{name}_thermal.npz"
     ob = bpy.data.objects.get(name)
     if ob is None or not p.exists():
@@ -81,5 +87,6 @@ def export(path, objs):
     print("EXPORTED", path, round(path.stat().st_size / 1e6, 1), "MB")
 
 
-export(BUILD / "web_parts_raw.glb", [root, groups["steel"], groups["alu"], groups["loop"]])
-export(BUILD / "web_host_raw.glb", [root, groups["host"]])
+tag = "web_v2" if V2 else "web"
+export(BUILD / f"{tag}_parts_raw.glb", [root, groups["steel"], groups["alu"], groups["loop"]])
+export(BUILD / f"{tag}_host_raw.glb", [root, groups["host"]])

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 306" width="860" height="306" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Temperatures, V1 against V2</title>
+<desc>4090 hot spot, full load: V1 73.2 °C, V2 74.3 °C; CPU junction, full load: V1 89.7 °C, V2 88.3 °C; Warmest coolant, full load: V1 44.2 °C, V2 44.3 °C; 4090 hot spot, gaming: V1 65.4 °C, V2 66.1 °C; CPU junction, gaming: V1 68.5 °C, V2 67.3 °C; Warmest coolant, gaming: V1 40.1 °C, V2 40.2 °C. Fans at 1500 rpm.</desc>
+<rect x="0.5" y="0.5" width="859" height="305" rx="8" fill="#0d1117" stroke="#30363d"/>
+<text x="24.0" y="32.0" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="600">Same temperatures, give or take a degree</text>
+<text x="24.0" y="51.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">Fans at 1500 rpm. Less flow in V2 (4.4 against 5.0 L/min), but the CPU now gets the coolant straight from the radiators.</text>
+<rect x="24.0" y="67.0" width="10.0" height="10.0" fill="#338ced" rx="2"/>
+<text x="39.0" y="76.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">V1</text>
+<rect x="71.2" y="67.0" width="10.0" height="10.0" fill="#e76624" rx="2"/>
+<text x="86.2" y="76.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="400">V2</text>
+<line x1="232.0" y1="90.0" x2="232.0" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="232.0" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">40 °C</text>
+<line x1="318.3" y1="90.0" x2="318.3" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="318.3" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">50 °C</text>
+<line x1="404.7" y1="90.0" x2="404.7" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="404.7" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">60 °C</text>
+<line x1="491.0" y1="90.0" x2="491.0" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="491.0" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">70 °C</text>
+<line x1="577.3" y1="90.0" x2="577.3" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="577.3" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">80 °C</text>
+<line x1="663.7" y1="90.0" x2="663.7" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="663.7" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">90 °C</text>
+<line x1="750.0" y1="90.0" x2="750.0" y2="272.0" stroke="#21262d" stroke-width="1"/>
+<text x="750.0" y="290.0" font-size="11" fill="#9198a1" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">100 °C</text>
+<text x="24.0" y="110.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">4090 hot spot, full load</text>
+<line x1="518.6" y1="106.0" x2="528.1" y2="106.0" stroke="#3d444d" stroke-width="3"/>
+<circle cx="518.6" cy="106.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="528.1" cy="106.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="540.1" y="110.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">+1.1 K</text>
+<text x="24.0" y="140.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">CPU junction, full load</text>
+<line x1="649.0" y1="136.0" x2="661.1" y2="136.0" stroke="#3d444d" stroke-width="3"/>
+<circle cx="661.1" cy="136.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="649.0" cy="136.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="673.1" y="140.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">−1.4 K</text>
+<text x="24.0" y="170.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Warmest coolant, full load</text>
+<line x1="268.3" y1="166.0" x2="269.1" y2="166.0" stroke="#3d444d" stroke-width="3"/>
+<circle cx="268.3" cy="166.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="269.1" cy="166.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="281.1" y="170.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">+0.1 K</text>
+<text x="24.0" y="200.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">4090 hot spot, gaming</text>
+<line x1="451.3" y1="196.0" x2="457.3" y2="196.0" stroke="#3d444d" stroke-width="3"/>
+<circle cx="451.3" cy="196.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="457.3" cy="196.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="469.3" y="200.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">+0.7 K</text>
+<text x="24.0" y="230.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">CPU junction, gaming</text>
+<line x1="467.7" y1="226.0" x2="478.0" y2="226.0" stroke="#3d444d" stroke-width="3"/>
+<circle cx="478.0" cy="226.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="467.7" cy="226.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="490.0" y="230.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">−1.2 K</text>
+<text x="24.0" y="260.0" font-size="12" fill="#f0f6fc" text-anchor="start" font-weight="400">Warmest coolant, gaming</text>
+<line x1="232.9" y1="256.0" x2="233.7" y2="256.0" stroke="#3d444d" stroke-width="3"/>
+<circle cx="232.9" cy="256.0" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="233.7" cy="256.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="245.7" y="260.0" font-size="11" fill="#9198a1" text-anchor="start" font-weight="400" font-variant-numeric="tabular-nums">+0.1 K</text>
+</svg>
