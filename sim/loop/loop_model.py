@@ -95,13 +95,20 @@ def rad_wk(rpm):
     return ASSUME["rad_wk_at_1500"] * (rpm / 1500.0) ** ASSUME["rad_rpm_exp"]
 
 
-def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
+def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0, plumbing=None, order="v1"):
+    """plumbing: optional dp(Q) callable (kPa, L/min) for everything between the organs, replacing the
+    lump-sum fittings allowance (sim/v2/hydraulics.py builds one for V1's tubes or V2's canals).
+    order: "v1" pump -> 4090 -> monoblock -> radiator A -> radiator B -> pump;
+           "v2" pump -> 4090 -> radiator B -> radiator A -> monoblock -> pump (the frame-manifold loop)."""
     a = ASSUME
     g, m = blocks["gpu_block"][material], blocks["monoblock"][material]
 
+    def links(q):
+        return plumbing(q) if plumbing is not None else a["n_fittings"] * a["k_fittings"] * q ** 2
+
     def sys_dp(q):
         return (g["k"] * q ** g["n"] + m["k"] * q ** m["n"] + 2 * a["k_radiator"] * q ** 2
-                + a["n_fittings"] * a["k_fittings"] * q ** 2 + a["k_heart"] * q ** 2)
+                + links(q) + a["k_heart"] * q ** 2)
 
     q = operating_point(sys_dp, pump_speed)
     mdot = q / 60000.0 * a["rho"]
@@ -112,17 +119,29 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
     eff = 1.0 - math.exp(-wk / C)                # water-side effectiveness of one radiator
     # steady state: T after pump (= GPU inlet) is T0; walk the loop
     # unknown T0; heat rejected must equal p_tot -> solve linear relation
+    p_mono = load["cpu"] + load["vrm"] + load.get("aux", 0.0)
+
     def loop(T0):
         T = T0
         Tg_in = T
         T += load["gpu"] / C
-        Tm_in = T
-        T += (load["cpu"] + load["vrm"] + load.get("aux", 0.0)) / C
-        Tr_in = T
-        mids = []
-        for _ in range(2):
-            T -= eff * (T - a["ambient_c"])
+        if order == "v2":
+            Tr_in = T
+            mids = []
+            for _ in range(2):
+                T -= eff * (T - a["ambient_c"])
+                mids.append(T)
+            Tm_in = T
+            T += p_mono / C
             mids.append(T)
+        else:
+            Tm_in = T
+            T += p_mono / C
+            Tr_in = T
+            mids = []
+            for _ in range(2):
+                T -= eff * (T - a["ambient_c"])
+                mids.append(T)
         T += a["pump_heat_w"] * pump_speed ** 3 / C
         return T, Tg_in, Tm_in, Tr_in, mids
     lo, hi = a["ambient_c"], a["ambient_c"] + 120.0
@@ -133,7 +152,7 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
         else:
             hi = mid
     T0 = 0.5 * (lo + hi)
-    _, Tg_in, Tm_in, Tr_in, (Tra_out, Trb_out) = loop(T0)
+    _, Tg_in, Tm_in, Tr_in, mids = loop(T0)
     Rg = g["R_k"] * q ** g["R_n"]
     Rc = m["R_k"] * q ** m["R_n"]
     p_die = load["gpu"] * g["die_share"]
@@ -142,7 +161,11 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
     cpu_ihs = Tm_in + Rc * load["cpu"]
     cpu_tj = cpu_ihs + (a["cpu_tim_k_per_w"] + a["cpu_package_k_per_w"]) * load["cpu"]
     # coolant temperature in each tube, in loop order (pump -> 4090 -> monoblock -> radiator A -> radiator B -> pump)
-    tubes = dict(T1_heart_gpu=Tg_in, T2_gpu_mono=Tm_in, T3_mono_radA=Tr_in, T4_radA_radB=Tra_out, T5_radB_heart=Trb_out)
+    if order == "v2":   # the canals, named as in design/canals.py
+        tubes = dict(P_heart_gpu=Tg_in, K_gpu_radB=Tr_in, R_radB_radA=mids[0], M_radA_mono=Tm_in, H_mono_heart=mids[2])
+    else:
+        tubes = dict(T1_heart_gpu=Tg_in, T2_gpu_mono=Tm_in, T3_mono_radA=Tr_in, T4_radA_radB=mids[0], T5_radB_heart=mids[1])
+    T_max = max(Tr_in, Tm_in + p_mono / C)
     # where the degrees go, from the room to each chip
     budget = dict(
         gpu=[["Room", a["ambient_c"]], ["Radiators", Tg_in - a["ambient_c"]], ["Cold plate", Rg * p_die],
@@ -150,12 +173,12 @@ def solve(material, blocks, load, rpm, pump_speed=1.0, rad_scale=1.0):
         cpu=[["Room", a["ambient_c"]], ["Radiators", Tm_in - a["ambient_c"]], ["Cold plate", Rc * load["cpu"]],
              ["Paste", a["cpu_tim_k_per_w"] * load["cpu"]], ["Inside the chip", a["cpu_package_k_per_w"] * load["cpu"]]])
     parts_dp = dict(gpu_block=g["k"] * q ** g["n"], monoblock=m["k"] * q ** m["n"], radiators=2 * a["k_radiator"] * q ** 2,
-                    fittings=a["n_fittings"] * a["k_fittings"] * q ** 2, pump_top=a["k_heart"] * q ** 2)
+                    fittings=links(q), pump_top=a["k_heart"] * q ** 2)
     return dict(material=material, rpm=rpm, flow_lpm=round(q, 2), loop_dp_kpa=round(sys_dp(q), 1),
                 dp_gpu_kpa=round(g["k"] * q ** g["n"], 2), dp_mono_kpa=round(m["k"] * q ** m["n"], 2),
                 heat_w=round(p_tot, 0), coolant_gpu_in_c=round(Tg_in, 1), coolant_mono_in_c=round(Tm_in, 2),
-                coolant_max_c=round(Tr_in, 1),
-                coolant_rise_k=round(Tr_in - Tg_in, 1), delta_coolant_ambient_k=round(Tr_in - a["ambient_c"], 1),
+                coolant_max_c=round(T_max, 1),
+                coolant_rise_k=round(T_max - min(Tg_in, Tm_in), 1), delta_coolant_ambient_k=round(T_max - a["ambient_c"], 1),
                 R_gpu_k_per_w=round(Rg, 4), R_cpu_k_per_w=round(Rc, 4),
                 gpu_die_c=round(gpu_die, 1), gpu_hotspot_c=round(gpu_hot, 1),
                 cpu_ihs_c=round(cpu_ihs, 1), cpu_tj_c=round(cpu_tj, 1),

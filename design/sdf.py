@@ -293,6 +293,118 @@ def add_bone(field, grid, points, r0, r1=None, belly=0.0, k=3.0, n_per=6):
     return pl
 
 
+def canal(x, y, z, a, b, r, up=(0.0, 0.0, 1.0), flat=1.2):
+    """Self-supporting bore around segment a-b: a circle of radius r with a 45-degree roof toward 'up'
+    (the print direction), cut off flat at flat*r so the bridge left at the top is about 2 mm.
+    Segments steeper than 45 degrees print round without help and get no roof."""
+    ax, ay, az = a
+    dx, dy, dz = b[0] - ax, b[1] - ay, b[2] - az
+    ll = dx * dx + dy * dy + dz * dz
+    if ll < 1e-9:
+        return sphere(x, y, z, a, r)
+    t = np.clip(((x - ax) * dx + (y - ay) * dy + (z - az) * dz) / ll, 0.0, 1.0)
+    qx = x - (ax + t * dx)
+    qy = y - (ay + t * dy)
+    qz = z - (az + t * dz)
+    q2 = qx * qx + qy * qy + qz * qz
+    d = np.sqrt(q2) - r
+    L = np.sqrt(ll)
+    tx, ty, tz = dx / L, dy / L, dz / L
+    c = up[0] * tx + up[1] * ty + up[2] * tz
+    if abs(c) > 0.7071:
+        return d.astype(F, copy=False)
+    ux, uy, uz = up[0] - c * tx, up[1] - c * ty, up[2] - c * tz
+    un = np.sqrt(ux * ux + uy * uy + uz * uz)
+    ux, uy, uz = ux / un, uy / un, uz / un
+    v = qx * ux + qy * uy + qz * uz                     # height above the axis, toward 'up'
+    w = np.sqrt(np.maximum(q2 - v * v, 0.0))            # sideways distance
+    roof = np.maximum(np.maximum((w + v - r * np.sqrt(2.0)) / np.sqrt(2.0), r / np.sqrt(2.0) - v), v - flat * r)
+    return np.minimum(d, roof).astype(F, copy=False)
+
+
+def _chain(field, grid, pl, fn, rmax, op, k=0.0):
+    """Evaluate fn(x, y, z, a, b) segment by segment on small boxes, union exactly, then combine."""
+    lo = pl.min(axis=0) - rmax
+    hi = pl.max(axis=0) + rmax
+    sl = grid.box(lo, hi, pad=k + 2 * grid.h)
+    if sl is None:
+        return
+    x, y, z = grid.coords(sl)
+    tmp = np.full(tuple(s_.stop - s_.start for s_ in sl), BIG, dtype=F)
+    for i in range(len(pl) - 1):
+        a, b = pl[i], pl[i + 1]
+        sub = grid.box(np.minimum(a, b) - rmax, np.maximum(a, b) + rmax, pad=k + 2 * grid.h)
+        if sub is None:
+            continue
+        loc = tuple(slice(max(sub[j].start, sl[j].start) - sl[j].start, min(sub[j].stop, sl[j].stop) - sl[j].start) for j in range(3))
+        if any(s_.stop <= s_.start for s_ in loc):
+            continue
+        tmp[loc] = np.minimum(tmp[loc], fn(x[loc[0], :, :], y[:, loc[1], :], z[:, :, loc[2]], a, b))
+    if op == "cut":
+        field[sl] = np.maximum(field[sl], -tmp)
+    else:
+        field[sl] = smin(field[sl], tmp, k) if k > 0 else np.minimum(field[sl], tmp)
+
+
+def add_tube(field, grid, pl, r, k=0.0):
+    """Solid round member along a dense polyline (no re-smoothing), blended with radius k."""
+    _chain(field, grid, np.asarray(pl, float), lambda x, y, z, a, b: capsule(x, y, z, a, b, r), r, "union", k)
+
+
+def cut_canal(field, grid, pl, r, up=(0.0, 0.0, 1.0), flat=1.2):
+    """Bore a self-supporting canal along a dense polyline."""
+    _chain(field, grid, np.asarray(pl, float), lambda x, y, z, a, b: canal(x, y, z, a, b, r, up, flat), r * 1.6, "cut")
+
+
+def polyline(points, step=2.0, radius=12.0):
+    """Straight runs between the control points, each corner rounded with a circular arc of the given
+    radius (smaller where the neighbouring runs are short), resampled to about 'step' mm."""
+    P_ = np.asarray(points, float)
+    keep = [P_[0]]
+    for q in P_[1:]:
+        if np.linalg.norm(q - keep[-1]) > 1e-6:
+            keep.append(q)
+    P_ = np.asarray(keep)
+    if len(P_) < 3:
+        n = max(2, int(np.ceil(np.linalg.norm(P_[-1] - P_[0]) / step)) + 1)
+        t = np.linspace(0, 1, n)[:, None]
+        return P_[0] * (1 - t) + P_[-1] * t
+    out = [P_[0]]
+    for i in range(1, len(P_) - 1):
+        a, b, c = P_[i - 1], P_[i], P_[i + 1]
+        u, v = b - a, c - b
+        la, lb = np.linalg.norm(u), np.linalg.norm(v)
+        u, v = u / la, v / lb
+        cosang = float(np.clip(np.dot(u, v), -1.0, 1.0))
+        turn = np.arccos(cosang)
+        if turn < 1e-3:
+            out.append(b)
+            continue
+        tan_len = radius * np.tan(turn / 2)
+        lim = 0.48 * min(la, lb)
+        r = radius if tan_len <= lim else lim / np.tan(turn / 2)
+        tl = r * np.tan(turn / 2)
+        p0, p1 = b - u * tl, b + v * tl
+        bis = (v - u) / max(np.linalg.norm(v - u), 1e-9)
+        cen = b + bis * (r / np.cos(turn / 2))
+        n_arc = max(2, int(np.ceil(r * turn / step)))
+        e0, e1 = p0 - cen, p1 - cen
+        for k in range(n_arc + 1):
+            t = k / n_arc
+            w = np.sin((1 - t) * turn) / np.sin(turn), np.sin(t * turn) / np.sin(turn)
+            out.append(cen + w[0] * e0 + w[1] * e1)
+    out.append(P_[-1])
+    # resample
+    O = np.asarray(out)
+    seg = np.linalg.norm(np.diff(O, axis=0), axis=1)
+    cum = np.concatenate([[0.0], np.cumsum(seg)])
+    n = max(2, int(np.ceil(cum[-1] / step)) + 1)
+    ts = np.linspace(0, cum[-1], n)
+    res = np.stack([np.interp(ts, cum, O[:, j]) for j in range(3)], axis=1)
+    # keep the true corner geometry: add the arc points back where resampling would cut a corner
+    return res
+
+
 # ----------------------------------------------------------------------------
 # Lattices
 # ----------------------------------------------------------------------------

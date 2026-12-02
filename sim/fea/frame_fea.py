@@ -138,10 +138,14 @@ def load_points():
     return L
 
 
-def solve(hv=1.5):
+def solve(hv=1.5, vox=None, loads_fn=None, crown_pt=None, mat=None, out=None, parts=None, notes=None, tag=""):
+    """V1 by default; sim/v2/frame2_fea.py passes the V2 frame, its loads, crown point and metal."""
     t0 = time.time()
-    OUT.mkdir(parents=True, exist_ok=True)
-    occ, lo, hv = voxelise(hv)
+    out = out or OUT
+    out.mkdir(parents=True, exist_ok=True)
+    mat = mat or dict(E=E_MOD, nu=NU, rho=RHO, yield_=YIELD, source="JLC3DP 316L SLM datasheet values")
+    parts = parts or list(FRM.SEGMENTS)
+    occ, lo, hv = (vox or voxelise)(hv)
     h = hv * 1e-3
     solid = occ > 0
     nx, ny, nz = solid.shape
@@ -157,7 +161,7 @@ def solve(hv=1.5):
     ncoord = np.stack(np.unravel_index(uniq, nid.shape), axis=1) * hv + lo        # mm
     print(f"  mesh: {ne:,} hex elements, {nn:,} nodes, {3 * nn:,} dof  ({time.time() - t0:.0f}s)", flush=True)
 
-    Ke, Bc, D = hex_ke(h, E_MOD, NU)
+    Ke, Bc, D = hex_ke(h, mat["E"], mat["nu"])
     dofs = (3 * conn[:, :, None] + np.arange(3)[None, None, :]).reshape(ne, 24)
     rows = np.repeat(dofs, 24, axis=1).ravel()
     cols = np.tile(dofs, (1, 24)).ravel()
@@ -169,8 +173,8 @@ def solve(hv=1.5):
     ecen = (el + 0.5) * hv + lo                                                    # mm
     tree_n = cKDTree(ncoord)
     # self weight: lumped to nodes
-    node_mass = np.bincount(conn.ravel(), minlength=nn) * (RHO * h ** 3 / 8.0)
-    loads = load_points()
+    node_mass = np.bincount(conn.ravel(), minlength=nn) * (mat["rho"] * h ** 3 / 8.0)
+    loads = (loads_fn or load_points)()
     lump = np.zeros(nn)
     for (pt, m, _) in loads:
         idx = tree_n.query_ball_point(pt, r=5.5)
@@ -187,7 +191,7 @@ def solve(hv=1.5):
         idx = tree_n.query_ball_point(ft, r=7.5)
         idx = [i for i in idx if ncoord[i, 2] < 3.6]
         fix_feet[idx] = True
-    crown = np.array(FRM.crown_path()[4])
+    crown = np.array(crown_pt if crown_pt is not None else FRM.crown_path()[4])
     fix_crown = np.zeros(nn, dtype=bool)
     fix_crown[tree_n.query_ball_point(crown, r=20.0)] = True
 
@@ -245,7 +249,7 @@ def solve(hv=1.5):
                    max_disp_mm=float(umag.max() * 1e3),
                    vm_max_raw_MPa=float(vm.max() / 1e6), vm_max_smoothed_MPa=float(vms.max() / 1e6),
                    vm_p999_MPa=float(np.percentile(vms, 99.9) / 1e6), vm_p99_MPa=float(np.percentile(vms, 99) / 1e6),
-                   safety_factor_yield=float(YIELD / max(vms.max(), 1.0)),
+                   safety_factor_yield=float(mat["yield_"] / max(vms.max(), 1.0)),
                    reaction_N=[float(v) for v in react], applied_N=[float(mtot.sum() * g) for g in gvec])
         print("  ", json.dumps(out), flush=True)
         return out, u.reshape(-1, 3), vms
@@ -260,22 +264,22 @@ def solve(hv=1.5):
     for r, vm in ((r1, vm1), (r2, vm2), (r3, vm3)):
         i = int(vm.argmax())
         r["vm_max_location_mm"] = [float(v) for v in ecen[i]]
-        r["vm_max_part"] = list(FRM.SEGMENTS)[int(occ[tuple(el[i])]) - 1] if occ[tuple(el[i])] <= 5 else "joint"
+        r["vm_max_part"] = parts[int(occ[tuple(el[i])]) - 1] if occ[tuple(el[i])] <= len(parts) else "joint"
 
     summary = dict(voxel_mm=hv, elements=int(ne), nodes=int(nn), dof=int(3 * nn),
-                   material=dict(E_GPa=E_MOD / 1e9, nu=NU, rho=RHO, yield_MPa=YIELD / 1e6,
-                                 source="JLC3DP 316L SLM datasheet values"),
+                   material=dict(E_GPa=mat["E"] / 1e9, nu=mat["nu"], rho=mat["rho"], yield_MPa=mat["yield_"] / 1e6,
+                                 source=mat["source"]),
                    mass_frame_kg=mass_frame, mass_components_kg=mass_comp,
                    loads=[dict(label=l, mass_kg=round(m, 4), at=[float(v) for v in p]) for (p, m, l) in loads],
                    cases=cases, wall_time_s=time.time() - t0,
-                   notes=["joints modelled as bonded (clamped by 2 x M5 each)",
-                          "voxel hex-8 mesh: bending of the slimmest ribs is resolved by only ~4-6 elements, "
-                          "so deflections are likely under-predicted by 10-25 %; stresses are neighbourhood-averaged"])
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    np.savez_compressed(OUT / "fields.npz", ecen=ecen.astype(np.float32), ncoord=ncoord.astype(np.float32),
+                   notes=notes or ["joints modelled as bonded (clamped by 2 x M5 each)",
+                                   "voxel hex-8 mesh: bending of the slimmest ribs is resolved by only ~4-6 elements, "
+                                   "so deflections are likely under-predicted by 10-25 %; stresses are neighbourhood-averaged"])
+    (out / f"summary{tag}.json").write_text(json.dumps(summary, indent=1))
+    np.savez_compressed(out / f"fields{tag}.npz", ecen=ecen.astype(np.float32), ncoord=ncoord.astype(np.float32),
                         u1=u1.astype(np.float32), u2=u2.astype(np.float32), u3=u3.astype(np.float32),
                         vm1=vm1.astype(np.float32), vm2=vm2.astype(np.float32), vm3=vm3.astype(np.float32))
-    print("  wrote", OUT / "summary.json", f"({time.time() - t0:.0f}s)")
+    print("  wrote", out / f"summary{tag}.json", f"({time.time() - t0:.0f}s)")
     return summary
 
 
