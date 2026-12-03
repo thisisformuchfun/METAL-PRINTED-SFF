@@ -165,7 +165,23 @@ def materials():
     MATS["fitting"] = mat_simple("MAT_fit_blacknickel", (0.09, 0.09, 0.10), rough=0.22, metallic=1.0)
     MATS["rubber"] = mat_simple("MAT_rubber", (0.02, 0.02, 0.022), rough=0.7)
     MATS["floor"] = mat_simple("MAT_floor", (0.0045, 0.005, 0.006), rough=0.5)
+    # V2: the manifold frame is AlSi10Mg too; tumbled rather than bead-blasted, so it reads a shade darker
+    MATS["alu_frame"] = mat_printed("MAT_printed_AlSi10Mg_frame", (0.56, 0.565, 0.58), 0.33, grain=0.17, sparkle=0.26)
+    MATS["ghost"] = mat_ghost()
+    MATS["marrow"] = mat_simple("MAT_marrow", (0.62, 0.012, 0.03), rough=0.22, emission=(0.95, 0.04, 0.07), strength=1.8)
+    MATS["acrylic"] = mat_tube("MAT_sleeve_acrylic")
     return MATS
+
+
+def mat_ghost(name="MAT_frame_ghost"):
+    """Frosted, slightly blue glass: the V2 frame shown as a shell, so the coolant inside it can be seen."""
+    m, nt, b = _nodes(name)
+    b.inputs["Base Color"].default_value = (0.82, 0.88, 0.94, 1)
+    b.inputs["Roughness"].default_value = 0.22
+    b.inputs["Transmission Weight"].default_value = 1.0
+    b.inputs["IOR"].default_value = 1.30
+    b.inputs["Alpha"].default_value = 0.38
+    return m
 
 
 # ----------------------------------------------------------------------------
@@ -229,11 +245,18 @@ PRINTED = [
 ]
 
 
-def add_printed(lod="hero", only=None):
+PRINTED_V2 = [
+    ("gpu_block_v2", M_GPU, "alu"), ("monoblock_v2", M_BOARD, "alu"), ("m2_sink", M_BOARD, "alu"), ("heart_v2", M_HEART, "alu"),
+    ("frame2_pelvis", None, "alu_frame"), ("frame2_lumbar", None, "alu_frame"), ("frame2_thoracic", None, "alu_frame"),
+    ("frame2_dorsal", None, "alu_frame"),
+]
+
+
+def add_printed(lod="hero", only=None, variant="v1"):
     mats = materials()
     coll = collection("printed")
     objs = {}
-    for name, M, mk in PRINTED:
+    for name, M, mk in (PRINTED_V2 if variant == "v2" else PRINTED):
         if only and name not in only:
             continue
         p = BUILD / f"{name}_{lod}.ply"
@@ -467,7 +490,7 @@ def place(root_obj, matrix, coll=None):
     return root_obj
 
 
-def add_components():
+def add_components(variant="v1"):
     try:
         import pc_parts
     except Exception as ex:  # noqa: BLE001
@@ -485,7 +508,10 @@ def add_components():
     R = L["rad"]
     for i, zc in enumerate(R["centres_z"]):
         rad = pc_parts.build_radiator_240(L)
-        place(rad, Matrix.Translation(Vector((0, R["y_core0"] + R["core"][1] / 2, zc))))
+        M_rad = Matrix.Translation(Vector((0, R["y_core0"] + R["core"][1] / 2, zc)))
+        if variant == "v2":           # V2: turned so the ports face the rear spine (mirror in y about the core)
+            M_rad = M_rad @ Matrix.Scale(-1.0, 4, (0.0, 1.0, 0.0))
+        place(rad, M_rad)
         out[f"rad{i}"] = rad
         for j, fx in enumerate((-60.0, 60.0)):
             fan = pc_parts.build_fan_120(L)
@@ -671,13 +697,75 @@ def render_still(path, **kw):
     print("RENDERED", path, flush=True)
 
 
-def build(lod="hero", components=True, tubes=True, floor=True, only=None, cables=True):
+def v2_paths():
+    return json.loads((BUILD / "v2_paths.json").read_text())
+
+
+def add_torus(name, centre, axis, R, r, mat, coll):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=48, minor_segments=12, location=centre)
+    o = bpy.context.object
+    o.name = name
+    o.rotation_euler = Vector(axis).to_track_quat("Z", "Y").to_euler()
+    o.data.materials.append(mat)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    adopt(o, coll)
+    return o
+
+
+def add_v2_plumbing():
+    """Sleeves (clear acrylic, ruby core, an O-ring near each end) at every organ terminal, black-nickel G1/4
+    adapters at the radiator ports, and the coolant inside the canals (hidden unless a shot asks for it)."""
+    d = v2_paths()
+    mats = materials()
+    coll = collection("v2_plumbing")
+    out = {}
+    so, si = d["sleeve"]["od"] / 2, d["sleeve"]["id"] / 2
+    for k, t in d["terminals"].items():
+        a, b = Vector(t["sleeve"][0]), Vector(t["sleeve"][1])
+        ax = (b - a).normalized()
+        if t["kind"] == "sleeve":
+            out["sleeve_" + k] = add_cylinder("sleeve_" + k, a, b, so, mats["acrylic"], coll, verts=48)
+            out["sleeve_core_" + k] = add_cylinder("sleeve_core_" + k, a + ax * 0.3, b - ax * 0.3, si - 0.05, mats["coolant"], coll, verts=32)
+            for j, u in enumerate((3.5, (b - a).length - 3.5)):
+                add_torus(f"oring_{k}_{j}", a + ax * u, ax, 5.55, 0.75, mats["rubber"], coll)
+        else:
+            face = Vector(t["face"])
+            y0 = L["rad"]["y_rear"]
+            p0 = Vector((face.x, y0, face.z))
+            out["adapter_" + k] = add_cylinder("adapter_" + k, p0, p0 + Vector((0, 4.0, 0)), 8.6, mats["fitting"], coll, verts=6)
+            add_cylinder("adapter_neck_" + k, p0 + Vector((0, 4.0, 0)), face + Vector((0, 0.4, 0)), 6.0, mats["fitting"], coll, verts=40)
+    # marrow: the coolant in the canals, as curves with a round bevel
+    mcoll = collection("v2_marrow")
+    for k, r in d["runs"].items():
+        cu = bpy.data.curves.new("marrow_" + k, "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = d["canal_r"] - 0.15
+        cu.bevel_resolution = 4
+        cu.use_fill_caps = True
+        sp = cu.splines.new("POLY")
+        sp.points.add(len(r["pts"]) - 1)
+        for i, q in enumerate(r["pts"]):
+            sp.points[i].co = (q[0], q[1], q[2], 1.0)
+        o = bpy.data.objects.new("marrow_" + k, cu)
+        o.data.materials.append(mats["marrow"])
+        mcoll.objects.link(o)
+        o.parent = STATE["root"]
+        o.hide_render = True
+        out["marrow_" + k] = o
+    STATE["v2"] = out
+    return out
+
+
+def build(lod="hero", components=True, tubes=True, floor=True, only=None, cables=True, variant="v1"):
     reset()
-    add_printed(lod=lod, only=only)
+    add_printed(lod=lod, only=only, variant=variant)
     if components:
-        add_components()
+        add_components(variant=variant)
         add_fasteners()
-        if tubes:
+        if variant == "v2":
+            add_v2_plumbing()
+        elif tubes:
             add_loop()
         if cables:
             add_riser_and_cables()

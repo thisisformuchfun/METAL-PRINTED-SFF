@@ -290,6 +290,38 @@ FRAME = dict(
     crown_z=368.0,
 )
 
+# ----------------------------------------------------------------------------
+# V2: the skeleton is the manifold. One coolant canal runs inside the frame's ring
+# (keel, front spine, crown, rear spine); every organ plugs into it at a "hilum".
+# ----------------------------------------------------------------------------
+V2 = dict(
+    frame_material="AlSi10Mg",           # one metal in the whole loop (see sim/v2 for the 316L option)
+    canal_r=5.0,                         # 10 mm bore in the bones
+    canal_flat=1.2,                      # teardrop roof truncated at 1.2 r (2.1 mm flat bridge)
+    bone_r=8.0,                          # wet bones: 16 mm OD, >= 1.8 mm wall everywhere
+    duct_r=4.0, duct_bone_r=6.6,         # ducts inside the organs: 8 mm bore
+    spine_x=12.0,                        # front spine moved right of the PCIe riser
+    rear_y=294.5,                        # rear spine moved back for wet-bone clearance
+    # every organ-to-frame connection: a clear acrylic sleeve, Ø12 x 22, one O-ring each end,
+    # in reamed Ø12 H8 bores (printed Ø11.4 and reamed)
+    sleeve_od=12.0, sleeve_id=8.0, sleeve_len=22.0, bore_pilot=11.4, bore_depth=11.0, sleeve_gap=2.0,
+    hilum_r=10.0,                        # boss radius around a hilum or terminal bore
+    # radiators turned round so their ports face the rear spine; G1/4 -> Ø12 spigot adapters
+    rad_ports_rear=True,
+    # vertebra flanges at the joints the canal crosses: horizontal faces, O-ring gland in the lower face,
+    # two M5 screws on the x axis (the leaning spine drifts in y, never toward them)
+    flange_od=37.0, flange_t=5.0, flange_bolts=2, flange_bolt_circle=27.0, flange_bolt="M5",
+    oring_flange=(14.0, 2.0),            # ID, cross-section (mm)
+    oring_sleeve=(9.0, 1.5),             # in a groove at each end of the sleeve (groove root 9.6 mm)
+    # hilum positions in each organ's own frame
+    gpu_hilum=dict(inlet=(190.0, 124.0), outlet=(166.0, 124.0), z=20.0),      # GPU frame, faces +y
+    mono_hilum=dict(inlet=(89.0, 174.0), outlet=(115.0, 174.0), z=30.0),      # BOARD frame, faces +y
+    heart_ports=dict(inlet=(2.0, 47.0), outlet=(-24.0, 44.0), face_z=4.0),     # HEART frame, faces -z
+    # joints (world z of the horizontal flange faces, or the crown plane)
+    joints=dict(J3=40.0, J1=228.0, J5=313.5, J4=100.0),
+    roughness_um=30.0,                   # equivalent sand-grain roughness of an as-printed bore [ASM]
+)
+
 MASSES = dict(  # kg, for FEA load cases  [ASM]
     gpu_pcb=GPU["mass_pcb_kg"], board=BOARD["mass_kg"], ram=0.08, psu=PSU["mass_kg"],
     radiator_wet=RAD["mass_kg"] + 2 * RAD["fan_mass_kg"] + RAD["coolant_ml"] / 1000.0,

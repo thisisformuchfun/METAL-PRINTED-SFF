@@ -29,6 +29,16 @@ jpg $S/macro_ports.png  docs/media/macro_ports.jpg   1600
 jpg $S/macro_knuckle.png docs/media/macro_knuckle.jpg 1600
 jpg $S/macro_tube.png   docs/media/macro_tube.jpg    1600
 # (the exploded views and the assembly loop are cropped and written by tools/make_readme_media.py)
+# V2 (the frame as the manifold): render/shots.py v2_* and render/exploded.py --table explode_v2
+jpg $S/v2_hero.png       docs/media/v2_hero.jpg       1920 2
+for n in v2_ghost v2_ghost_rear v2_rear v2_hilum v2_vertebra; do jpg $S/$n.png docs/media/$n.jpg 1600; done
+# the exploded still is framed wide: crop it to the parts (and off the floor's edge)
+[ -f $S/v2_exploded.png ] && ffmpeg -y -loglevel error -i $S/v2_exploded.png -vf "crop=1560:878:130:0" -q:v 3 docs/media/v2_exploded.jpg
+# V2 viewer screenshots (tools/shoot_v2.js)
+for m in glass glass-bare undock bone; do
+  [ -f build/v2_shots/v2-$m.png ] && ffmpeg -y -loglevel error -i build/v2_shots/v2-$m.png -vf "scale=1600:-2:flags=lanczos" -q:v 4 docs/readme/v2-viewer-$m.jpg
+done
+[ -f docs/readme/v2-viewer-glass-bare.jpg ] && cp docs/readme/v2-viewer-glass-bare.jpg docs/readme/v2-viewer.jpg
 # theatre screenshots for the README (tools/shoot_theatre.js)
 for m in whole exploded heat flow inside; do
   [ -f build/theatre_shots/theatre-$m.png ] && ffmpeg -y -loglevel error -i build/theatre_shots/theatre-$m.png -vf "scale=1600:-2:flags=lanczos" -q:v 4 docs/readme/theatre-$m.jpg
@@ -41,7 +51,7 @@ done
 # viewer bundles (three.js included); skipped where esbuild is not installed
 ESBUILD=${ESBUILD:-/opt/tools/web/node_modules/.bin/esbuild}
 if [ -x "$ESBUILD" ]; then
-  for v in viewer theatre; do
+  for v in viewer theatre v2; do
     NODE_PATH=$(dirname "$(dirname "$ESBUILD")") "$ESBUILD" docs/js/$v.src.js --bundle --minify --format=iife --target=es2019 --outfile=docs/js/$v.bundle.js --log-level=warning
   done
 fi
@@ -51,6 +61,10 @@ if [ -f build/web_parts_raw.glb ]; then
   $GLTFPACK -i build/web_parts_raw.glb -o docs/model/marrow.glb -cc -kn -km -vp 14 >/dev/null
   $GLTFPACK -i build/web_host_raw.glb -o docs/model/marrow_host.glb -cc -kn -km -si 0.22 -vp 13 >/dev/null
   ls -la docs/model
+fi
+if [ -f build/web_v2_parts_raw.glb ]; then
+  $GLTFPACK -i build/web_v2_parts_raw.glb -o docs/model/marrow_v2.glb -cc -kn -km -vp 14 >/dev/null
+  $GLTFPACK -i build/web_v2_host_raw.glb -o docs/model/marrow_v2_host.glb -cc -kn -km -si 0.22 -vp 13 >/dev/null
 fi
 if [ -f build/web_cut_raw.glb ]; then $GLTFPACK -i build/web_cut_raw.glb -o docs/model/marrow_cut.glb -cc -kn -km -vp 14 >/dev/null; fi
 

@@ -1,0 +1,66 @@
+{
+ "name": "frame2_pelvis",
+ "material": "AlSi10Mg",
+ "frame": "world",
+ "voxel_mm": 0.5,
+ "volume_cm3": 130.51,
+ "mass_g": 348.5,
+ "bbox_mm": [
+  254.4,
+  294.2,
+  111.4
+ ],
+ "bbox_lo": [
+  -127.18,
+  18.82,
+  1.54
+ ],
+ "bbox_hi": [
+  127.18,
+  312.99,
+  112.99
+ ],
+ "fits_envelope": true,
+ "longest_mm": 294.2,
+ "cost_usd_jlc_pcbway": [
+  138.34,
+  195.77
+ ],
+ "print_stl": {
+  "faces": 500000,
+  "watertight": true,
+  "topology": {
+   "faces": 500000,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "non_manifold_vertices": 0,
+   "components": 1,
+   "watertight": true
+  },
+  "mesh_volume_cm3": 129.85
+ },
+ "surface_area_cm2": 721.5,
+ "checks": {
+  "pieces": [
+   {
+    "run": "K",
+    "leaks": false,
+    "length_mm": 335.4
+   }
+  ],
+  "crosstalk": false,
+  "any_leak": false,
+  "islands_removed_voxels": 18233,
+  "terminals": [],
+  "joints": {
+   "J3": {
+    "z": 40.0,
+    "role": "lower"
+   },
+   "J4": {
+    "z": 100.0,
+    "role": "lower"
+   }
+  }
+ }
+}

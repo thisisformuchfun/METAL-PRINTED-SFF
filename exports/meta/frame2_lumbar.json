@@ -1,0 +1,74 @@
+{
+ "name": "frame2_lumbar",
+ "material": "AlSi10Mg",
+ "frame": "world",
+ "voxel_mm": 0.5,
+ "volume_cm3": 101.14,
+ "mass_g": 270.0,
+ "bbox_mm": [
+  250.2,
+  127.8,
+  187.9
+ ],
+ "bbox_lo": [
+  -129.25,
+  52.78,
+  40.05
+ ],
+ "bbox_hi": [
+  120.98,
+  180.53,
+  227.95
+ ],
+ "fits_envelope": true,
+ "longest_mm": 250.2,
+ "cost_usd_jlc_pcbway": [
+  107.21,
+  151.71
+ ],
+ "print_stl": {
+  "faces": 500000,
+  "watertight": true,
+  "topology": {
+   "faces": 500000,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "non_manifold_vertices": 0,
+   "components": 1,
+   "watertight": true
+  },
+  "mesh_volume_cm3": 100.74
+ },
+ "surface_area_cm2": 492.8,
+ "checks": {
+  "pieces": [
+   {
+    "run": "K",
+    "leaks": false,
+    "length_mm": 185.5
+   },
+   {
+    "run": "P",
+    "leaks": false,
+    "length_mm": 121.1
+   }
+  ],
+  "crosstalk": false,
+  "any_leak": false,
+  "islands_removed_voxels": 0,
+  "terminals": [
+   "gpu_inlet",
+   "gpu_outlet"
+  ],
+  "joints": {
+   "J3": {
+    "z": 40.0,
+    "role": "upper"
+   },
+   "J1": {
+    "z": 228.0,
+    "role": "lower"
+   }
+  }
+ }
+}

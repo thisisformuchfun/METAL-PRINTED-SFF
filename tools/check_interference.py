@@ -1,7 +1,9 @@
 """Interference check: printed frame segments against the keep-out volumes of the hardware they carry.
-    /opt/venv/bin/python tools/check_interference.py
-Reports metal volume (mm3) of each segment found inside each keep-out box (0 = clear)."""
+    /opt/venv/bin/python tools/check_interference.py [--v2]
+Reports metal volume (mm3) of each segment found inside each keep-out box (0 = clear).
+--v2 checks the V2 manifold frame (design/frame2.py) instead of the V1 skeleton."""
 import json
+import sys
 
 import numpy as np
 
@@ -52,9 +54,15 @@ def near_boss(x, y, z):
     return m
 
 
+V2 = "--v2" in sys.argv
+if V2:
+    from design import frame2 as F2
+    SEGS = {name: (lambda h, name=name: F2.build(name, h)[:2]) for name in F2.SEGMENTS}
+else:
+    SEGS = FR.SEGMENTS
 out = {}
 h = 1.0
-for name, fn in FR.SEGMENTS.items():
+for name, fn in SEGS.items():
     f, g = fn(h)
     x, y, z = g.coords()
     solid = (f < -0.2) & ~near_boss(x, y, z)

@@ -3,6 +3,8 @@
 <p align="center">
 <b><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/">Website</a></b> &nbsp;·&nbsp;
 <b><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/theatre.html">3D theatre</a></b> &nbsp;·&nbsp;
+<b><a href="#v2-the-frame-is-the-manifold">V2: no tubes</a></b> &nbsp;·&nbsp;
+<b><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html">V2 in 3D</a></b> &nbsp;·&nbsp;
 <b><a href="docs/media/film.mp4">Film</a></b> &nbsp;·&nbsp;
 <b><a href="exports/print">Print files</a></b> &nbsp;·&nbsp;
 <b><a href="#before-you-order">Before you order</a></b>
@@ -15,6 +17,124 @@ four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm metal
 > pressure and stress quoted here comes from the simulations in `sim/`. Read [Before you order](#before-you-order) first.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/vitals-dark.svg"><img src="docs/readme/vitals-light.svg" alt="Envelope 300 x 305 x 376 mm; 2.3 kg of printed steel; 4090 hot spot 73 C at full load; all nine prints 865 to 1278 US dollars" width="100%"></picture>
+
+## V2: the frame is the manifold
+
+<table><tr><td width="58%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html"><img src="docs/media/v2_hero.jpg" alt="V2. The same machine with no tubes: the coolant runs inside the frame." width="100%"></a><br><sub><b>V2.</b> The same machine with no tubes: the coolant runs inside the frame.</sub></td><td width="42%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html"><img src="docs/media/v2_ghost.jpg" alt="Marrow. The frame drawn as glass, the coolant in it lit." width="100%"></a><br><sub><b>Marrow.</b> The frame drawn as glass, the coolant in it lit.</sub></td></tr></table>
+
+In V1 five soft tubes and ten fittings join the organs. **V2 has none.** One coolant canal runs inside the frame: down the
+front spine, through the keel, up the rear spine, behind the radiators and over the crown. Every organ plugs into it.
+The frame is a manifold first. It sheds a little heat of its own, roughly 10-15 W by a hand estimate (0.25 m2 of
+aluminium at coolant temperature, still air), which the loop model leaves out.
+[**Watch the coolant run through the bones in 3D.**](https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html)
+
+**What it costs.** Less than expected, if the frame changes metal. Printed in AlSi10Mg, which also makes the loop
+a single metal, V2 comes to $1,017-$1,483 for the prints and the plumbing:
+**+$40 to +$64 over V1**. The frame gets bigger (510 cm3 against 290, because the wet
+bones are 16 mm across), but aluminium costs about 60 % as much per cm3 as steel. Ten fittings and a tube give way to
+sleeves, O-rings and four radiator fittings, which cost about the same. The big jump comes only if you keep **316L**
+for the frame: **+$421 to +$642**, and 4.1 kg of steel. V2 also needs about 2.5-4 hours of
+reaming, lapping, flushing and pressure testing.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/v2-vitals-dark.svg"><img src="docs/readme/v2-vitals-light.svg" alt="V2: no tubes; 1.36 kg aluminium frame; 4.42 L/min; $40 to $64 over V1" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/v2-price-dark.svg"><img src="docs/readme/v2-price-light.svg" alt="V1 against V2 with an aluminium frame and V2 with a steel frame: organs, frame and hardware" width="100%"></picture>
+
+### How it plugs together
+
+Loop order, from the pump: **4090, keel, rear spine, radiator B, radiator A, crown, CPU + VRM, pump.** Down the front
+spine and up the rear is the only direction in which every organ's two branches leave the spine without crossing, and
+it hands the CPU the coolest coolant in the loop.
+
+- **Canals.** A 10 mm bore inside 16 mm bones, 1.51 m in five runs. Every segment prints upright: where a canal runs
+  flatter than 45 degrees it gets a 45-degree teardrop roof (a 2.1 mm flat bridge), so nothing inside needs support.
+- **Hilums.** Each organ's old G1/4 ports are now closed knots. Printed ducts carry the coolant over the organ to one
+  edge, where two reamed bores face the frame.
+- **Sleeves.** Organ and frame meet through 12/8 mm acrylic sleeves 22 mm long, an O-ring at each end, in reamed 12 mm H8
+  bores 2 mm apart. That 2 mm band is the only place the coolant shows.
+- **Docking.** The 4090 and the board sit on their standoffs 12 mm short of the frame, slide up the show plane until
+  both sleeves seat, then screw down. The heart drops straight onto its pad.
+- **Vertebrae.** Where the canal crosses a joint, the two segments meet on a horizontal 37 mm flange: an O-ring in the
+  lower face, two M5 screws across the canal. Four of them; the frame is four segments now, not five.
+- **Aorta.** The radiators are turned round so their ports face backwards, into terminals on a canal behind them,
+  through G1/4 fittings for 12 mm hard tube.
+- **M.2 and chipset.** Not plumbed. They stay on the monoblock's conduction tail as in V1: a wet plate would add two
+  more seals and clash with the riser, for 13 W.
+
+<table><tr><td width="58%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html"><img src="docs/media/v2_exploded.jpg" alt="Undocked. Organs off their hilums, radiators off the aorta, segments apart at their vertebrae." width="100%"></a><br><sub><b>Undocked.</b> Organs off their hilums, radiators off the aorta, segments apart at their vertebrae.</sub></td><td width="42%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html"><img src="docs/media/v2_rear.jpg" alt="Aorta. The radiators turned round, ports into the canal behind them." width="100%"></a><br><sub><b>Aorta.</b> The radiators turned round, ports into the canal behind them.</sub></td></tr></table>
+
+<table><tr><td width="33%" valign="top"><img src="docs/media/v2_hilum.jpg" alt="Hilum. The 4090 block meets the frame: two sleeves, a 2 mm band of coolant." width="100%"><br><sub><b>Hilum.</b> The 4090 block meets the frame: two sleeves, a 2 mm band of coolant.</sub></td><td width="33%" valign="top"><img src="docs/media/v2_vertebra.jpg" alt="Vertebra. Where the canal crosses a joint: two segments meet on a flange, an O-ring between them." width="100%"><br><sub><b>Vertebra.</b> Where the canal crosses a joint: two segments meet on a flange, an O-ring between them.</sub></td><td width="33%" valign="top"><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html"><img src="docs/readme/v2-viewer.jpg" alt="In 3D. The coolant flowing through the bones, coloured by temperature." width="100%"></a><br><sub><b>In 3D.</b> The coolant flowing through the bones, coloured by temperature.</sub></td></tr></table>
+
+### Does it still cool?
+
+Yes, to within a degree or so. The plumbing in V2 costs the pump more: 25.6 kPa at 5 L/min against 12.4 kPa
+for V1's tubes and fittings worked out the same way. (V1's loop model used a smaller allowance for its fittings; at
+like-for-like V1 runs at 5.0 L/min, not 5.6.) Flow falls to 4.4 L/min, the 4090 runs +1.1 K and the CPU
+-1.4 K at full load, because the CPU now takes its coolant straight from the radiators. The organ ducts are the largest single cost;
+widening them is the first thing to try.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/v2-pressure-dark.svg"><img src="docs/readme/v2-pressure-light.svg" alt="Pressure drop between the organs at 5 L/min: V1 tubes and fittings against V2 canals, sleeves, adapters and organ ducts" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/v2-temps-dark.svg"><img src="docs/readme/v2-temps-light.svg" alt="4090 hot spot, CPU junction and warmest coolant, V1 against V2, at full load and gaming, 1500 rpm" width="100%"></picture>
+
+### Does it still stand?
+
+Yes. AlSi10Mg is about 40 % as stiff as 316L, but the wet bones are fatter, and the frame still has at least a tenfold
+margin on yield (`sim/v2/frame2_fea.py`, same solver and load cases as V1, the coolant included as load):
+
+| Load case | V1, 316L | V2, AlSi10Mg | V2, 316L |
+|---|---|---|---|
+| Standing, 1 g | 0.16 mm, 11 MPa (36x) | 0.33 mm, 10 MPa (23x) | 0.14 mm, 14 MPa (30x) |
+| Standing, 1 g down + 1 g sideways | 1.37 mm, 27 MPa (15x) | 1.56 mm, 22 MPa (10x) | 0.89 mm, 31 MPa (13x) |
+| Lifted by the crown, 1 g | 0.50 mm, 18 MPa (22x) | 0.43 mm, 7 MPa (34x) | 0.20 mm, 10 MPa (41x) |
+| Frame mass | 2.33 kg | 1.36 kg | 4.07 kg |
+
+### V2 prints
+
+<details><summary>The eight V2 parts as a table</summary>
+
+| File | Part | Metal | Mass | Bounding box (mm) | JLC3DP | PCBWay |
+|---|---|---|---|---|---|---|
+| `gpu_block_v2.3mf` | Organ I - 4090 block, hilum on its top edge | AlSi10Mg | 554 g | 209 x 124 x 31 | $220 | $311 |
+| `monoblock_v2.3mf` | Organ II - CPU + VRM block, hilum toward the spine head | AlSi10Mg | 244 g | 96 x 138 x 38 | $97 | $137 |
+| `heart_v2.3mf` | Organ III - pump top, both ports on its back | AlSi10Mg | 170 g | 74 x 113 x 51 | $67 | $95 |
+| `m2_sink.3mf` | Organ IV - M.2 / chipset sink (unchanged from V1) | AlSi10Mg | 33 g | 107 x 27 x 17 | $13 | $18 |
+| `frame2_pelvis.3mf` | Pelvis - keel canal, feet, PSU cradle, drain | AlSi10Mg | 348 g | 254 x 294 x 111 | $138 | $196 |
+| `frame2_lumbar.3mf` | Lumbar - lower front spine, 4090 terminals | AlSi10Mg | 270 g | 250 x 128 x 188 | $107 | $152 |
+| `frame2_thoracic.3mf` | Thoracic - middle front spine, heart terminals | AlSi10Mg | 177 g | 234 x 82 x 111 | $70 | $100 |
+| `frame2_dorsal.3mf` | Dorsal - rear spine, aorta, crown, CPU terminals, bleed | AlSi10Mg | 565 g | 256 x 159 x 294 | $224 | $317 |
+| | **All eight** | | **2.36 kg** | | **$937** | **$1,326** |
+
+Hardware that changes, against V1 (retail estimates):
+
+| V2 | Qty | Cost |
+|---|---|---|
+| Sleeve, 12/8 mm acrylic, 22 mm, two O-ring grooves (turned) | 12 | $24-$54 |
+| O-ring 9 x 1.5 mm FKM (two per sleeve) | 24 | $6-$11 |
+| G1/4 fitting for 12 mm OD hard tube (radiator ports) | 4 | $32-$56 |
+| Flange O-ring 14 x 2 mm FKM | 4 | $1-$2 |
+| M5 x 16 stainless socket screw (flanges) | 8 | $2-$4 |
+| Hand reamer, 12 mm H8 (one-off tool) | 1 | $15-$30 |
+
+| V1 | Qty | Cost |
+|---|---|---|
+| G1/4 compression fitting, 10/13 mm, stainless or anodised | 10 | $80-$150 |
+| 10/13 mm soft tube, 1.5 m | 1 | $8-$15 |
+
+</details>
+
+**Before you order V2,** in addition to the V1 list below:
+
+1. **Ream and lap.** Ream 16 bores to 12 mm H8 (printed 11.4 mm): ten frame terminals and six organ hilums. Lap the eight flange faces flat.
+2. **Get the powder out.** There are 1.5 m of 10 mm canal with bends inside the frame. Ask for powder removal, then flush, clean
+   ultrasonically, look inside with a borescope, and pressure-test each segment with its terminals capped before assembly.
+3. **Support one duct.** The monoblock's inlet duct bridges about 25 mm over the socket area and prints on supports; remove them and check the duct.
+4. **Size limits.** The dorsal segment is 294 mm tall: it fits the 300 mm aluminium envelope upright, but in 316L it is over JLC3DP's 290 mm,
+   so PCBWay only (or split it). The pelvis, lumbar and dorsal are over JLC3DP's 250 mm surcharge line (the lumbar by 0.2 mm).
+5. **Coolant.** The default loop is all aluminium: use an aluminium-safe inhibited coolant. With the 316L frame, use a coolant made for
+   mixed-metal systems (automotive OAT/HOAT type).
+6. **Envelope.** V2 is about 300 x 312 x 394 mm: the crown and its bleed screw add 18 mm of height, the aorta 7 mm of depth.
+7. **Fill and bleed.** Fill at the heart, bleed at the screw on the crown (the loop's highest point), drain at the keel.
 
 ## Take it apart
 
@@ -188,13 +308,16 @@ on the cold-plate temperature rises.
 | `design/sdf.py`, `part.py`, `meshfix.py` | Implicit-modelling toolkit (gyroid, Voronoi, bones), meshing, watertight export |
 | `design/gpu_block.py`, `monoblock.py`, `heart.py`, `m2_sink.py`, `frame.py` | Generators for the nine printed parts |
 | `design/explode.json` | The exploded-view offsets, shared by the renders and the web theatre |
+| `design/canals.py`, `hilum.py`, `frame2.py` | V2: the canal network, the organs' hilums, the four-segment manifold frame |
+| `design/explode_v2.json` | V2 undock offsets, shared by the exploded render and the V2 viewer |
 | `sim/cell/` | Resolved lattice flow and heat transfer (LBM + finite volume) |
 | `sim/macro/` | Block-level conjugate model, M.2 sink model |
 | `sim/loop/`, `sim/fea/` | Loop operating point and temperatures; frame FEA |
 | `sim/validation/`, `sim/post/` | Kernel validation; figures and site data |
+| `sim/v2/` | V2: plumbing pressure drop, loop temperatures, frame FEA in AlSi10Mg and 316L, cost against V1, site data |
 | `render/` | Procedural PC hardware, scene assembly, shots and exploded views (Blender 4.5, Cycles) |
 | `media/score/`, `media/film/` | Score synthesiser and its QA; film editor and simulation plates |
-| `docs/` | The website, served by GitHub Pages: `index.html`, `theatre.html`, models, data, and the README's images |
+| `docs/` | The website, served by GitHub Pages: `index.html`, `theatre.html`, `v2.html`, models, data, and the README's images |
 | `exports/print/` | 3MF print files; `exports/meta/` per-part mass, size, cost, checks |
 | `tools/` | Rebuild scripts, README and chart generators, 3MF export, interference check |
 

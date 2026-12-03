@@ -39,6 +39,10 @@ Z_ROOF1 = Z_GAL1 + B["roof"]
 Z_BOSS = Z_ROOF1 + B["skin_h"] + 0.3
 WING_TOP = B["wing_top"]
 CX, CY = G["centre"]
+# V2: knots + ducts to a hilum on the top edge (see design/hilum.py)
+Z_DUCT = Z_BOSS - 2.4                    # duct centreline, just under the old port tops
+Z_V2_TOP = max(Z_DUCT + P.V2["duct_bone_r"], P.V2["gpu_hilum"]["z"] + P.V2["hilum_r"]) + 0.5
+V2_PORTS = {k: dict(knot=B[k], solid_z=Z_ROOF1 - 1.0, wet_z=Z_GAL1 - 1.0, hilum=P.V2["gpu_hilum"][k]) for k in ("inlet", "outlet")}
 
 
 def plan2(x, y):
@@ -87,9 +91,9 @@ def post_xy():
     return pts
 
 
-def build(h=0.25, verbose=True):
+def build(h=0.25, verbose=True, v2=False):
     tm = part.Timer()
-    grid = sdf.Grid((14.0, -1.0, -0.75), (229.0, 128.5, Z_BOSS + 1.5), h)
+    grid = sdf.Grid((14.0, -1.0, -0.75), (229.0, 128.5, (Z_V2_TOP if v2 else Z_BOSS) + 1.5), h)
     if verbose:
         print(f"gpu_block grid {grid.shape} = {np.prod(grid.n) / 1e6:.1f} M voxels, {grid.memory_mb():.0f} MB/field")
     x, y, z = grid.coords()
@@ -192,8 +196,8 @@ def build(h=0.25, verbose=True):
     f[sl] = np.maximum(f[sl], -outpocket)
     tm("plenum + nozzle")
 
-    # ---------------- port bosses ----------------
-    for (px, py) in (B["inlet"], B["outlet"]):
+    # ---------------- port bosses (V1) ----------------
+    for (px, py) in ((B["inlet"], B["outlet"]) if not v2 else ()):
         r = P.LOOP["port_seat_d"] / 2
         sdf.apply(f, grid, (px - r, py - r, Z_ROOF1 - 1.0), (px + r, py + r, Z_BOSS),
                   lambda X, Y, Z, px=px, py=py, r=r: sdf.smax(sdf.circle2(X, Y, (px, py), r),
@@ -232,7 +236,13 @@ def build(h=0.25, verbose=True):
 
     # ---------------- holes ----------------
     tap = P.LOOP["port_tap"] / 2
-    for (px, py) in (B["inlet"], B["outlet"]):
+    if v2:
+        from . import hilum as HL
+        zh = P.V2["gpu_hilum"]["z"]
+        paths = HL.add_hilum(f, grid, V2_PORTS, Z_DUCT, zh, fin_floor=WING_TOP - 0.5)
+        HL.cut_hilum(f, grid, V2_PORTS, paths, zh)
+        tm("V2 hilum: knots, ducts, bosses, bores")
+    for (px, py) in ((B["inlet"], B["outlet"]) if not v2 else ()):
         sdf.apply(f, grid, (px - tap, py - tap, Z_GAL1 - 1.0), (px + tap, py + tap, Z_BOSS + 2),
                   lambda X, Y, Z, px=px, py=py: sdf.cyl_z(X, Y, Z, (px, py), tap, Z_GAL1 - 1.0, Z_BOSS + 5), op="cut")
     pr = B["post_pilot"] / 2
@@ -243,7 +253,7 @@ def build(h=0.25, verbose=True):
 
     # ---------------- printability clean-up ----------------
     removed = sdf.keep_largest_solid(f, h)
-    info = analyse(f, grid)
+    info = analyse_v2(f, grid) if v2 else analyse(f, grid)
     info["islands_removed_voxels"] = removed
     tm(f"clean-up: wet volume {info['wet_volume_ml']:.1f} mL, closed voids filled {info['closed_void_voxels']}")
     return f, grid, info
@@ -285,6 +295,33 @@ def analyse(f, grid):
                                                gallery_top=Z_GAL1, roof_top=Z_ROOF1, boss_top=Z_BOSS),
     )
     return info
+
+
+def analyse_v2(f, grid):
+    """Wet circuit of the V2 block: hilum inlet bore -> ... -> hilum outlet bore, nothing else open."""
+    from scipy import ndimage as ndi
+    h = grid.h
+    x, y, z = grid.coords()
+    void = f >= 0
+    g = P.V2["gpu_hilum"]
+    faces = np.zeros_like(void)
+    for k in ("inlet", "outlet"):
+        xh, yf = g[k]
+        faces |= (np.abs(x - xh) < 7.0) & (np.abs(z - g["z"]) < 7.0) & (y > yf - 0.6) & (y < yf + 3.0)
+    void &= ~faces
+    lab, n = ndi.label(void)
+    idx = lambda p: tuple(int(round((p[i] - grid.lo[i]) / h)) for i in range(3))
+    li = lab[idx((g["inlet"][0], g["inlet"][1] - 4.0, g["z"]))]
+    lo_ = lab[idx((g["outlet"][0], g["outlet"][1] - 4.0, g["z"]))]
+    outside = lab[0, 0, -1]
+    wet = lab == li
+    closed = void & (lab != li) & (lab != outside)
+    ncl = int(closed.sum())
+    if ncl:
+        f[closed] = np.float32(-h)
+    return dict(inlet_outlet_connected=bool(li == lo_ and li != outside and li != 0), wet_leaks_to_outside=bool(li == outside),
+                wet_volume_ml=float(wet.sum()) * h ** 3 / 1000.0, closed_void_voxels=ncl,
+                hilum=dict(inlet=list(g["inlet"]) + [g["z"]], outlet=list(g["outlet"]) + [g["z"]], faces="+y"))
 
 
 def sim_domain(f, grid, path, lo=(60.0, 9.0, 1.9), hi=(173.0, 114.0, Z_BOSS)):
@@ -334,10 +371,14 @@ def sim_domain(f, grid, path, lo=(60.0, 9.0, 1.9), hi=(173.0, 114.0, Z_BOSS)):
                 heater_mem_faces=int((heater == 2).sum()), inlet_cells=int(inl.sum()), outlet_cells=int(out.sum()))
 
 
-def main(h=0.25, do_export=True):
-    f, grid, info = build(h=h)
+def main(h=0.25, do_export=True, v2=False):
+    f, grid, info = build(h=h, v2=v2)
     print(json.dumps(info, indent=1))
-    if do_export:
+    if do_export and v2:
+        meta = part.export_part("gpu_block_v2", f, grid, "AlSi10Mg", "gpu", extra=dict(checks=info),
+                                print_faces=1_100_000, web_faces=170_000, hero_faces=4_500_000)
+        print(json.dumps({k: meta[k] for k in ("volume_cm3", "mass_g", "bbox_mm", "cost_usd_jlc_pcbway")}))
+    elif do_export:
         np.save(part.WORK / "gpu_block_field.npy", f) if part.WORK.mkdir(parents=True, exist_ok=True) is None else None
         meta = part.export_part("gpu_block", f, grid, "AlSi10Mg", "gpu", extra=dict(checks=info),
                                 print_faces=1_100_000, web_faces=170_000, hero_faces=4_500_000)
@@ -348,5 +389,6 @@ def main(h=0.25, do_export=True):
 
 
 if __name__ == "__main__":
-    hh = float(sys.argv[1]) if len(sys.argv) > 1 else 0.25
-    main(h=hh, do_export=("--noexport" not in sys.argv))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    hh = float(args[0]) if args else 0.25
+    main(h=hh, do_export=("--noexport" not in sys.argv), v2=("--v2" in sys.argv))

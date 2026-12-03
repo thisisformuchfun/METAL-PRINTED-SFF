@@ -1,0 +1,161 @@
+{
+ "note": "V2 exploded view (same conventions as design/explode.json). The organs come off their hilums and the radiators off the aorta; the segments part at their vertebra flanges.",
+ "basis": {
+  "en": [
+   0.0,
+   -0.9063,
+   0.4226
+  ],
+  "es": [
+   0.0,
+   0.4226,
+   0.9063
+  ]
+ },
+ "lift": 140,
+ "parts": [
+  {
+   "match": "frame2_pelvis",
+   "label": "pelvis",
+   "nolift": true
+  },
+  {
+   "match": "psu_atx",
+   "x": -290,
+   "z": 0,
+   "nolift": true
+  },
+  {
+   "match": "cable_",
+   "fade": true
+  },
+  {
+   "match": "riser",
+   "en": 48,
+   "es": -28
+  },
+  {
+   "match": "frame2_lumbar",
+   "es": -28
+  },
+  {
+   "match": "frame2_thoracic",
+   "es": 28
+  },
+  {
+   "match": "gpu_4090",
+   "en": 105,
+   "es": -28
+  },
+  {
+   "match": "itx_board",
+   "en": 105,
+   "es": 28
+  },
+  {
+   "match": "gpu_block_v2",
+   "en": 235,
+   "es": -70
+  },
+  {
+   "match": "sleeve_gpu_",
+   "en": 150,
+   "es": -48
+  },
+  {
+   "match": "sleeve_core_gpu_",
+   "en": 150,
+   "es": -48
+  },
+  {
+   "match": "oring_gpu_",
+   "en": 150,
+   "es": -48
+  },
+  {
+   "match": "m2_sink",
+   "en": 190,
+   "es": 28
+  },
+  {
+   "match": "monoblock_v2",
+   "en": 255,
+   "es": 0
+  },
+  {
+   "match": "sleeve_mono_",
+   "en": 170,
+   "es": 60,
+   "y": 120
+  },
+  {
+   "match": "sleeve_core_mono_",
+   "en": 170,
+   "es": 60,
+   "y": 120
+  },
+  {
+   "match": "oring_mono_",
+   "en": 170,
+   "es": 60,
+   "y": 120
+  },
+  {
+   "match": "scr_m2",
+   "en": 232,
+   "es": 28
+  },
+  {
+   "match": "scr_",
+   "en": 300,
+   "es": 0
+  },
+  {
+   "match": "ddc_pump",
+   "en": 105,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "heart_v2",
+   "en": 215,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "sleeve_heart_",
+   "en": 150,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "sleeve_core_heart_",
+   "en": 150,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "oring_heart_",
+   "en": 150,
+   "es": 28,
+   "x": 85
+  },
+  {
+   "match": "fan_120",
+   "y": 85
+  },
+  {
+   "match": "radiator_240",
+   "y": 190
+  },
+  {
+   "match": "adapter_",
+   "y": 190
+  },
+  {
+   "match": "frame2_dorsal",
+   "y": 335,
+   "z": 40
+  }
+ ]
+}

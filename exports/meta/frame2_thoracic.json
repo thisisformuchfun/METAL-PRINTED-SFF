@@ -1,0 +1,74 @@
+{
+ "name": "frame2_thoracic",
+ "material": "AlSi10Mg",
+ "frame": "world",
+ "voxel_mm": 0.5,
+ "volume_cm3": 66.46,
+ "mass_g": 177.5,
+ "bbox_mm": [
+  234.3,
+  82.2,
+  111.1
+ ],
+ "bbox_lo": [
+  -129.25,
+  137.22,
+  228.05
+ ],
+ "bbox_hi": [
+  105.02,
+  219.41,
+  339.11
+ ],
+ "fits_envelope": true,
+ "longest_mm": 234.3,
+ "cost_usd_jlc_pcbway": [
+  70.45,
+  99.7
+ ],
+ "print_stl": {
+  "faces": 355540,
+  "watertight": true,
+  "topology": {
+   "faces": 355540,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "non_manifold_vertices": 0,
+   "components": 1,
+   "watertight": true
+  },
+  "mesh_volume_cm3": 66.44
+ },
+ "surface_area_cm2": 305.4,
+ "checks": {
+  "pieces": [
+   {
+    "run": "H",
+    "leaks": false,
+    "length_mm": 112.1
+   },
+   {
+    "run": "P",
+    "leaks": false,
+    "length_mm": 92.7
+   }
+  ],
+  "crosstalk": false,
+  "any_leak": false,
+  "islands_removed_voxels": 0,
+  "terminals": [
+   "heart_inlet",
+   "heart_outlet"
+  ],
+  "joints": {
+   "J1": {
+    "z": 228.0,
+    "role": "upper"
+   },
+   "J5": {
+    "z": 313.5,
+    "role": "lower"
+   }
+  }
+ }
+}

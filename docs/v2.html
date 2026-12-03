@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARROW V2 · Manifold</title>
+<meta name="description" content="MARROW V2 in 3D: the frame is the coolant manifold. Watch the coolant run through the bones, pull the organs off their hilums, and see what it costs against V1.">
+<meta name="theme-color" content="#05080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Same light box as the theatre: one full-bleed stage, the instruments in one panel. */
+:root {
+  --bg: #05080b; --plate: rgba(13, 21, 29, 0.86); --rule: #223141; --rule-2: #31475c;
+  --ink: #e4ebf0; --ink-2: #a9b8c5; --ink-3: #7a8da0;
+  --steel: #8ea5b8; --ruby: #e0284a; --ruby-ink: #ff5f7a; --cool: #5aa7e0;
+  --display: "Bodoni Moda", "Didot", "Bodoni MT", "Times New Roman", serif;
+  --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bar: 52px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.5; overflow: hidden; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ruby-ink); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+.stage { position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 42%, #101a23 0%, #0a1118 46%, #05080b 100%); }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.bar { position: fixed; left: 0; right: 0; top: 0; height: var(--bar); display: flex; align-items: center; gap: 1rem;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  background: rgba(5, 8, 11, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); z-index: 5; }
+.wordmark { font-family: var(--display); font-weight: 600; letter-spacing: 0.34em; font-size: 0.86rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.wordmark small { font-family: var(--mono); font-weight: 400; letter-spacing: 0.1em; font-size: 0.62rem; color: var(--ink-3); margin-left: 0.6rem; text-transform: uppercase; }
+.links { margin-left: auto; display: flex; gap: 1.1rem; }
+.links a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.links a:hover { color: var(--ink); }
+.panel { position: fixed; right: max(16px, env(safe-area-inset-right)); top: calc(var(--bar) + 16px); width: 308px; max-height: calc(100% - var(--bar) - 32px);
+  overflow: auto; background: var(--plate); border: 1px solid var(--rule); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 4; }
+.panel header { padding: 0.9rem 1rem 0.6rem; }
+.panel h1 { font-family: var(--display); font-weight: 500; font-size: 1.55rem; line-height: 1.05; margin: 0.25rem 0 0; }
+.panel p.lede { margin: 0.5rem 0 0; color: var(--ink-2); font-size: 0.86rem; }
+.panel section { padding: 0.8rem 1rem; border-top: 1px solid var(--rule); }
+.panel h2 { font-family: var(--mono); font-weight: 500; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.55rem; }
+.row { display: flex; align-items: center; gap: 0.6rem; }
+.row + .row { margin-top: 0.5rem; }
+input[type=range] { width: 100%; accent-color: var(--ruby); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--rule-2); width: 100%; }
+.seg button { background: none; border: 0; border-left: 1px solid var(--rule-2); padding: 0.42rem 0.3rem; cursor: pointer; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--ruby); color: #fff; }
+.check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; color: var(--ink-2); cursor: pointer; }
+.check input { accent-color: var(--ruby); }
+.readout { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); }
+.readout > div { padding: 0.5rem 0.6rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.readout > div:nth-child(2n) { border-right: 0; }
+.readout > div:nth-last-child(-n+2) { border-bottom: 0; }
+.readout .v { font-family: var(--display); font-size: 1.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.readout .v small { font-family: var(--mono); font-size: 0.62rem; color: var(--ink-3); margin-left: 0.2rem; }
+.runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.runs li { display: grid; grid-template-columns: 10px 1fr auto; gap: 0.55rem; align-items: start; font-size: 0.82rem; color: var(--ink-2); }
+.runs b { color: var(--ink); font-weight: 500; }
+.runs small { color: var(--ink-3); font-size: 0.74rem; }
+.runs .sw { width: 10px; height: 10px; margin-top: 0.35rem; background: var(--ruby); }
+.runs .t { font-family: var(--mono); font-size: 0.72rem; color: var(--ink); white-space: nowrap; margin-top: 0.1rem; }
+.legend { height: 8px; border: 1px solid var(--rule-2); background: linear-gradient(90deg, #5aa7e0, #eef2f5, #ff4d6d); margin-top: 0.6rem; }
+.ticks { display: flex; justify-content: space-between; margin-top: 0.25rem; }
+.note { color: var(--ink-3); font-size: 0.76rem; margin: 0.55rem 0 0; }
+.labels { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.lab { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+  background: rgba(5, 8, 11, 0.74); border: 1px solid var(--rule-2); padding: 0.14rem 0.4rem 0.12rem; transition: opacity 0.25s; }
+.lab::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--ruby); margin-right: 0.4rem; vertical-align: 0.08em; }
+.lab.steel::before { background: var(--steel); }
+.loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 6; pointer-events: none; }
+.loading p { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .links a.hide-s { display: none; }
+  .panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46%; border-left: 0; border-right: 0; border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="labels" id="labels" aria-hidden="true"></div>
+<nav class="bar">
+  <a class="wordmark" href="index.html">MARROW<small>V2 · the frame is the manifold</small></a>
+  <div class="links"><a href="index.html#v2">Write-up</a><a class="hide-s" href="theatre.html">V1 theatre</a></div>
+</nav>
+<aside class="panel" id="panel">
+  <header>
+    <div class="mono">Version 2</div>
+    <h1>Coolant runs in the bones</h1>
+    <p class="lede">No tubes. One canal runs inside the aluminium frame. Each organ plugs into it at one edge, its hilum, through two short sleeves. The radiators plug into the aorta behind them.</p>
+  </header>
+  <section>
+    <h2>View</h2>
+    <div class="seg" role="group" aria-label="Frame"><button data-look="glass" aria-pressed="true">Glass frame</button><button data-look="bone" aria-pressed="false">Metal frame</button></div>
+    <div class="row" style="margin-top:0.7rem"><label class="mono" for="undock" style="white-space:nowrap">Undock</label><input id="undock" type="range" min="0" max="1" step="0.01" value="0"></div>
+    <div class="row"><label class="check"><input id="host" type="checkbox"> Hardware</label><label class="check"><input id="labels-on" type="checkbox" checked> Labels</label></div>
+  </section>
+  <section id="legend-flow">
+    <h2>The loop, from the pump</h2>
+    <ul class="runs" id="runs"></ul>
+    <div class="legend"></div>
+    <div class="ticks mono"><span id="t-lo">–</span><span>coolant temperature</span><span id="t-hi">–</span></div>
+    <p class="note">The bands move at a quarter of the coolant's real speed.</p>
+  </section>
+  <section>
+    <h2>Loop model</h2>
+    <div class="seg" role="group" aria-label="Load"><button data-load="gaming" aria-pressed="false">Gaming</button><button data-load="full" aria-pressed="true">Full load</button></div>
+    <div class="row" style="margin-top:0.6rem"><span class="mono" style="white-space:nowrap">Fans</span><input id="rpm" type="range"><span class="mono" id="rpm-v" style="white-space:nowrap">–</span></div>
+    <div class="readout" style="margin-top:0.6rem">
+      <div><div class="mono">Flow</div><div class="v" id="ro-flow">–</div></div>
+      <div><div class="mono">Pressure</div><div class="v" id="ro-dp">–</div></div>
+      <div><div class="mono">4090 hot spot</div><div class="v" id="ro-gpu">–</div></div>
+      <div><div class="mono">CPU junction</div><div class="v" id="ro-cpu">–</div></div>
+    </div>
+  </section>
+  <section>
+    <h2>What it costs against V1</h2>
+    <div class="readout" id="price"></div>
+    <p class="note" id="price-note"></p>
+    <p class="note">Print prices are volume times the automated quote rates used for V1; hardware prices are retail estimates. Nothing has been printed.</p>
+  </section>
+</aside>
+<div class="loading" id="loading"><p id="load-text">Loading…</p></div>
+<script src="js/v2.bundle.js"></script>
+</body>
+</html>
