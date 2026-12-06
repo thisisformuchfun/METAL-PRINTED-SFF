@@ -3,7 +3,7 @@
     /opt/venv/bin/python -m sim.v2.hydraulics
 
 In V1 the organs were joined by five soft tubes and ten G1/4 fittings. In V2 the coolant runs inside
-the frame: five canals (design/canals.py), eight sleeves, four radiator adapters, four vertebra flanges,
+the frame: five canals (design/canals.py), six sleeves, four radiator adapters, the vertebra flanges,
 and in each organ a duct from its old port to its hilum. This module measures every one of those from
 the same polylines the CAD cuts, and gives the loop model a dp(Q) for the V2 plumbing.
 

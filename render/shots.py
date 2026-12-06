@@ -46,6 +46,8 @@ SHOTS = {
     "macro_tube": dict(loc=S(120, 30, 190), tgt=S(-34, 86, 46), lens=90, fstop=5.6),
     # --- V2 (build/marrow_v2_hero.blend)
     "v2_hero": dict(loc=ms.orbit(-27, 12, 1300), tgt=C + Vector((0, -10, 8)), lens=50, fstop=10.0),
+    # the site hero and README banner for V2 (the default build): hero_wide's framing, raised for V2's taller crown
+    "v2_hero_wide": dict(loc=ms.orbit(-27, 12, 1400, C + Vector((-187, 85, 6))), tgt=C + Vector((-187, 85, 6)), lens=50, fstop=10.0),
     "v2_hero_right": dict(loc=ms.orbit(34, 15, 1300), tgt=C + Vector((8, -10, 8)), lens=50, fstop=10.0),
     "v2_rear": dict(loc=ms.orbit(150, 11, 1260), tgt=C + Vector((0, 30, 10)), lens=50, fstop=10.0),
     # the frame as frosted glass, the coolant in it lit: everything that is not frame, organ or sleeve hidden
@@ -108,7 +110,8 @@ def show_only(prefixes):
         o.hide_render = not vis
 
 
-VARIANTS = {"frame_only": ("hero_front", ("frame_",))}
+VARIANTS = {"frame_only": ("hero_front", ("frame_",)),
+            "v2_frame": ("v2_hero", ("frame2_",))}      # the V2 manifold frame on its own, from the hero view
 
 
 _SAVED_MATS = {}
@@ -149,7 +152,7 @@ def render_still(name, out_dir, res=(1920, 1080), spp=96, depth=True, threads=4,
         show_only(only)
     else:
         show_only(None)
-    if bpy.data.objects.get("frame2_pelvis") is not None:
+    if bpy.data.objects.get("frame2_lower") is not None:
         v2_look(SHOTS[name])
     sc = ms.render_settings(res=res, spp=spp, threads=threads, exposure=exposure)
     sh = apply_shot(name)

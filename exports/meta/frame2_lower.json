@@ -1,30 +1,30 @@
 {
- "name": "frame2_lumbar",
+ "name": "frame2_lower",
  "material": "AlSi10Mg",
  "frame": "world",
  "voxel_mm": 0.5,
- "volume_cm3": 101.14,
- "mass_g": 270.0,
+ "volume_cm3": 211.51,
+ "mass_g": 564.7,
  "bbox_mm": [
-  250.2,
-  127.8,
-  187.9
+  256.4,
+  294.2,
+  226.4
  ],
  "bbox_lo": [
   -129.25,
-  52.78,
-  40.05
+  18.82,
+  1.54
  ],
  "bbox_hi": [
-  120.98,
-  180.53,
-  227.95
+  127.18,
+  312.99,
+  227.96
  ],
  "fits_envelope": true,
- "longest_mm": 250.2,
+ "longest_mm": 294.2,
  "cost_usd_jlc_pcbway": [
-  107.21,
-  151.71
+  224.2,
+  317.27
  ],
  "print_stl": {
   "faces": 500000,
@@ -37,15 +37,15 @@
    "components": 1,
    "watertight": true
   },
-  "mesh_volume_cm3": 100.74
+  "mesh_volume_cm3": 210.45
  },
- "surface_area_cm2": 492.8,
+ "surface_area_cm2": 1162.4,
  "checks": {
   "pieces": [
    {
     "run": "K",
     "leaks": false,
-    "length_mm": 185.5
+    "length_mm": 522.4
    },
    {
     "run": "P",
@@ -55,18 +55,18 @@
   ],
   "crosstalk": false,
   "any_leak": false,
-  "islands_removed_voxels": 0,
+  "islands_removed_voxels": 18233,
   "terminals": [
    "gpu_inlet",
    "gpu_outlet"
   ],
   "joints": {
-   "J3": {
-    "z": 40.0,
-    "role": "upper"
-   },
    "J1": {
     "z": 228.0,
+    "role": "lower"
+   },
+   "J4": {
+    "z": 100.0,
     "role": "lower"
    }
   }

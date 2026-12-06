@@ -86,10 +86,11 @@ def build(h=0.25, verbose=True, v2=False):
     sk = grid.box((-30, -6, 13.0), (30, FILL_Y - 5.0, 60.0))
     xk, yk, zk = grid.coords(sk)
     r_res = sdf.capsule(xk, yk, zk, RES_A, RES_B, RES_R + WALL)
-    env = np.maximum(r_res - 4.6, -(r_res + 0.6))               # 4.6 mm thick skin shell
+    t_skin = 4.6 * (P.V2["skin_scale"] if v2 else 1.0) + (1.2 if v2 else 0.0)   # 4.6 mm in V1; V2 (lean) about half
+    env = np.maximum(r_res - t_skin, -(r_res + 0.6))            # skin shell
     env = np.maximum(env, 16.0 - zk)                            # front + sides only
     net = sdf.gyroid_network(grid, sk, LT["skin_cell"] * 0.82, bias=0.56, phase=(0.3, 1.2, 2.2), warp_amp=1.2, warp_len=29.0)
-    skin = sdf.smax(net, env, 0.9)
+    skin = sdf.smax(net, env, 0.9) if (not v2 or P.V2["skin_scale"] > 0) else np.full_like(env, 50.0)
     skin = np.maximum(skin, -(sdf.cylinder(xk, yk, zk, fa, fb, rs + 2.5)))
     f[sk] = sdf.smin(f[sk], skin, 0.9)
     del net, env, skin

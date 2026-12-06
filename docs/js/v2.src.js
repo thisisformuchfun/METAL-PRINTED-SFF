@@ -267,8 +267,14 @@ function placeLabels() {
 function fillPanel() {
   const d = S.d, c = d.cost, b = c.builds;
   const a = c.delta_vs_v1.v2_alu.total.slice().sort((x, y) => x - y), s = c.delta_vs_v1.v2_316l.total.slice().sort((x, y) => x - y);
-  $('#price').innerHTML = `<div><div class="mono">V2, aluminium frame</div><div class="v">+${money(a[0])}–${Math.round(a[1])}</div></div>`
-    + `<div><div class="mono">V2, steel frame</div><div class="v">+${money(s[0])}–${Math.round(s[1])}</div></div>`;
+  const sg = (v) => (v < 0 ? '−' : '+') + money(Math.abs(v));
+  const rng = (r) => {
+    if (Math.sign(r[0]) !== Math.sign(r[1])) { return `${sg(r[0])} to ${sg(r[1])}`; }
+    const m = r.map(Math.abs).sort((x, y) => x - y);
+    return `${r[0] < 0 ? '−' : '+'}${money(m[0])}–${Math.round(m[1]).toLocaleString('en-US')}`;
+  };
+  $('#price').innerHTML = `<div><div class="mono">V2, aluminium frame (default)</div><div class="v">${rng(a)}</div></div>`
+    + `<div><div class="mono">V2, steel frame</div><div class="v">${rng(s)}</div></div>`;
   $('#price-note').textContent = `Against V1 (${money(b.v1.total_low)}–${Math.round(b.v1.total_high).toLocaleString('en-US')} for prints and plumbing). `
     + `The aluminium frame weighs ${b.v2_alu.frame_mass_kg} kg; V1's steel one, ${b.v1.frame_mass_kg} kg.`;
   const ul = $('#runs');

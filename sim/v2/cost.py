@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import pathlib
 
+from design import canals as C
 from design import params as P
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -18,8 +19,24 @@ OUT = ROOT / "sim" / "out" / "v2"
 V1_PARTS = ["gpu_block", "monoblock", "heart", "m2_sink", "frame_pelvis", "frame_lumbar", "frame_thoracic", "frame_dorsal",
             "frame_cervical"]
 V2_ORGANS = ["gpu_block_v2", "monoblock_v2", "heart_v2", "m2_sink"]
-V2_FRAME = ["frame2_pelvis", "frame2_lumbar", "frame2_thoracic", "frame2_dorsal"]
+V2_FRAME = ["frame2_" + s for s in P.V2["segments"]]
 
+# what V2 cost as first published (PR #3: four frame segments, the bone skin on the organs), for the record
+V2_FIRST = dict(printed=(937.0, 1326.0), hardware=(80.0, 157.0), total=(1017.0, 1483.0), frame_volume_cm3=509.6,
+                frame_mass_kg=1.36, note="four frame segments, four vertebrae, the V1 bone skin on the organs")
+
+
+def v2_counts():
+    """Connections, read from the canal layout: a sleeve at every organ terminal, a G1/4 adapter with a
+    short 12 mm spigot at every radiator terminal, an O-ring and two M5 screws at every vertebra."""
+    _, T = C.runs()
+    n_rad = sum(1 for k in T if k.startswith("rad"))
+    n_organ = len(T) - n_rad
+    n_joint = len(P.V2["joints"])
+    return dict(organ=n_organ, rad=n_rad, joints=n_joint)
+
+
+N = v2_counts()
 # (item, qty, unit low, unit high) - USD, retail estimates [EST]
 HARDWARE = {
     "v1": [
@@ -27,18 +44,20 @@ HARDWARE = {
         ("10/13 mm soft tube, 1.5 m", 1, 8.0, 15.0),
     ],
     "v2": [
-        ("Sleeve, 12/8 mm acrylic, 22 mm, two O-ring grooves (turned)", 12, 2.0, 4.5),
-        ("O-ring 9 x 1.5 mm FKM (two per sleeve)", 24, 0.25, 0.45),
-        ("G1/4 fitting for 12 mm OD hard tube (radiator ports)", 4, 8.0, 14.0),
-        ("Flange O-ring 14 x 2 mm FKM", 4, 0.3, 0.6),
-        ("M5 x 16 stainless socket screw (flanges)", 8, 0.25, 0.5),
+        (f"Sleeve, 12/8 mm acrylic, 22 mm, two O-ring grooves (turned): {N['organ']} at the organs, "
+         f"{N['rad']} as radiator spigots", N["organ"] + N["rad"], 2.0, 4.5),
+        ("O-ring 9 x 1.5 mm FKM (two per sleeve)", 2 * (N["organ"] + N["rad"]), 0.25, 0.45),
+        ("G1/4 fitting for 12 mm OD hard tube (radiator ports)", N["rad"], 8.0, 14.0),
+        ("Flange O-ring 14 x 2 mm FKM", N["joints"], 0.3, 0.6),
+        ("M5 x 16 stainless socket screw (flanges)", 2 * N["joints"], 0.25, 0.5),
         ("Hand reamer, 12 mm H8 (one-off tool)", 1, 15.0, 30.0),
     ],
 }
 LABOUR = {
     "v1": dict(what="tap 10 G1/4 ports, spot-face the O-ring seats", hours=(1.0, 1.5)),
-    "v2": dict(what="ream 16 sleeve bores (10 frame terminals, 6 organ hilums), lap 8 flange faces, tap the drain, "
-                    "flush 1.5 m of internal canal and pressure-test", hours=(2.5, 4.0)),
+    "v2": dict(what=f"ream {2 * N['organ'] + N['rad']} sleeve bores ({N['organ'] + N['rad']} frame terminals, {N['organ']} organ "
+                    f"hilums), lap {2 * N['joints']} flange faces, tap the drain, flush 1.5 m of internal canal and "
+                    f"pressure-test the {len(P.V2['segments'])} segments", hours=(2.0, 3.5)),
 }
 
 
@@ -79,11 +98,12 @@ def main():
     h1, h1lo, h1hi = hw("v1")
     h2, h2lo, h2hi = hw("v2")
     res = dict(note="Printed prices: volume x the automated-quote rates used for V1 (JLC3DP, PCBWay); hardware: retail estimates.",
+               v2_first=V2_FIRST, counts=N,
                rates=dict(alu=P.PRINT["rate_alu_usd_cm3"], s316l=P.PRINT["rate_316l_usd_cm3"]),
                builds={})
     for key, label, rows, hwl, lo, hi, lab in (
             ("v1", "V1 - 316L skeleton, tubes and fittings", v1, h1, h1lo, h1hi, LABOUR["v1"]),
-            ("v2_alu", "V2 - AlSi10Mg manifold frame (default)", v2a, h2, h2lo, h2hi, LABOUR["v2"]),
+            ("v2_alu", "V2 - AlSi10Mg manifold frame (the default build)", v2a, h2, h2lo, h2hi, LABOUR["v2"]),
             ("v2_316l", "V2 - 316L manifold frame (option)", v2s, h2, h2lo, h2hi, LABOUR["v2"])):
         frame = [r for r in rows if r["part"].startswith("frame")]
         res["builds"][key] = dict(

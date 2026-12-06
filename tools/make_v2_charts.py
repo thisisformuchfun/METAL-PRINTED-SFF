@@ -32,6 +32,13 @@ def money(v):
 
 
 # ---------------------------------------------------------------------------------------------------------
+def srange(v):
+    """A signed price range, smaller magnitude first: "−$50 to −$127", '+$262 to +$399'."""
+    lo, hi = sorted(v, key=abs)
+    sg = lambda x: ("−" if x < 0 else "+") + money(abs(x))
+    return f"{sg(lo)} to {sg(hi)}"
+
+
 def chart_vitals(mode):
     t = THEMES[mode]
     v1, v2 = CO["v1"], CO["v2_alu"]
@@ -40,8 +47,7 @@ def chart_vitals(mode):
         ("Tubes in the loop", "0", f"{HY['canal_length_mm'] / 1000:.2f} m of canal instead"),
         ("Frame", f"{v2['frame_mass_kg']:.2f} kg", f"aluminium; V1 steel: {v1['frame_mass_kg']:.2f} kg"),
         ("Coolant flow", f"{r2['flow_lpm']:.1f} L/min", f"V1: {r1['flow_lpm']:.1f} (same method)"),
-        ("Price against V1", "+{} to +{}".format(*[money(v) for v in sorted(D['cost']['delta_vs_v1']['v2_alu']['total'])]),
-         "prints + hardware"),
+        ("Price against V1", srange(D['cost']['delta_vs_v1']['v2_alu']['total']), "prints + hardware"),
     ]
     W, H = 860, 112
     s = Svg(W, H, t, "V2 headline numbers", "; ".join(f"{a}: {b} ({c})" for a, b, c in tiles) + ".")
@@ -60,9 +66,9 @@ def chart_vitals(mode):
 def chart_price(mode):
     """Three builds, one bar each: organs, frame and hardware stacked at the low quote; a whisker to the high."""
     t = THEMES[mode]
-    builds = [("v1", "V1", "316L skeleton, tubes, fittings"), ("v2_alu", "V2", "AlSi10Mg manifold frame"),
+    builds = [("v1", "V1", "316L skeleton, tubes, fittings"), ("v2_alu", "V2 (default)", "AlSi10Mg manifold frame"),
               ("v2_316l", "V2 in steel", "316L manifold frame (option)")]
-    W, H = 860, 300
+    W, H = 860, 314
     desc = "; ".join(f"{n}: prints {money(CO[k]['printed_jlc'])} to {money(CO[k]['printed_pcbway'])}, hardware "
                      f"{money(CO[k]['hardware_low'])} to {money(CO[k]['hardware_high'])}, total {money(CO[k]['total_low'])} to "
                      f"{money(CO[k]['total_high'])}" for k, n, _ in builds)
@@ -101,8 +107,8 @@ def chart_price(mode):
     s.line(X(0), top - 6, X(0), bot - 10, t["axis"])
     d = D["cost"]["delta_vs_v1"]
     a, b = sorted(d["v2_alu"]["total"]), sorted(d["v2_316l"]["total"])
-    s.text(24, H - 22, f"V2 with the aluminium frame: +{money(a[0])} to +{money(a[1])} against V1. "
-           f"Keeping steel for the frame: +{money(b[0])} to +{money(b[1])}.", 12, t["ink2"])
+    s.text(24, H - 22, f"V2 with the aluminium frame: {srange(a)} against V1. "
+           f"Keeping steel for the frame: {srange(b)}.", 12, t["ink2"])
     s.save("v2-price", mode)
 
 

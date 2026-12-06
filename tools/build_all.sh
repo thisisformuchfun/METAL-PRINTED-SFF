@@ -27,10 +27,10 @@ $BLENDER -b --python render/dump_loop_paths.py    # tube centre-lines for the th
 $PY -m sim.post.site_assets
 PYTHONPATH=. $PY tools/build_cut_model.py           # the 4090 block cut open, for the theatre
 
-# 2b. V2: the frame as the manifold (organs with hilums, the four-segment wet frame), then its simulations
+# 2b. V2: the frame as the manifold (organs with hilums, the two-segment wet frame), then its simulations
 for p in gpu_block monoblock heart; do $PY -m design.$p 0.25 --v2; done
 $PY -m design.frame2 0.5
-PYTHONPATH=. $PY tools/export_3mf.py gpu_block_v2 monoblock_v2 heart_v2 frame2_pelvis frame2_lumbar frame2_thoracic frame2_dorsal
+PYTHONPATH=. $PY tools/export_3mf.py gpu_block_v2 monoblock_v2 heart_v2 frame2_lower frame2_upper
 PYTHONPATH=. $PY tools/check_interference.py --v2
 $PY -m sim.v2.hydraulics            # plumbing pressure drop, V1 and V2 worked out the same way
 $PY -m sim.v2.loop_v2               # loop temperatures with that plumbing
@@ -53,13 +53,15 @@ $BLENDER -b build/marrow_hero.blend --python render/exploded.py -- anim asm --fr
     --az -58 --el 20 --dist 2350 --tz 250 --out build/assembly
 $BLENDER -b build/marrow_hero.blend --python render/shots.py -- orbit orbit --frames 0:59 --total 60 --res 1280x720 --spp 48 \
     --exposure 0.25 --az0 -38 --az1 -17 --side 190 --out build/orbit
-# V2 stills
+# V2 stills (V2 is the default build: its wide hero is the site hero and the README banner)
 $BLENDER -b --python render/build_blend.py -- hero v2
 $BLENDER -b --python render/build_blend.py -- web v2
-$BLENDER -b build/marrow_v2_hero.blend --python render/shots.py -- still v2_hero --res 1920x1080 --spp 64 --exposure 0.25
-$BLENDER -b build/marrow_v2_hero.blend --python render/shots.py -- still v2_ghost v2_hilum v2_rear v2_vertebra v2_ghost_rear \
+$BLENDER -b build/marrow_v2_hero.blend --python render/shots.py -- still v2_hero_wide v2_hero --res 1920x1080 --spp 64 --exposure 0.25
+$BLENDER -b build/marrow_v2_hero.blend --python render/shots.py -- still v2_frame v2_ghost v2_hilum v2_rear v2_vertebra v2_ghost_rear \
     --res 1600x900 --spp 64 --exposure 0.25
-$BLENDER -b build/marrow_v2_hero.blend --python render/exploded.py -- still v2_exploded --table explode_v2 --res 1920x1080 --spp 64
+$BLENDER -b build/marrow_v2_hero.blend --python render/exploded.py -- still v2_exploded --table explode_v2 --res 1920x1080 --spp 64 \
+    --tz 270 --dist 2900 --tx -60 --el 14
+$BLENDER -b --python render/still_parts.py -- organs_v2
 (cd media/score && $PY score.py)
 PYTHONPATH=. $PY media/film/simviz.py
 $PY media/film/make_film.py
@@ -75,4 +77,5 @@ tools/build_site.sh
 $PY tools/make_readme_charts.py
 $PY tools/make_v2_charts.py
 $PY tools/make_readme_media.py
+$PY tools/make_shop.py              # Shopify drafts and prices (shop/), from the V2 cost model
 $PY tools/make_readme.py

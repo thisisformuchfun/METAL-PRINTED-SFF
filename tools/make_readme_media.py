@@ -51,7 +51,9 @@ def spaced(d, xy, text, fnt, fill, gap):
 
 
 def banner():
-    src = Image.open(B / "stills" / "hero_wide.png").convert("RGB")           # 1920 x 1080; the machine spans x 1011-1687, y 132-979
+    # V2 is the default build; V1's hero_wide has the same framing and stands in if V2 has not been rendered
+    p = B / "stills" / "v2_hero_wide.png"
+    src = Image.open(p if p.exists() else B / "stills" / "hero_wide.png").convert("RGB")   # 1920 x 1080; the machine spans x ~1011-1687, y ~132-979
     k = 0.66
     small = src.resize((round(1920 * k), round(1080 * k)), Image.LANCZOS)     # 1267 x 713
     y0 = round(132 * k) - 42

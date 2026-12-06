@@ -61,6 +61,32 @@
     }
   }
 
+  var PART_NAMES2 = {
+    gpu_block_v2: 'Organ I · 4090 block, hilum on its top edge', monoblock_v2: 'Organ II · CPU + VRM block',
+    heart_v2: 'Organ III · pump top, ports on its back', m2_sink: 'Organ IV · M.2 / chipset sink',
+    frame2_lower: 'Lower segment · keel, feet, PSU cradle, front spine', frame2_upper: 'Upper segment · rear spine, aorta, crown'
+  };
+  function parts2(v) {
+    var tb = $('#parts2-table tbody');
+    if (!tb || !v.cost) { return; }
+    var b = v.cost.builds.v2_alu, tot = { m: 0, a: 0, b: 0 };
+    tb.innerHTML = '';
+    b.parts.forEach(function (p) {
+      var bb = p.bbox_mm.map(function (x) { return Math.round(x); }).join(' × ');
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + (PART_NAMES2[p.part] || p.part) + '</td><td><span class="pill alu">' + p.material + '</span></td>' +
+        '<td class="n">' + Math.round(p.mass_g) + ' g</td><td class="n">' + bb + '</td>' +
+        '<td>' + (p.fits ? '<span class="pill ok">fits</span>' : '<span class="pill warn">too long</span>') + '</td>' +
+        '<td class="n">' + money(p.jlc) + '</td><td class="n">' + money(p.pcbway) + '</td>';
+      tb.appendChild(tr);
+      tot.m += p.mass_g; tot.a += p.jlc; tot.b += p.pcbway;
+    });
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong>All six</strong></td><td></td><td class="n"><strong>' + f(tot.m / 1000, 2) + ' kg</strong></td><td></td><td></td><td class="n"><strong>' +
+      money(tot.a) + '</strong></td><td class="n"><strong>' + money(tot.b) + '</strong></td>';
+    tb.appendChild(tr);
+  }
+
   function fea(d) {
     var s = d.sims && d.sims.fea, tb = $('#fea-table tbody');
     if (!s || !tb) { return; }
@@ -283,6 +309,7 @@
   }
 
   wire();
+  fetch('data/v2.json').then(function (r) { return r.json(); }).then(parts2).catch(function (e) { console.warn('V2 data unavailable', e); });
   fetch('data/site.json').then(function (r) { return r.json(); }).then(function (d) {
     state.data = d;
     window.MARROW_DATA = d;

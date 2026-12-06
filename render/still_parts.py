@@ -1,6 +1,6 @@
 """Stills of the printed parts on their own (run inside Blender, no .blend needed):
 
-    blender -b --python render/still_parts.py -- organs|cutaway [--res WxH] [--spp N] [--out dir]
+    blender -b --python render/still_parts.py -- organs|organs_v2|cutaway [--res WxH] [--spp N] [--out dir]
 """
 import json
 import math
@@ -62,6 +62,20 @@ if mode == "organs":
     loc = ms.CENTER + Vector((-330, -640, 400))
     ms.aim(cam, loc, ms.CENTER + Vector((0, -8, 0)), fstop=8.0)
     name = "organs"
+elif mode == "organs_v2":
+    B = ms.BUILD
+    place_flat("gpu_block_v2", B / "gpu_block_v2_hero.ply", (-62, 20), rot_z=4)
+    place_flat("monoblock_v2", B / "monoblock_v2_hero.ply", (118, 42), rot_z=-8)
+    place_flat("heart_v2", B / "heart_v2_hero.ply", (176, -78), rot_z=200)
+    place_flat("m2_sink", B / "m2_sink_hero.ply", (20, -84), rot_z=-3)
+    ms.CENTER = Vector((40.0, 0.0, 12.0))
+    ms.add_floor()
+    ms.set_world(strength=0.22, rot_deg=40)
+    ms.light_rig(key=0.55, rim=0.75, fill=0.6, top=0.6)
+    cam = ms.camera(lens=60)
+    loc = ms.CENTER + Vector((-330, -640, 400))
+    ms.aim(cam, loc, ms.CENTER + Vector((0, -8, 0)), fstop=8.0)
+    name = "organs_v2"
 elif mode == "cutaway":
     o = ms.import_mesh(ms.BUILD / "gpu_block_cut_hero.ply", "gpu_cut", Matrix.Identity(4), mats["alu"], coll)
     o.parent = None                      # measure in mm, outside the scaled root

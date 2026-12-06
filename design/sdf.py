@@ -667,6 +667,11 @@ def mesh(field, grid, sl=None, step=1):
     o = np.array(grid.origin_of(sl)) - grid.h
     v = v + o
     m = trimesh.Trimesh(vertices=v, faces=f, process=False)
+    # Normals must point out of the part: the 3MF spec requires it, and the web viewers cull back faces. With this
+    # field (negative inside) and these settings marching cubes winds the triangles inward, so check the signed
+    # volume and turn the mesh round when it comes out negative.
+    if m.volume < 0:
+        m.invert()
     return m
 
 

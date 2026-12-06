@@ -1,18 +1,19 @@
 """MARROW V2 skeleton - the frame is the manifold.
 
-Four AlSi10Mg segments that bolt into one closed ring. A single coolant canal (design/canals.py) runs
+Two AlSi10Mg segments that bolt into one closed ring. A single coolant canal (design/canals.py) runs
 inside the bones; every organ plugs into a terminal at its hilum through a short clear sleeve, and
-the radiators plug into the rear "aorta" through G1/4 adapters.
+the radiators plug into the rear "aorta" through G1/4 adapters. Each segment is two regions:
 
-    pelvis      keel (wet), rear spine stub, front spine stub, feet, PSU cradle, riser shelf, drain
-    lumbar      lower front spine (wet), 4090 ribs + standoffs, both 4090 branches and terminals
-    thoracic    middle front spine (wet), board ribs + standoffs, heart pad with both heart terminals
-    dorsal      rear spine, aorta behind the radiators (four terminals), both canal ribs, crown,
-                spine head with the monoblock terminals, radiator mounting ribs, bleed screw
+    lower = pelvis      keel (wet), rear spine stub, front spine stub, feet, PSU cradle, riser shelf, drain
+          + lumbar      lower front spine (wet), 4090 ribs + standoffs, both 4090 branches and terminals
+    upper = thoracic    middle front spine (wet), board ribs + standoffs, heart pad with both heart terminals
+          + dorsal      rear spine, aorta behind the radiators (four terminals), both canal ribs, crown,
+                        spine head with the monoblock terminals, radiator mounting ribs, bleed screw
 
-Where the canal crosses a joint the two segments meet on a horizontal "vertebra" flange: an O-ring in
-a gland in the lower face, two M5 screws. Every segment prints upright (Z up), so every canal
-uses the self-supporting teardrop section. Coordinates: WORLD (mm).
+Where the canal crosses from one segment to the other (J1 on the front spine, J4 on the rear) the two
+meet on a horizontal "vertebra" flange: an O-ring in a gland in the lower face, two M5 screws. Both
+segments print upright (Z up), so every canal uses the self-supporting teardrop section.
+Coordinates: WORLD (mm).
 
     /opt/venv/bin/python -m design.frame2 [h=0.5] [segment ...] [--noexport]
 """
@@ -33,8 +34,10 @@ V = P.V2
 RB, RC = V["bone_r"], V["canal_r"]
 FX, RY = V["spine_x"], V["rear_y"]
 EX, ES, EN = np.array(P.E_X), np.array(P.E_S), np.array(P.E_N)
-J = dict(V["joints"])
-JOINT_SEGS = dict(J3=("pelvis", "lumbar"), J1=("lumbar", "thoracic"), J5=("thoracic", "dorsal"), J4=("pelvis", "dorsal"))
+J = dict(V["joints"])                       # the two vertebrae (flanged joints between the segments)
+ZB = {**V["regions"], **V["joints"]}        # region boundaries (J3, J1, J5, J4)
+REGION_SEG = {r: seg for seg, regs in V["segments"].items() for r in regs}
+JOINT_SEGS = dict(J1=("lower", "upper"), J4=("lower", "upper"))
 FL_R = V["flange_od"] / 2        # 37 mm OD
 FL_T = V["flange_t"]
 BOLT_R = V["flange_bolt_circle"] / 2   # two M5 screws on the x axis, 13.5 mm either side of the canal
@@ -42,24 +45,29 @@ ORING_ID, ORING_CS = V["oring_flange"]
 MAT = V["frame_material"]
 
 
-def owner(p):
-    """Which segment a canal point belongs to (the joints are horizontal planes)."""
+def region(p):
+    """Which anatomical region a point belongs to (the boundaries are horizontal planes)."""
     x, y, z = p
-    if z < J["J3"] or (y > 255.0 and z < J["J4"]):
+    if z < ZB["J3"] or (y > 255.0 and z < ZB["J4"]):
         return "pelvis"
     if y < 245.0:
-        if z < J["J1"]:
+        if z < ZB["J1"]:
             return "lumbar"
-        if z < J["J5"]:
+        if z < ZB["J5"]:
             return "thoracic"
     return "dorsal"
+
+
+def owner(p):
+    """Which printed segment a point belongs to."""
+    return REGION_SEG[region(p)]
 
 
 def pieces():
     """{segment: [dict(run, pl, start_open, end_open)]} - each run cut where it crosses a joint, with
     ~9 mm of overlap past the plane so the bone and canal reach through the flange face."""
     R, T = C.runs()
-    out = {k: [] for k in ("pelvis", "lumbar", "thoracic", "dorsal")}
+    out = {k: [] for k in V["segments"]}
     for name, r in R.items():
         pl = r["pl"]
         own = [owner(p) for p in pl]
@@ -74,11 +82,11 @@ def pieces():
 
 
 def joint_centres():
-    """Where the canal crosses each joint plane (front spine for J3/J1/J5, rear spine for J4)."""
+    """Where the canal crosses each joint plane (front spine for J1, rear spine for J4)."""
     R, T = C.runs()
     c = {}
     for jn, zj in J.items():
-        rn = dict(J3="K", J1="P", J5="H", J4="K")[jn]
+        rn = dict(J1="P", J4="K")[jn]
         pl = R[rn]["pl"]
         best = None
         for a, b in zip(pl[:-1], pl[1:]):
@@ -258,7 +266,8 @@ def build(seg, h=0.5):
     jc = joint_centres()
     terms = [t for k, t in T.items() if owner(t["bottom"]) == seg]
     feats = [pc["pl"] for pc in own] + [np.array([t["face"], t["bottom"]]) for t in terms]
-    extra_pts = EXTRA_POINTS[seg]()
+    regs = V["segments"][seg]
+    extra_pts = np.vstack([EXTRA_POINTS[r]() for r in regs])
     lo, hi = bounds(feats + [extra_pts])
     grid = sdf.Grid(lo, hi, h)
     f = grid.new()
@@ -273,12 +282,13 @@ def build(seg, h=0.5):
         add_flange(f, grid, c, role)
     tm("wet bones, terminals, flanges")
     # dry structure for this segment
-    holes = DRY[seg](f, grid, T, jc)
+    holes = {r: DRY[r](f, grid, T, jc) for r in regs}
     ports = []
-    if "drain" in holes:
-        ports.append((holes["drain"], (1.0, 0.0, 0.0), P.LOOP["port_tap"] / 2))
-    if "bleed" in holes:
-        ports.append((holes["bleed"] + np.array([0, 0, RB + 3.0]), (0.0, 0.0, 1.0), 2.1))
+    for hr in holes.values():
+        if "drain" in hr:
+            ports.append((hr["drain"], (1.0, 0.0, 0.0), P.LOOP["port_tap"] / 2))
+        if "bleed" in hr:
+            ports.append((hr["bleed"] + np.array([0, 0, RB + 3.0]), (0.0, 0.0, 1.0), 2.1))
     tm("dry structure")
     for jn, c, role in joints:
         cut_plane(f, grid, c, role)
@@ -289,7 +299,8 @@ def build(seg, h=0.5):
         cut_terminal(f, grid, t)
     for jn, c, role in joints:
         cut_flange_holes(f, grid, jn, c, role)
-    CUTS[seg](f, grid, holes)
+    for r in regs:
+        CUTS[r](f, grid, holes[r])
     tm("canals, bores, holes")
     removed = sdf.keep_largest_solid(f, h)
     info = wet(f, grid, seg, own, terms, [c for _, c, _ in joints], ports)
@@ -426,7 +437,8 @@ def cut_pelvis(f, grid, H):
 
 
 def dry_lumbar(f, grid, T, jc):
-    F1.bone(f, grid, spine(128, 236), RB, RB, k=3.0)          # dry stretch between the two 4090 branches
+    rd = V["dry_spine_r"]
+    F1.bone(f, grid, spine(128, 236), rd, rd, k=3.0)          # dry stretch between the two 4090 branches
     gp = F1.gpu_points()
     holes = []
     for name, root in (("MEC13", 54.0), ("MEC7", 54.0), ("MEC4", 116.0), ("MEC8", 116.0)):
@@ -505,7 +517,8 @@ def rear_rib(f, grid, sign, z_root, tips, holes):
 
 
 def dry_dorsal(f, grid, T, jc):
-    F1.bone(f, grid, [(0, RY, J["J4"] + 2.0), (0, RY + 2.0, 180.0), (0, RY, 260.0), (0, RY, 344.0)], 7.0, 7.0, belly=-0.6, k=3.0)
+    rr = V["rear_spine_r"]
+    F1.bone(f, grid, [(0, RY, J["J4"] + 2.0), (0, RY + 2.0, 180.0), (0, RY, 260.0), (0, RY, 344.0)], rr + 1.0, rr, belly=-0.6, k=3.0)
     F1.bone(f, grid, spine(312, 352), RB, RB, k=3.0)                                # spine head
     # neck: crown -> spine head (closes the ring the short way)
     F1.bone(f, grid, [np.array([-10.0, 252.0, 376.0]), np.array([0.0, 236.0, 366.0]), C.F(350)], 6.5, 6.0, k=3.0)
@@ -517,7 +530,8 @@ def dry_dorsal(f, grid, T, jc):
     holes = []
     for sgn in (-1, 1):
         rear_rib(f, grid, sgn, rz["bot"] + 20.0, [rz["bot"]], holes)
-        rear_rib(f, grid, sgn, 0.5 * (rz["mid_hi"] + rz["mid_lo"]) + 4.0, [rz["mid_lo"], rz["mid_hi"]], holes)
+        if V["rad_mid_ribs"]:
+            rear_rib(f, grid, sgn, 0.5 * (rz["mid_hi"] + rz["mid_lo"]) + 4.0, [rz["mid_lo"], rz["mid_hi"]], holes)
         rear_rib(f, grid, sgn, rz["top"] - 20.0, [rz["top"]], holes)
         # inner fan-screw pads only on the middle rows: at the top and bottom rows the rear spine carries the
         # canal, and a screw access hole 7.5 mm from it would break into it
@@ -555,7 +569,7 @@ EXTRA_POINTS = dict(
 )
 DRY = dict(pelvis=dry_pelvis, lumbar=dry_lumbar, thoracic=dry_thoracic, dorsal=dry_dorsal)
 CUTS = dict(pelvis=cut_pelvis, lumbar=cut_lumbar, thoracic=cut_thoracic, dorsal=cut_dorsal)
-SEGMENTS = ("pelvis", "lumbar", "thoracic", "dorsal")
+SEGMENTS = tuple(V["segments"])
 
 
 def main(h=0.5, only=None, do_export=True):
