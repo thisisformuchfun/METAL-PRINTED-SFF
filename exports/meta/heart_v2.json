@@ -3,12 +3,12 @@
  "material": "AlSi10Mg",
  "frame": "heart",
  "voxel_mm": 0.25,
- "volume_cm3": 63.58,
- "mass_g": 169.8,
+ "volume_cm3": 54.65,
+ "mass_g": 145.9,
  "bbox_mm": [
   74.0,
   112.7,
-  51.4
+  46.8
  ],
  "bbox_lo": [
   -42.0,
@@ -18,13 +18,13 @@
  "bbox_hi": [
   32.0,
   68.2,
-  50.3
+  45.7
  ],
  "fits_envelope": true,
  "longest_mm": 112.7,
  "cost_usd_jlc_pcbway": [
-  67.4,
-  95.37
+  57.93,
+  81.98
  ],
  "print_stl": {
   "faces": 500000,
@@ -37,12 +37,12 @@
    "components": 1,
    "watertight": true
   },
-  "mesh_volume_cm3": 63.51
+  "mesh_volume_cm3": 54.63
  },
- "surface_area_cm2": 413.0,
+ "surface_area_cm2": 326.9,
  "checks": {
   "reservoir_ml": 40.9,
-  "islands_removed_voxels": 10,
+  "islands_removed_voxels": 0,
   "ports": {
    "outlet": [
     -24.0,

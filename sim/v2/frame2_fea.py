@@ -1,9 +1,10 @@
 """Linear-elastic FEA of the V2 skeleton (the frame that is also the manifold).
 
 Same solver as V1 (sim/fea/frame_fea.py: voxel hex-8 elements, AMG-CG, same three load cases), with
-    - the four frame2 segments, voxelised from their CAD fields (canals included, so the bones are tubes)
+    - the frame2 segments, voxelised from their CAD fields (canals included, so the bones are tubes)
     - the vertebra flanges bonded where their faces meet (2 x M5 each)
-    - V2 organ masses, the heart on its V2 ears, the radiators on the twelve V2 pads
+    - V2 organ masses, the heart on its V2 ears, the radiators on their V2 pads (eight in the lean build:
+      outer ribs at the top and bottom rows, inner pads at the middle rows)
     - the coolant in the canals as a load along their centre-lines
     - the crown lifted at the loop's highest point (the bleed boss)
 and two metals: AlSi10Mg (the default: one metal in the whole loop) and 316L (the option).
@@ -107,7 +108,8 @@ def load_points_v2():
     for (x, s) in F2.heart_ears_v2():
         L.append((F1.S(x, s, F1.N_HEART - 3.0), m_heart / 3, "heart"))
     rz = F2.rad_z()
-    pads = [(sx * 112.5, rz[k]) for k in rz for sx in (-1, 1)] + [(sx * 7.5, rz[k]) for k in ("mid_lo", "mid_hi") for sx in (-1, 1)]
+    outer_rows = list(rz) if P.V2["rad_mid_ribs"] else ["top", "bot"]
+    pads = [(sx * 112.5, rz[k]) for k in outer_rows for sx in (-1, 1)] + [(sx * 7.5, rz[k]) for k in ("mid_lo", "mid_hi") for sx in (-1, 1)]
     m_rad = 2 * P.MASSES["radiator_wet"]
     for (x, z) in pads:
         L.append((np.array([x, P.RAD["y_rear"] + 2.0, z]), m_rad / len(pads), "radiator"))

@@ -173,12 +173,17 @@ details li { max-width: 78ch; }
 .tier { border: 1px solid var(--rule); background: var(--plate); padding: 1.3rem; display: grid; gap: 0.7rem; align-content: start; min-width: 0; }
 .tier .price { font-family: var(--display); font-size: 2rem; line-height: 1; }
 .tier ul { margin: 0; padding-left: 1.1rem; color: var(--ink-2); font-size: 0.92rem; display: grid; gap: 0.25rem; }
+.tiers.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tier.kit img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--rule); }
+.tier .price small { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); letter-spacing: 0.04em; }
+.tier p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+.v1-intro { border-top: 2px solid var(--rule); }
 footer { padding-block: 2.2rem 3rem; color: var(--ink-3); font-size: 0.85rem; }
 footer p { color: var(--ink-3); max-width: 90ch; }
 footer p + p { margin-top: 0.6rem; }
 
 @media (max-width: 860px) {
-  .head, .two, .three, .organ, .viewer, .tiers { grid-template-columns: minmax(0, 1fr); }
+  .head, .two, .three, .organ, .viewer, .tiers, .tiers.two-up { grid-template-columns: minmax(0, 1fr); }
   .organ figure, .organ:nth-of-type(even) figure { order: 0; border: 0; border-bottom: 1px solid var(--rule); }
   .panel { border-left: 0; border-top: 1px solid var(--rule); }
   .vitals, .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -203,92 +208,159 @@ footer p + p { margin-top: 0.6rem; }
 <nav class="top" aria-label="Sections"><div class="wrap">
   <a class="wordmark" href="#top">MARROW</a>
   <ul>
-    <li><a href="#v2">V2</a></li>
-    <li><a href="#film">Film</a></li>
-    <li class="opt"><a href="#anatomy">Anatomy</a></li>
-    <li><a href="theatre.html">Theatre</a></li>
-    <li class="opt"><a href="#bones">Bones</a></li>
-    <li class="opt"><a href="#organs">Organs</a></li>
-    <li><a href="#loop">Loop</a></li>
-    <li class="opt"><a href="#evidence">Evidence</a></li>
+    <li><a href="#manifold">Manifold</a></li>
+    <li><a href="v2.html">3D</a></li>
+    <li class="opt"><a href="#cuts">What we cut</a></li>
+    <li><a href="#shop">Shop</a></li>
     <li><a href="#print">Print it</a></li>
+    <li><a href="#v1">V1</a></li>
+    <li class="opt"><a href="#evidence">Evidence</a></li>
   </ul>
 </div></nav>
 
 <header class="hero" id="top">
-  <img class="bg" src="media/hero.jpg" alt="MARROW seen from the front left: a mini-ITX board and an RTX 4090 mounted on a tilted plane, each under a printed aluminium cold plate, joined by clear tubes of red coolant, on a thin printed-steel frame.">
+  <img class="bg" src="media/v2_hero_wide.jpg" alt="MARROW seen from the front left: a mini-ITX board and an RTX 4090 on a tilted plane under printed aluminium cold plates, with no tubes. Short sleeves join each cold plate to the aluminium frame that carries the coolant.">
   <div class="veil"></div>
   <div class="copy"><div class="wrap">
-    <div class="mono">Pre-launch preview &middot; metal-printed SFF</div>
+    <div class="mono">Pre-launch preview &middot; metal-printed SFF &middot; V2</div>
     <h1>MARROW</h1>
     <div class="tag">Printed bone. <em>Liquid marrow.</em></div>
-    <p class="lede">An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled RTX 4090. Five steel bones, four aluminium organs, one loop. Every part fits a 300&nbsp;mm metal printer.</p>
-    <div class="cta"><a class="btn primary" href="#film">Watch the film</a><a class="btn" href="theatre.html">Take it apart in 3D</a><a class="btn" href="#v2">See V2: no tubes</a></div>
+    <p class="lede">An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled RTX 4090. The frame is the plumbing: coolant runs inside two printed aluminium segments, and the cold plates plug straight into them. No tubes. Every part fits a 300&nbsp;mm metal printer.</p>
+    <div class="cta"><a class="btn primary" href="v2.html">Watch the coolant in 3D</a><a class="btn" href="#shop">The kits</a><a class="btn" href="#v1">V1, the first build</a></div>
   </div></div>
 </header>
 
 <div class="wrap"><div class="vitals" id="vitals">
-  <div><div class="v"><span data-b="env">300 × 305 × 376</span><small>mm</small></div><div class="mono k">Envelope, W × D × H</div></div>
-  <div><div class="v"><span data-b="steel_kg">2.3</span><small>kg</small></div><div class="mono k">Printed 316L, five segments</div></div>
-  <div><div class="v"><span data-b="longest">283</span><small>mm</small></div><div class="mono k">Longest printed part (limit 300)</div></div>
-  <div><div class="v"><span data-b="gpu_hot">–</span><small>°C</small></div><div class="mono k">4090 hot spot at 450 W, simulated</div></div>
+  <div><div class="v">300 × 312 × 394<small>mm</small></div><div class="mono k">Envelope, W × D × H</div></div>
+  <div><div class="v">1.19<small>kg</small></div><div class="mono k">Frame, AlSi10Mg, two segments</div></div>
+  <div><div class="v">$903&ndash;1,316</div><div class="mono k">Prints and plumbing, quoted</div></div>
+  <div><div class="v">74<small>°C</small></div><div class="mono k">4090 hot spot at 450 W, simulated</div></div>
 </div></div>
 
-<section id="v2"><div class="wrap">
+<section id="manifold"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Version 2 &middot; Manifold</div><h2>The frame is the plumbing.</h2></div>
+    <div><div class="mono plate-no">Plate I &middot; Manifold</div><h2>The frame is the plumbing.</h2></div>
     <div>
-      <p>In V1, five soft tubes and ten fittings join the organs. V2 has none. One coolant canal runs inside the frame: down the front spine, through the keel, up the rear spine, behind the radiators and over the crown. The 4090 block, the CPU and VRM block, the pump and both radiators plug into it. The frame is there to carry coolant, not to cool.</p>
+      <p>One coolant canal runs inside the frame: down the front spine, through the keel, up the rear spine, behind the radiators and over the crown. The 4090 block, the CPU and VRM block, the pump and both radiators plug into it through short sleeves. There are no tubes, and only one metal in the loop. The frame is there to carry coolant, not to cool.</p>
       <p style="margin-top:1rem"><a class="btn primary" href="v2.html">Watch the coolant in 3D</a></p>
     </div>
   </div>
   <div class="two">
-    <figure class="plate"><a href="v2.html"><img src="media/v2_hero.jpg" alt="MARROW V2 from the front left: the same board and 4090 on the tilted plane, with no tubes. Short chrome sleeves join each cold plate to the aluminium frame." loading="lazy"></a><figcaption><b>V2.1</b> &nbsp;No tubes. Each organ meets the frame at one edge, through two short sleeves.</figcaption></figure>
-    <figure class="plate"><a href="v2.html"><img src="media/v2_ghost.jpg" alt="The V2 frame drawn as clear glass, with the coolant inside it lit red, running between the cold plates." loading="lazy"></a><figcaption><b>V2.2</b> &nbsp;The frame as glass and the coolant in it lit: one canal, five runs.</figcaption></figure>
+    <figure class="plate"><a href="v2.html"><img src="media/v2_hero.jpg" alt="MARROW V2 from the front left: the board and the 4090 on the tilted plane, with no tubes. Short clear sleeves join each cold plate to the aluminium frame." loading="lazy"></a><figcaption><b>I.1</b> &nbsp;No tubes. Each organ meets the frame at one edge, through two short sleeves.</figcaption></figure>
+    <figure class="plate"><a href="v2.html"><img src="media/v2_ghost.jpg" alt="The frame drawn as clear glass, with the coolant inside it lit red, running between the cold plates." loading="lazy"></a><figcaption><b>I.2</b> &nbsp;The frame as glass and the coolant in it lit: one canal, five runs.</figcaption></figure>
   </div>
   <div class="readout">
-    <div><div class="mono">Price against V1</div><div class="v">+$40&ndash;64</div></div>
-    <div><div class="mono">Frame, AlSi10Mg</div><div class="v">1.36 kg</div></div>
+    <div><div class="mono">Against V1</div><div class="v">&minus;$50&ndash;127</div></div>
+    <div><div class="mono">Frame, AlSi10Mg</div><div class="v">1.19 kg</div></div>
     <div><div class="mono">Coolant flow</div><div class="v">4.4 L/min</div></div>
     <div><div class="mono">4090 &middot; CPU, full load</div><div class="v">74 &middot; 88 °C</div></div>
   </div>
-  <div class="finding"><p><strong>Is it a big price change?</strong> Not if the frame changes metal. Its volume grows from 290 to 510&nbsp;cm³, because a bone that carries a 10&nbsp;mm canal has to be 16&nbsp;mm across. Printed in AlSi10Mg instead of 316L, it costs about the same as V1's steel frame and weighs less (1.36&nbsp;kg against 2.31&nbsp;kg). The loop is then all aluminium. Sleeves and O-rings cost about the same as the fittings and tube they replace. Prints and plumbing come to $1,017&ndash;1,483, <strong>$40 to $64 more than V1</strong>. Keeping the frame in steel is the expensive choice: $1,374&ndash;2,085, 4.1&nbsp;kg, and the tallest segment is then too tall for JLC3DP.</p></div>
   <div class="stack" style="margin-top:1.25rem">
-    <div class="chart wide"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/v2-price-dark.svg"><img src="readme/v2-price-light.svg" alt="What V2 costs against V1. V1: prints $865 to $1,278, hardware $88 to $165. V2 with an aluminium frame: prints $937 to $1,326, hardware $80 to $157. V2 with a steel frame: prints $1,294 to $1,928, hardware $80 to $157." loading="lazy"></picture></div>
-    <div class="chart wide"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/v2-temps-dark.svg"><img src="readme/v2-temps-light.svg" alt="Temperatures, V1 against V2, fans at 1500 rpm. Full load: 4090 hot spot 73.2 to 74.3 °C, CPU junction 89.7 to 88.3 °C, warmest coolant 44.2 to 44.3 °C." loading="lazy"></picture></div>
+    <div class="chart wide"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/v2-price-dark.svg"><img src="readme/v2-price-light.svg" alt="What V2 costs against V1. V1: prints $865 to $1,278, hardware $88 to $165. V2 with an aluminium frame: prints $829 to $1,173, hardware $74 to $143. V2 with a steel frame: prints $1,141 to $1,699, hardware $74 to $143." loading="lazy"></picture></div>
+    <div class="chart wide"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/v2-temps-dark.svg"><img src="readme/v2-temps-light.svg" alt="Temperatures, V1 against V2, fans at 1500 rpm. Full load: 4090 hot spot 73.2 against 74.3 °C, CPU junction 89.7 against 88.3 °C, warmest coolant 44.2 against 44.3 °C." loading="lazy"></picture></div>
   </div>
   <div class="two" style="margin-top:1.25rem">
-    <figure class="plate"><img src="media/v2_exploded.jpg" alt="V2 pulled apart: the organs lifted off their hilums, the radiators off the aorta, and the four frame segments apart at their joints." loading="lazy"><figcaption><b>V2.3</b> &nbsp;Undocked: organs off their hilums, radiators off the aorta, the four segments apart at their vertebrae.</figcaption></figure>
-    <figure class="plate"><img src="media/v2_ghost_rear.jpg" alt="The V2 frame from behind, drawn as glass, with the coolant lit red: down the front spine, through the keel, up the rear spine and over the crown." loading="lazy"><figcaption><b>V2.4</b> &nbsp;From behind: down the front spine, through the keel, up the rear spine, over the crown.</figcaption></figure>
+    <figure class="plate"><img src="media/v2_exploded.jpg" alt="V2 pulled apart: the organs lifted off their hilums, the radiators off the aorta, and the two frame segments apart at their joints." loading="lazy"><figcaption><b>I.3</b> &nbsp;Undocked: organs off their hilums, radiators off the aorta, the two segments apart.</figcaption></figure>
+    <figure class="plate"><img src="media/v2_ghost_rear.jpg" alt="The frame from behind, drawn as glass, with the coolant lit red: down the front spine, through the keel, up the rear spine and over the crown." loading="lazy"><figcaption><b>I.4</b> &nbsp;From behind: down the front spine, through the keel, up the rear spine, over the crown.</figcaption></figure>
   </div>
   <div class="three" style="margin-top:1.25rem">
-    <figure class="plate"><img src="media/v2_hilum.jpg" alt="Close-up of the 4090 block's hilum: two clear sleeves cross a 2 mm gap into the frame." loading="lazy"><figcaption><b>V2.5</b> &nbsp;A hilum: two sleeves, a 2&nbsp;mm band of coolant.</figcaption></figure>
-    <figure class="plate"><img src="media/v2_vertebra.jpg" alt="Close-up of a frame joint: two segments of the canal-carrying bone meet on a round flange." loading="lazy"><figcaption><b>V2.6</b> &nbsp;A vertebra: two segments meet on a flange, sealed by an O-ring.</figcaption></figure>
-    <figure class="plate"><a href="v2.html"><img src="readme/v2-viewer.jpg" alt="The V2 viewer: the frame as glass, coolant flowing through it coloured from blue to red by temperature." loading="lazy"></a><figcaption><b>V2.7</b> &nbsp;In the viewer the coolant flows, coloured by temperature.</figcaption></figure>
+    <figure class="plate"><img src="media/v2_hilum.jpg" alt="Close-up of the 4090 block's hilum: two clear sleeves cross a 2 mm gap into the frame." loading="lazy"><figcaption><b>I.5</b> &nbsp;A hilum: two sleeves, a 2&nbsp;mm band of coolant.</figcaption></figure>
+    <figure class="plate"><img src="media/v2_vertebra.jpg" alt="Close-up of a frame joint: the two segments of the canal-carrying bone meet on a round flange." loading="lazy"><figcaption><b>I.6</b> &nbsp;A vertebra: the two segments meet on a flange, sealed by an O-ring.</figcaption></figure>
+    <figure class="plate"><a href="v2.html"><img src="readme/v2-viewer.jpg" alt="The V2 viewer: the frame as glass, coolant flowing through it coloured from blue to red by temperature." loading="lazy"></a><figcaption><b>I.7</b> &nbsp;In the viewer the coolant flows, coloured by temperature.</figcaption></figure>
+  </div>
+  <div class="two" style="margin-top:1.25rem">
+    <figure class="plate"><img src="media/v2_frame.jpg" alt="The bare V2 frame: a leaning front spine with ribs, a vertical rear spine, a crown and a four-footed base, in two printed aluminium segments." loading="lazy"><figcaption><b>I.8</b> &nbsp;The frame alone: two AlSi10Mg segments, 1.19&nbsp;kg.</figcaption></figure>
+    <figure class="plate"><img src="media/organs_v2.jpg" alt="The four V2 organs laid out on a dark table: the 4090 block, the CPU and VRM block, the pump top and the M.2 sink, with smooth tops." loading="lazy"><figcaption><b>I.9</b> &nbsp;The four organs, smooth-topped, each with its hilum on one edge.</figcaption></figure>
   </div>
   <div class="two" style="margin-top:1.25rem">
     <details open><summary>How it plugs together</summary><div class="in"><ul>
-      <li><strong>Loop order.</strong> Pump, 4090, keel, rear spine, radiator B, radiator A, crown, CPU and VRM, pump. The CPU now gets the coolest coolant in the loop.</li>
-      <li><strong>Canals.</strong> A 10&nbsp;mm bore in 16&nbsp;mm bones, 1.51&nbsp;m in all. Where a canal runs flatter than 45° it gets a teardrop roof, so every segment prints upright with nothing to support inside.</li>
+      <li><strong>Loop order.</strong> Pump, 4090, keel, rear spine, radiator B, radiator A, crown, CPU and VRM, pump. The CPU gets the coolest coolant in the loop.</li>
+      <li><strong>Canals.</strong> A 10&nbsp;mm bore in 16&nbsp;mm bones, 1.51&nbsp;m in all. Where a canal runs flatter than 45° it gets a teardrop roof, so both segments print upright with nothing to support inside.</li>
       <li><strong>Hilums and sleeves.</strong> Printed ducts carry each organ's coolant to one edge. A 12/8&nbsp;mm acrylic sleeve with an O-ring at each end joins each bore to the frame. The bores are reamed 12&nbsp;mm H8, 2&nbsp;mm apart.</li>
       <li><strong>Docking.</strong> The 4090 and the board sit 12&nbsp;mm short of the frame on their standoffs, slide up until both sleeves seat, then screw down. The pump drops straight onto its pad.</li>
-      <li><strong>Vertebrae.</strong> Four joints where the canal crosses between segments: a 37&nbsp;mm flange, an O-ring, two M5 screws.</li>
-      <li><strong>M.2 and chipset.</strong> Not plumbed: they stay on the monoblock's conduction tail, as in V1.</li>
+      <li><strong>Vertebrae.</strong> Two joints where the canal crosses between the segments, one on each spine: a 37&nbsp;mm flange, an O-ring, two M5 screws.</li>
+      <li><strong>M.2 and chipset.</strong> Not plumbed: they stay on the monoblock's conduction tail.</li>
     </ul></div></details>
-    <details open><summary>Before you order V2</summary><div class="in"><ul>
-      <li><strong>Ream and lap.</strong> Ream 16 sleeve bores to 12&nbsp;mm H8 and lap the eight flange faces. Allow 2.5 to 4 hours, with flushing and pressure tests.</li>
+    <details open><summary>Before you order</summary><div class="in"><ul>
+      <li><strong>Ream and lap.</strong> Ream 16 sleeve bores to 12&nbsp;mm H8 and lap the four flange faces. Allow 2 to 3.5 hours, with flushing and pressure tests.</li>
       <li><strong>Clear the canals.</strong> There is 1.5&nbsp;m of bent internal canal. Ask for powder removal, then flush, inspect with a borescope and pressure-test each segment before assembly.</li>
       <li><strong>One supported duct.</strong> The monoblock's inlet duct bridges about 25&nbsp;mm and prints on supports.</li>
-      <li><strong>Coolant.</strong> All aluminium by default: use an inhibited coolant made for aluminium.</li>
-      <li><strong>Bigger by a little.</strong> About 300 × 312 × 394&nbsp;mm: the crown and its bleed screw add height, the aorta adds depth.</li>
+      <li><strong>Coolant.</strong> The loop is all aluminium: use an inhibited coolant made for aluminium.</li>
+      <li><strong>Size.</strong> About 300 × 312 × 394&nbsp;mm. Both segments are over JLC3DP's 250&nbsp;mm surcharge line; the quotes above leave the surcharge out.</li>
       <li><strong>Pressure drop.</strong> The canals and organ ducts cost the pump about twice what V1's tubes did. Flow drops from 5.0 to 4.4&nbsp;L/min, and temperatures stay within about a degree.</li>
     </ul></div></details>
   </div>
 </div></section>
 
+<section id="cuts"><div class="wrap">
+  <div class="head">
+    <div><div class="mono plate-no">Plate II &middot; Simplified</div><h2>What we cut.</h2></div>
+    <div>
+      <p>The first V2 cost $40 to $64 more than V1. This one costs <strong>$50 to $127 less</strong>, and $114 to $167 less than that first draft. Nothing that carries heat or coolant was removed. Each cut below took metal, seals or finishing work out of the build.</p>
+    </div>
+  </div>
+  <div class="tiers">
+    <div class="tier"><div class="mono">Cut 1</div><h3>Two segments, not four</h3><ul><li>The frame prints as a lower half (the base, the foot of the rear spine and the front spine up to the board) and an upper half (the rear spine, the crown and the top of the front spine).</li><li>Two flanges to seal instead of four, and four fewer faces to lap.</li><li>Both halves still fit a 300&nbsp;mm aluminium printer.</li></ul></div>
+    <div class="tier"><div class="mono">Cut 2</div><h3>Less dry bone</h3><ul><li>The stretches of spine with no canal inside are thinner: 12 to 14&nbsp;mm across instead of 14 to 16.</li><li>Each radiator hangs on four screws, not six: the middle pair of outer ribs is gone.</li><li>The frame went from 510 to 446&nbsp;cm³ and from 1.36 to 1.19&nbsp;kg.</li></ul></div>
+    <div class="tier"><div class="mono">Cut 3</div><h3>No decorative skin</h3><ul><li>The organs lost the bone-like gyroid skin over their tops. It was dry and there for the look.</li><li>Smooth tops shake out powder more easily and are simpler to finish.</li><li>The gyroid cores that do the cooling are unchanged.</li></ul></div>
+  </div>
+  <div class="finding"><p><strong>What stayed.</strong> The M.2 sink stays. Alone in still air it can shed about 3&nbsp;W of the drive's and chipset's 13&nbsp;W, so it still needs the monoblock's tail to reach the coolant. The trade-off for the lower price is the finishing work: 2 to 3.5 hours of reaming, lapping, flushing and pressure testing, against about an hour of tapping ports for V1.</p></div>
+</div></section>
+
+<section id="shop"><div class="wrap">
+  <div class="head">
+    <div><div class="mono plate-no">Plate III &middot; Shop</div><h2>Three kits, made to order.</h2></div>
+    <div><p><strong>The shop is not open.</strong> No orders or payments are being taken. These are the listings being prepared for when a printed prototype has been built and pressure-tested. Prices are estimates from today's print quotes, the hardware and the finishing time, and will change.</p></div>
+  </div>
+  <div class="tiers two-up" id="shop-tiers">
+    <div class="tier kit"><img src="media/v2_hero.jpg" alt="MARROW V2 from the front left: the board and an RTX 4090 on a tilted plane, with no tubes" loading="lazy"><div class="mono">Kit 1 &middot; not on sale yet</div><h3>Printed kit</h3><div class="price">$2,019<small> est.</small></div><p>Everything printed for a MARROW V2: the two-piece manifold frame and the four organs, finished and pressure-tested, with the sleeves, O-rings and fittings that join them.</p><ul><li>Prints $1,173 at the higher quote</li><li>Hardware $113</li><li>Finishing about 3.5 h</li></ul></div>
+    <div class="tier kit"><img src="media/v2_frame.jpg" alt="The bare V2 frame: two printed aluminium segments" loading="lazy"><div class="mono">Kit 2 &middot; not on sale yet</div><h3>Manifold frame</h3><div class="price">$1,189<small> est.</small></div><p>The MARROW V2 frame on its own: two printed aluminium segments with the coolant canal inside, finished and pressure-tested.</p><ul><li>Prints $669 at the higher quote</li><li>Hardware $59</li><li>Finishing about 2.5 h</li></ul></div>
+    <div class="tier kit"><img src="media/organs_v2.jpg" alt="The four V2 organs laid out" loading="lazy"><div class="mono">Kit 3 &middot; not on sale yet</div><h3>Organs</h3><div class="price">$839<small> est.</small></div><p>The four printed aluminium organs of MARROW V2: 4090 block, CPU and VRM monoblock, pump top and M.2 sink, with the sleeves that dock them to the frame.</p><ul><li>Prints $504 at the higher quote</li><li>Hardware $54</li><li>Finishing about 1.1 h</li></ul></div>
+    <div class="tier kit"><div class="mono">Free</div><h3>The files</h3><div class="price">Open</div><p>Print it yourself: the print files, the parametric source and every simulation are in the repository.</p><ul><li>Six V2 print files, nine for V1</li><li>Regenerate any part from <code>design/params.py</code></li><li><a href="https://github.com/thisisformuchfun/METAL-PRINTED-SFF/tree/main/exports/print">exports/print</a></li></ul></div>
+  </div>
+  <p class="mono" style="text-transform:none;letter-spacing:0.02em;margin-top:1rem" id="shop-note">Each kit ships finished: bores reamed, faces lapped, canals flushed and pressure-tested. Not included: board, CPU, 4090, power supply, pump, radiators, fans, riser and coolant.</p>
+</div></section>
+
+<section id="print"><div class="wrap">
+  <div class="head">
+    <div><div class="mono plate-no">Plate IV &middot; Print</div><h2>Six files, two print shops.</h2></div>
+    <div><p>The limits below are the tighter of JLC3DP and PCBWay, read from their own pages and quote tools in November 2026. Neither prints copper, which is why everything wet is aluminium. Prices are automated pre-review quotes scaled by volume.</p></div>
+  </div>
+  <div class="scroll"><table id="parts2-table">
+    <thead><tr><th>Part</th><th>Metal</th><th class="n">Mass</th><th class="n">Bounding box, mm</th><th>300 mm plate</th><th class="n">JLC3DP</th><th class="n">PCBWay</th></tr></thead>
+    <tbody><tr><td colspan="7">Loading…</td></tr></tbody>
+  </table></div>
+  <div class="two" style="margin-top:1.25rem">
+    <details open><summary>After printing</summary><div class="in"><ul>
+      <li><strong>Clear the canals.</strong> Powder removal, then flush, clean ultrasonically and look inside with a borescope.</li>
+      <li><strong>Ream the sleeve bores.</strong> Sixteen bores are printed at 11.4&nbsp;mm; ream them to 12&nbsp;mm H8.</li>
+      <li><strong>Lap the faces.</strong> The four flange faces, and the die, IHS and memory lands (as printed, Ra 3 to 12&nbsp;µm).</li>
+      <li><strong>Tap the small threads.</strong> M3, M4 and M5 holes are pilots; both shops recommend tapping below M6.</li>
+      <li><strong>Pressure-test</strong> each segment and each organ with its bores capped before assembly, and seal if it weeps.</li>
+    </ul></div></details>
+    <details open><summary>Design rules the files were checked against</summary><div class="in"><ul>
+      <li>Envelope 300 × 300 × 300&nbsp;mm for AlSi10Mg; 300 × 300 × 290&nbsp;mm for 316L, which the upper segment is too tall for at JLC3DP.</li>
+      <li>JLC3DP adds a surcharge above 250&nbsp;mm. Both frame segments fall under it, and the volume-scaled prices above do not include it.</li>
+      <li>Every canal prints upright: flatter than 45°, it gets a teardrop roof.</li>
+      <li>Thinnest wall 0.8&nbsp;mm; lattice walls 0.85 to 0.9&nbsp;mm, shells 1.6&nbsp;mm and up.</li>
+      <li>No enclosed cavities and no leaks between canals: checked on the voxel field of every part.</li>
+    </ul></div></details>
+  </div>
+</div></section>
+
+<section id="v1" class="v1-intro"><div class="wrap">
+  <div class="head">
+    <div><div class="mono plate-no">V1 &middot; The first build</div><h2>Where it started: steel bones and soft tubes.</h2></div>
+    <div>
+      <p>MARROW began with five 316L steel bones, four aluminium organs and a loop of five soft tubes and ten fittings. It is still a complete design, and everything below this point is V1: the launch film, the 3D theatre, the skeleton and the loop model. The cold plates' cores, and the simulations behind them, carried over to V2 unchanged.</p>
+      <p style="margin-top:1rem"><a class="btn" href="theatre.html">Open the V1 theatre</a></p>
+    </div>
+  </div>
+</div></section>
+
 <section id="film"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Plate I &middot; Skin</div><h2>Eighty seconds of metal and coolant.</h2></div>
+    <div><div class="mono plate-no">V1 &middot; Film</div><h2>Eighty seconds of metal and coolant.</h2></div>
     <div><p>Rendered from the same geometry that produces the print files. The score was synthesised in code for this film; sound starts when you press play.</p></div>
   </div>
   <figure class="plate film">
@@ -307,7 +379,7 @@ footer p + p { margin-top: 0.6rem; }
 
 <section id="anatomy"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Plate II &middot; Anatomy</div><h2>Take it apart.</h2></div>
+    <div><div class="mono plate-no">V1 &middot; Anatomy</div><h2>Take it apart.</h2></div>
     <div>
       <p>Drag to turn the machine. Switch layers off to see what sits underneath, or change the view to the simulated metal temperature and the coolant's path through the two cold plates.</p>
       <p>The theatre does more, on the whole screen: every part pulled out and named, coolant temperatures that follow the fan speed, the flow through the loop, and the 4090 block cut open.</p>
@@ -361,7 +433,7 @@ footer p + p { margin-top: 0.6rem; }
 
 <section id="bones"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Plate III &middot; Skeleton</div><h2>Five bones, nine bolts.</h2></div>
+    <div><div class="mono plate-no">V1 &middot; Skeleton</div><h2>Five bones, nine bolts.</h2></div>
     <div>
       <p>The frame is one closed ring down the middle of the machine: a front spine leaning back 25° behind the board and the graphics card, a rear spine behind the radiators, a crown and a keel. Ribs reach out to every mounting hole. The radiators hang off the rear spine like lungs, and the power supply sits low in the pelvis as ballast.</p>
       <p>It prints as five 316L segments. Four half-lap knuckles take two M5 bolts each and one more bolt runs down through the crown, so the longest piece clears a 300&nbsp;mm build plate at both JLC3DP and PCBWay.</p>
@@ -382,7 +454,7 @@ footer p + p { margin-top: 0.6rem; }
 
 <section id="organs"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Plate IV &middot; Organs</div><h2>Four organs, printed whole.</h2></div>
+    <div><div class="mono plate-no">V1 &middot; Organs</div><h2>Four organs, printed whole.</h2></div>
     <div><p>Each cold plate is a single aluminium print. Coolant runs through a sheet-gyroid core that needs no supports and leaves no sealed pockets, so powder shakes out through the two ports. The outside wears a bone-like gyroid skin swollen over a Voronoi pattern; it is dry, and there for the look and a little passive area.</p></div>
   </div>
 
@@ -454,7 +526,7 @@ footer p + p { margin-top: 0.6rem; }
 
 <section id="loop"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Plate V &middot; Blood</div><h2>One loop through everything.</h2></div>
+    <div><div class="mono plate-no">V1 &middot; Blood</div><h2>One loop through everything.</h2></div>
     <div><p>Heart, graphics card, processor and VRM, upper radiator, lower radiator, heart. Five tubes, ten fittings, no separate reservoir. Move the fan speed to see where the loop model puts the temperatures.</p></div>
   </div>
   <div class="chart">
@@ -483,9 +555,21 @@ footer p + p { margin-top: 0.6rem; }
   <div class="finding"><p><strong>Why the organs are aluminium and only the bones are steel.</strong> <span data-b="steel_finding">The same block geometry was simulated in 316L. Steel conducts roughly a ninth as well as printed aluminium, and the 4090 concentrates 390 W on six square centimetres.</span></p></div>
 </div></section>
 
+<section id="print-v1"><div class="wrap">
+  <div class="head">
+    <div><div class="mono plate-no">V1 &middot; Print</div><h2>Nine files.</h2></div>
+    <div><p>V1's parts, for the record: four aluminium organs with G1/4 ports, and five 316L frame segments joined by half-lap knuckles. Same quote rates as V2.</p></div>
+  </div>
+  <div class="scroll"><table id="parts-table">
+    <thead><tr><th>Part</th><th>Metal</th><th class="n">Mass</th><th class="n">Bounding box, mm</th><th>300 mm plate</th><th class="n">JLC3DP</th><th class="n">PCBWay</th></tr></thead>
+    <tbody><tr><td colspan="7">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="mono" style="text-transform:none;letter-spacing:0.02em;margin-top:1rem">V1 after printing: tap the G1/4 ports (11.8&nbsp;mm pilots) and spot-face their seats, lap the contact pads, leak-test at 1 bar. JLC3DP's 250&nbsp;mm surcharge applies to the pelvis (283&nbsp;mm) and the dorsal segment (268&nbsp;mm).</p>
+</div></section>
+
 <section id="evidence"><div class="wrap">
   <div class="head">
-    <div><div class="mono plate-no">Plate VI &middot; Evidence</div><h2>How the numbers were made.</h2></div>
+    <div><div class="mono plate-no">Plate V &middot; Evidence</div><h2>How the numbers were made.</h2></div>
     <div><p>The cold plates were simulated at two scales. A patch of each lattice was resolved directly with a lattice-Boltzmann flow solver and a finite-volume heat solver. Its measured resistance and heat transfer then drive a block-level conjugate model built from the same CAD fields as the print files.</p></div>
   </div>
   <div class="two">
@@ -519,48 +603,10 @@ footer p + p { margin-top: 0.6rem; }
     </ul></div></details>
     <details><summary>Before you order anything</summary><div class="in"><ul>
       <li><strong>Power supply.</strong> MSI lists 850 W as the minimum for this card and recommends 1000 W. The 650 W unit this build was drawn around is below that and predates the 16-pin connector. Plan to replace it; the bay takes an ATX unit up to 180 mm long.</li>
-      <li><strong>One metal in the loop.</strong> The cold plates are aluminium, so the radiators must be aluminium too (the SUPRIM's own 240 mm radiator is), with stainless or anodised fittings and a coolant that carries aluminium inhibitors. Copper or brass in the same loop will corrode the blocks.</li>
-      <li><strong>Finish the prints.</strong> Tap the G1/4 ports and spot-face their seats, lap the die, lid and memory lands flat, then leak-test at 1 bar before filling.</li>
+      <li><strong>One metal in the loop.</strong> The cold plates and the V2 frame are aluminium, so the radiators must be aluminium too (the SUPRIM's own 240 mm radiator is), with stainless or anodised fittings and a coolant that carries aluminium inhibitors. Copper or brass in the same loop will corrode the blocks.</li>
+      <li><strong>Finish the prints.</strong> Ream, lap and pressure-test as listed under <a href="#print">Print it</a> (V2), or tap and spot-face the G1/4 ports (V1), before filling.</li>
       <li><strong>Measure first.</strong> Set your board's VRM positions and the card's component heights in <code>design/params.py</code>, then regenerate the two blocks.</li>
     </ul></div></details>
-  </div>
-</div></section>
-
-<section id="print"><div class="wrap">
-  <div class="head">
-    <div><div class="mono plate-no">Plate VII &middot; Print</div><h2>Nine files, two print shops.</h2></div>
-    <div><p>The limits below are the tighter of JLC3DP and PCBWay, read from their own pages and quote tools in November 2026. Neither prints copper, which is why the wet parts are aluminium. Prices are automated pre-review quotes scaled by volume.</p></div>
-  </div>
-  <div class="scroll"><table id="parts-table">
-    <thead><tr><th>Part</th><th>Metal</th><th class="n">Mass</th><th class="n">Bounding box, mm</th><th>300 mm plate</th><th class="n">JLC3DP</th><th class="n">PCBWay</th></tr></thead>
-    <tbody><tr><td colspan="7">Loading…</td></tr></tbody>
-  </table></div>
-  <div class="two" style="margin-top:1.25rem">
-    <details open><summary>After printing</summary><div class="in"><ul>
-      <li><strong>Tap the ports.</strong> Every coolant port is printed as an 11.8 mm pilot for G1/4; spot-face the seat for the O-ring.</li>
-      <li><strong>Lap the contact pads.</strong> The die, IHS and memory lands are as-printed surfaces (Ra 3 to 12 µm). Fly-cut or lap them flat.</li>
-      <li><strong>Tap the small threads.</strong> M3 and M4 holes are pilots; both shops recommend tapping below M6.</li>
-      <li><strong>Leak-test at 1 bar</strong> before filling, and seal if it weeps.</li>
-    </ul></div></details>
-    <details open><summary>Design rules the files were checked against</summary><div class="in"><ul>
-      <li>Envelope 300 × 300 × 290 mm for 316L (PCBWay's cube cut by JLC3DP's 290 mm axis).</li>
-      <li>JLC3DP adds a surcharge above 250 mm. The pelvis (283 mm) and the dorsal segment (268 mm) fall under it, and the volume-scaled prices above do not include it.</li>
-      <li>Thinnest wall 0.8 mm; lattice walls are 0.85 to 0.9 mm, shells 1.6 mm and up.</li>
-      <li>No enclosed cavities: every void is connected to a port or the outside, checked on the voxel field.</li>
-      <li>Holes 1.5 mm and larger; powder escape through the 11.8 mm ports.</li>
-    </ul></div></details>
-  </div>
-</div></section>
-
-<section id="campaign"><div class="wrap">
-  <div class="head">
-    <div><div class="mono plate-no">Plate VIII &middot; Campaign</div><h2>What a launch would offer.</h2></div>
-    <div><p>This page is a preview. No campaign is live and no pledges are being taken. The tiers show how the project would be offered once a printed prototype has been built and measured; prices are today's print quotes, not a promise.</p></div>
-  </div>
-  <div class="tiers">
-    <div class="tier"><div class="mono">Tier 1</div><h3>The files</h3><div class="price">Open</div><ul><li>Parametric source and print files</li><li>Simulation code and results</li><li>Already in the repository</li></ul></div>
-    <div class="tier"><div class="mono">Tier 2</div><h3>The organs</h3><div class="price"><span data-b="alu_cost">–</span></div><ul><li>Four AlSi10Mg prints: 4090 block, monoblock, heart, M.2 sink</li><li>As quoted by the print shops, before machining</li></ul></div>
-    <div class="tier"><div class="mono">Tier 3</div><h3>The body</h3><div class="price"><span data-b="all_cost">–</span></div><ul><li>Organs plus the five-piece 316L skeleton</li><li>Fittings, tubing, pump and radiators not included</li></ul></div>
   </div>
 </div></section>
 

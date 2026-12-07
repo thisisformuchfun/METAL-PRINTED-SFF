@@ -16,7 +16,7 @@ import numpy as np
 REPO = pathlib.Path(__file__).resolve().parent.parent
 BUILD = REPO / "build"
 root = bpy.data.objects["MARROW_ROOT"]
-V2 = bpy.data.objects.get("frame2_pelvis") is not None
+V2 = bpy.data.objects.get("frame2_lower") is not None
 groups = {}
 for n in ("steel", "alu", "loop", "host"):
     e = bpy.data.objects.new(n, None)

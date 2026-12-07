@@ -1,30 +1,30 @@
 {
- "name": "frame2_dorsal",
+ "name": "frame2_upper",
  "material": "AlSi10Mg",
  "frame": "world",
  "voxel_mm": 0.5,
- "volume_cm3": 211.54,
- "mass_g": 564.8,
+ "volume_cm3": 234.54,
+ "mass_g": 626.2,
  "bbox_mm": [
-  255.9,
-  159.1,
+  268.0,
+  175.8,
   293.8
  ],
  "bbox_lo": [
-  -117.12,
-  153.89,
+  -129.26,
+  137.24,
   100.05
  ],
  "bbox_hi": [
   138.74,
-  312.99,
+  313.0,
   393.82
  ],
  "fits_envelope": true,
  "longest_mm": 293.8,
  "cost_usd_jlc_pcbway": [
-  224.23,
-  317.3
+  248.61,
+  351.81
  ],
  "print_stl": {
   "faces": 500000,
@@ -37,9 +37,9 @@
    "components": 1,
    "watertight": true
   },
-  "mesh_volume_cm3": 210.95
+  "mesh_volume_cm3": 233.94
  },
- "surface_area_cm2": 988.4,
+ "surface_area_cm2": 1167.1,
  "checks": {
   "pieces": [
    {
@@ -60,13 +60,20 @@
    {
     "run": "H",
     "leaks": false,
-    "length_mm": 98.8
+    "length_mm": 212.4
+   },
+   {
+    "run": "P",
+    "leaks": false,
+    "length_mm": 92.7
    }
   ],
   "crosstalk": false,
   "any_leak": false,
   "islands_removed_voxels": 0,
   "terminals": [
+   "heart_inlet",
+   "heart_outlet",
    "mono_inlet",
    "mono_outlet",
    "radA_hi",
@@ -75,8 +82,8 @@
    "radB_lo"
   ],
   "joints": {
-   "J5": {
-    "z": 313.5,
+   "J1": {
+    "z": 228.0,
     "role": "upper"
    },
    "J4": {

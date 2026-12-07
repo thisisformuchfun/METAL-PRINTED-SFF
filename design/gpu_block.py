@@ -215,8 +215,9 @@ def build(h=0.25, verbose=True, v2=False):
     # along the cell boundaries -> a tessellated, shell-like relief carved from gyroid.
     seeds = sdf.hex_seeds((14.0, -1.0), (229.0, 128.5), B.get("voronoi_cell", 27.0), seed=7)
     pillow = 0.10 + 0.90 * smooth(sdf.voronoi2_edge(xk, yk, seeds) / 4.2)
-    top_w = WING_TOP + 1.3 + 5.4 * smooth(-p2k / 9.0) * pillow
-    top_c = Z_ROOF1 + 1.6 + (B["skin_h"] - 1.6) * smooth(-cok / 11.0) * pillow
+    ss = P.V2["skin_scale"] if v2 else 1.0           # V2 (lean): the skin at a fraction of its V1 height
+    top_w = WING_TOP + 1.3 + 5.4 * ss * smooth(-p2k / 9.0) * pillow
+    top_c = Z_ROOF1 + 1.6 + (B["skin_h"] - 1.6) * ss * smooth(-cok / 11.0) * pillow
     env_w = np.maximum(p2k + 1.0, np.maximum(zs0 - zk, zk - top_w))
     env_w = np.maximum(env_w, -(cok + 0.6))          # wing skin stays outside the wet core body
     env_c = np.maximum(cok + 0.8, np.maximum(Z_ROOF1 - 0.6 - zk, zk - top_c))
@@ -224,7 +225,7 @@ def build(h=0.25, verbose=True, v2=False):
     del env_w, env_c
     net = sdf.gyroid_network(grid, sk, LT["skin_cell"], bias=0.72, phase=(0.7, 2.1, 0.3),
                              warp_amp=1.5, warp_len=41.0)
-    skin = sdf.smax(net, env, 1.0)
+    skin = sdf.smax(net, env, 1.0) if ss > 0 else np.full_like(env, 50.0)
     del net, env
     # keep the port seats free of lattice
     for (px, py) in (B["inlet"], B["outlet"]):

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>Pressure drop between the organs, V1 against V2</title>
-<desc>At 5 L/min. V1: Tubes 2.9 kPa, Fittings 9.5 kPa. V2: Canals in the frame 8.1 kPa, Sleeves 3.7 kPa, Radiator adapters 3.9 kPa, Ducts inside the organs 9.9 kPa.</desc>
+<desc>At 5 L/min. V1: Tubes 2.9 kPa, Fittings 9.5 kPa. V2: Canals in the frame 8.0 kPa, Sleeves 3.7 kPa, Radiator adapters 3.9 kPa, Ducts inside the organs 9.9 kPa.</desc>
 <rect x="0.5" y="0.5" width="859" height="249" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="24.0" y="32.0" font-size="15" fill="#1f2328" text-anchor="start" font-weight="600">What it costs the pump</text>
 <text x="24.0" y="51.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Pressure lost between the organs at 5 L/min, both versions worked out the same way from their geometry.</text>
@@ -11,15 +11,15 @@
 <text x="192.6" y="99.0" font-size="11" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">9.5</text>
 <text x="391.1" y="100.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">12.4 kPa</text>
 <text x="24.0" y="156.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600">V2</text>
-<rect x="128.0" y="140.0" width="164.7" height="26.0" fill="#257de0" rx="3"/>
-<text x="134.0" y="157.0" font-size="11" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">8.1</text>
-<rect x="294.2" y="140.0" width="74.5" height="26.0" fill="#00b894" rx="3"/>
-<text x="298.7" y="157.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">3.7</text>
-<rect x="370.2" y="140.0" width="77.6" height="26.0" fill="#f47230" rx="3"/>
-<text x="374.7" y="157.0" font-size="11" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">3.9</text>
-<rect x="449.2" y="140.0" width="201.1" height="26.0" fill="#f2a600" rx="3"/>
-<text x="453.7" y="157.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">9.9</text>
-<text x="660.4" y="158.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">25.6 kPa</text>
+<rect x="128.0" y="140.0" width="162.5" height="26.0" fill="#257de0" rx="3"/>
+<text x="134.0" y="157.0" font-size="11" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">8.0</text>
+<rect x="292.0" y="140.0" width="74.5" height="26.0" fill="#00b894" rx="3"/>
+<text x="296.5" y="157.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">3.7</text>
+<rect x="368.0" y="140.0" width="77.6" height="26.0" fill="#f47230" rx="3"/>
+<text x="372.5" y="157.0" font-size="11" fill="#ffffff" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">3.9</text>
+<rect x="447.0" y="140.0" width="201.1" height="26.0" fill="#f2a600" rx="3"/>
+<text x="451.5" y="157.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">9.9</text>
+<text x="658.2" y="158.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">25.5 kPa</text>
 <text x="128.0" y="206.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">0</text>
 <text x="332.0" y="206.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">10</text>
 <text x="536.0" y="206.0" font-size="11" fill="#59636e" text-anchor="middle" font-weight="400" font-variant-numeric="tabular-nums">20</text>

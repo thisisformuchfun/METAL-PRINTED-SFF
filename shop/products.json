@@ -1,0 +1,45 @@
+{
+ "labour_rate": 60.0,
+ "margin": 0.35,
+ "products": [
+  {
+   "handle": "marrow-v2-printed-kit",
+   "title": "MARROW V2 \u00b7 Printed kit",
+   "summary": "Everything printed for a MARROW V2: the two-piece manifold frame and the four organs, finished and pressure-tested, with the sleeves, O-rings and fittings that join them.",
+   "price_usd": 2019,
+   "cost_usd": 1496.01,
+   "print_usd": 1172.81,
+   "hardware_usd": 113.2,
+   "labour_usd": 210.0,
+   "grams": 2168,
+   "image": "v2_hero.jpg",
+   "alt": "MARROW V2 from the front left: the board and an RTX 4090 on a tilted plane, with no tubes"
+  },
+  {
+   "handle": "marrow-v2-manifold-frame",
+   "title": "MARROW V2 \u00b7 Manifold frame",
+   "summary": "The MARROW V2 frame on its own: two printed aluminium segments with the coolant canal inside, finished and pressure-tested.",
+   "price_usd": 1189,
+   "cost_usd": 875.27,
+   "print_usd": 669.07,
+   "hardware_usd": 59.2,
+   "labour_usd": 147.0,
+   "grams": 1231,
+   "image": "v2_frame.jpg",
+   "alt": "The bare V2 frame: two printed aluminium segments"
+  },
+  {
+   "handle": "marrow-v2-organs",
+   "title": "MARROW V2 \u00b7 Organs",
+   "summary": "The four printed aluminium organs of MARROW V2: 4090 block, CPU and VRM monoblock, pump top and M.2 sink, with the sleeves that dock them to the frame.",
+   "price_usd": 839,
+   "cost_usd": 620.74,
+   "print_usd": 503.74,
+   "hardware_usd": 54.0,
+   "labour_usd": 63.0,
+   "grams": 937,
+   "image": "organs_v2.jpg",
+   "alt": "The four V2 organs laid out"
+  }
+ ]
+}

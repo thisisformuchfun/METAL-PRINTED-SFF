@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 112" width="860" height="112" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title>V2 headline numbers</title>
-<desc>Tubes in the loop: 0 (1.51 m of canal instead); Frame: 1.36 kg (aluminium; V1 steel: 2.31 kg); Coolant flow: 4.4 L/min (V1: 5.0 (same method)); Price against V1: +$40 to +$64 (prints + hardware).</desc>
+<desc>Tubes in the loop: 0 (1.51 m of canal instead); Frame: 1.19 kg (aluminium; V1 steel: 2.31 kg); Coolant flow: 4.4 L/min (V1: 5.0 (same method)); Price against V1: −$50 to −$127 (prints + hardware).</desc>
 <rect x="0.5" y="0.5" width="859" height="111" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="21.0" y="34.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Tubes in the loop</text>
 <text x="21.0" y="68.0" font-size="24" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">0</text>
 <text x="21.0" y="90.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">1.51 m of canal instead</text>
 <line x1="215.5" y1="18.0" x2="215.5" y2="94.0" stroke="#d1d9e0" stroke-width="1"/>
 <text x="235.5" y="34.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Frame</text>
-<text x="235.5" y="68.0" font-size="24" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">1.36 kg</text>
+<text x="235.5" y="68.0" font-size="24" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">1.19 kg</text>
 <text x="235.5" y="90.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">aluminium; V1 steel: 2.31 kg</text>
 <line x1="430.0" y1="18.0" x2="430.0" y2="94.0" stroke="#d1d9e0" stroke-width="1"/>
 <text x="450.0" y="34.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Coolant flow</text>
@@ -15,6 +15,6 @@
 <text x="450.0" y="90.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">V1: 5.0 (same method)</text>
 <line x1="644.5" y1="18.0" x2="644.5" y2="94.0" stroke="#d1d9e0" stroke-width="1"/>
 <text x="664.5" y="34.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="400">Price against V1</text>
-<text x="664.5" y="68.0" font-size="20" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">+$40 to +$64</text>
+<text x="664.5" y="68.0" font-size="20" fill="#1f2328" text-anchor="start" font-weight="600" font-variant-numeric="tabular-nums">−$50 to −$127</text>
 <text x="664.5" y="90.0" font-size="11" fill="#59636e" text-anchor="start" font-weight="400">prints + hardware</text>
 </svg>

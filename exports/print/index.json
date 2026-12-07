@@ -1,31 +1,17 @@
 {
- "frame2_dorsal": {
+ "frame2_lower": {
   "faces": 500000,
   "watertight": true,
   "stl_mb": 25.0,
-  "mf3_mb": 8.6,
-  "volume_cm3": 210.95
+  "mf3_mb": 9.1,
+  "volume_cm3": 210.45
  },
- "frame2_lumbar": {
+ "frame2_upper": {
   "faces": 500000,
   "watertight": true,
   "stl_mb": 25.0,
   "mf3_mb": 8.8,
-  "volume_cm3": 100.74
- },
- "frame2_pelvis": {
-  "faces": 500000,
-  "watertight": true,
-  "stl_mb": 25.0,
-  "mf3_mb": 8.6,
-  "volume_cm3": 129.85
- },
- "frame2_thoracic": {
-  "faces": 355540,
-  "watertight": true,
-  "stl_mb": 17.8,
-  "mf3_mb": 5.9,
-  "volume_cm3": 66.44
+  "volume_cm3": 233.94
  },
  "frame_cervical": {
   "faces": 161636,
@@ -70,11 +56,11 @@
   "volume_cm3": 184.94
  },
  "gpu_block_v2": {
-  "faces": 1099972,
+  "faces": 1099988,
   "watertight": true,
   "stl_mb": 55.0,
-  "mf3_mb": 18.8,
-  "volume_cm3": 208.52
+  "mf3_mb": 17.6,
+  "volume_cm3": 183.55
  },
  "heart": {
   "faces": 500000,
@@ -87,14 +73,14 @@
   "faces": 500000,
   "watertight": true,
   "stl_mb": 25.0,
-  "mf3_mb": 9.5,
-  "volume_cm3": 63.51
+  "mf3_mb": 9.0,
+  "volume_cm3": 54.63
  },
  "m2_sink": {
   "faces": 471534,
   "watertight": true,
   "stl_mb": 23.6,
-  "mf3_mb": 6.9,
+  "mf3_mb": 7.0,
   "volume_cm3": 12.15
  },
  "monoblock": {
@@ -108,7 +94,7 @@
   "faces": 899996,
   "watertight": true,
   "stl_mb": 45.0,
-  "mf3_mb": 13.0,
-  "volume_cm3": 91.48
+  "mf3_mb": 12.1,
+  "volume_cm3": 86.71
  }
 }

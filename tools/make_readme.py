@@ -191,14 +191,14 @@ if V2P.exists():
     FE2 = V2.get("fea", {})
     names2 = {"gpu_block_v2": "Organ I - 4090 block, hilum on its top edge", "monoblock_v2": "Organ II - CPU + VRM block, hilum toward the spine head",
               "heart_v2": "Organ III - pump top, both ports on its back", "m2_sink": "Organ IV - M.2 / chipset sink (unchanged from V1)",
-              "frame2_pelvis": "Pelvis - keel canal, feet, PSU cradle, drain", "frame2_lumbar": "Lumbar - lower front spine, 4090 terminals",
-              "frame2_thoracic": "Thoracic - middle front spine, heart terminals", "frame2_dorsal": "Dorsal - rear spine, aorta, crown, CPU terminals, bleed"}
+              "frame2_lower": "Lower segment - keel canal, feet, PSU cradle, drain, front spine and the 4090 terminals",
+              "frame2_upper": "Upper segment - rear spine, aorta, crown, heart and CPU terminals, bleed"}
     prow = []
     for r in CB["v2_alu"]["parts"]:
         bb = " x ".join(str(int(v + 0.5)) for v in r["bbox_mm"])
         fn = f"`{r['part']}.3mf`"
         prow.append(f"| {fn} | {names2.get(r['part'], r['part'])} | {r['material']} | {r['mass_g']:.0f} g | {bb} | {money(r['jlc'])} | {money(r['pcbway'])} |")
-    prow.append(f"| | **All eight** | | **{CB['v2_alu']['printed_mass_kg']:.2f} kg** | | **{money(CB['v2_alu']['printed_jlc'])}** | **{money(CB['v2_alu']['printed_pcbway'])}** |")
+    prow.append(f"| | **All six** | | **{CB['v2_alu']['printed_mass_kg']:.2f} kg** | | **{money(CB['v2_alu']['printed_jlc'])}** | **{money(CB['v2_alu']['printed_pcbway'])}** |")
     v2_parts_table = "\n".join(prow)
     hw = "\n".join(f"| {h['item']} | {h['qty']} | {money(h['low'])}-{money(h['high'])} |" for h in CB["v2_alu"]["hardware"])
     hw1 = "\n".join(f"| {h['item']} | {h['qty']} | {money(h['low'])}-{money(h['high'])} |" for h in CB["v1"]["hardware"])
@@ -216,35 +216,58 @@ if V2P.exists():
         cell(f"{M}/v2_ghost.jpg", "<b>Marrow.</b> The frame drawn as glass, the coolant in it lit.", f"{PAGES}/v2.html", "42%"),
     ], per=2)
     v2_more = grid([
-        cell(f"{M}/v2_exploded.jpg", "<b>Undocked.</b> Organs off their hilums, radiators off the aorta, segments apart at their vertebrae.", f"{PAGES}/v2.html", "58%"),
+        cell(f"{M}/v2_exploded.jpg", "<b>Undocked.</b> Organs off their hilums, radiators off the aorta, the two segments apart.", f"{PAGES}/v2.html", "58%"),
         cell(f"{M}/v2_rear.jpg", "<b>Aorta.</b> The radiators turned round, ports into the canal behind them.", f"{PAGES}/v2.html", "42%"),
     ], per=2)
     v2_macro = grid([
         cell(f"{M}/v2_hilum.jpg", "<b>Hilum.</b> The 4090 block meets the frame: two sleeves, a 2 mm band of coolant."),
-        cell(f"{M}/v2_vertebra.jpg", "<b>Vertebra.</b> Where the canal crosses a joint: two segments meet on a flange, an O-ring between them."),
+        cell(f"{M}/v2_vertebra.jpg", "<b>Vertebra.</b> Where the canal crosses a joint: the two segments meet on a flange, an O-ring between them."),
         cell("docs/readme/v2-viewer.jpg", "<b>In 3D.</b> The coolant flowing through the bones, coloured by temperature.", f"{PAGES}/v2.html"),
     ])
-    v2_section = f"""## V2: the frame is the manifold
+    v2_parts = grid([
+        cell(f"{M}/v2_frame.jpg", "<b>The frame.</b> Two AlSi10Mg segments, " + f"{CB['v2_alu']['frame_mass_kg']:.2f} kg.", None, "50%"),
+        cell(f"{M}/organs_v2.jpg", "<b>The organs.</b> Smooth-topped, each with its hilum on one edge.", None, "50%"),
+    ], per=2)
+    F0 = V2["cost"].get("v2_first", {})
+    first = (f" The first V2 came to {money(F0['total'][0])}-{money(F0['total'][1])}; this one is {money(F0['total'][0] - CB['v2_alu']['total_low'])}-"
+             f"{money(F0['total'][1] - CB['v2_alu']['total_high'])} cheaper.") if F0 else ""
+    v2_section = f"""## The frame is the manifold
 
 {v2_top}
 
 In V1 five soft tubes and ten fittings join the organs. **V2 has none.** One coolant canal runs inside the frame: down the
 front spine, through the keel, up the rear spine, behind the radiators and over the crown. Every organ plugs into it.
-The frame is a manifold first. It sheds a little heat of its own, roughly 10-15 W by a hand estimate (0.25 m2 of
-aluminium at coolant temperature, still air), which the loop model leaves out.
+The frame is a manifold first. It sheds a little heat of its own, roughly 10-15 W by a hand estimate (about 0.19 m2 of
+outer surface, 10-15 K above the room, still air), which the loop model leaves out.
 [**Watch the coolant run through the bones in 3D.**]({PAGES}/v2.html)
 
-**What it costs.** Less than expected, if the frame changes metal. Printed in AlSi10Mg, which also makes the loop
-a single metal, V2 comes to {money(CB['v2_alu']['total_low'])}-{money(CB['v2_alu']['total_high'])} for the prints and the plumbing:
-**+{money(dv['v2_alu'][0])} to +{money(dv['v2_alu'][1])} over V1**. The frame gets bigger ({CB['v2_alu']['frame_volume_cm3']:.0f} cm3 against {CB['v1']['frame_volume_cm3']:.0f}, because the wet
-bones are 16 mm across), but aluminium costs about 60 % as much per cm3 as steel. Ten fittings and a tube give way to
-sleeves, O-rings and four radiator fittings, which cost about the same. The big jump comes only if you keep **316L**
-for the frame: **+{money(dv['v2_316l'][0])} to +{money(dv['v2_316l'][1])}**, and {CB['v2_316l']['frame_mass_kg']:.1f} kg of steel. V2 also needs about {CB['v2_alu']['labour']['hours'][0]:g}-{CB['v2_alu']['labour']['hours'][1]:g} hours of
-reaming, lapping, flushing and pressure testing.
-
-{chart("v2-vitals", f"V2: no tubes; {CB['v2_alu']['frame_mass_kg']} kg aluminium frame; {a2['flow_lpm']} L/min; {money(dv['v2_alu'][0])} to {money(dv['v2_alu'][1])} over V1")}
+**What it costs.** Less than V1. Printed in AlSi10Mg, which also makes the loop a single metal, V2 comes to
+{money(CB['v2_alu']['total_low'])}-{money(CB['v2_alu']['total_high'])} for the prints and the plumbing: **{money(-dv['v2_alu'][1])} to {money(-dv['v2_alu'][0])} less than V1** ({money(CB['v1']['total_low'])}-{money(CB['v1']['total_high'])}).{first}
+The frame is bigger than V1's ({CB['v2_alu']['frame_volume_cm3']:.0f} cm3 against {CB['v1']['frame_volume_cm3']:.0f}, because the wet bones are 16 mm across), but aluminium
+costs about 60 % as much per cm3 as steel. Ten fittings and a tube give way to sleeves, O-rings and four radiator
+fittings, which cost a little less. Keeping **316L** for the frame is the expensive option: **+{money(dv['v2_316l'][0])} to +{money(dv['v2_316l'][1])}** over V1,
+and {CB['v2_316l']['frame_mass_kg']:.1f} kg of steel. What V2 costs in time instead: about {CB['v2_alu']['labour']['hours'][0]:g}-{CB['v2_alu']['labour']['hours'][1]:g} hours of reaming, lapping,
+flushing and pressure testing, against about an hour of tapping ports for V1.
 
 {chart("v2-price", "V1 against V2 with an aluminium frame and V2 with a steel frame: organs, frame and hardware")}
+
+### What we cut
+
+The first V2 was dearer than V1. Three cuts brought it under, and none of them touches anything that carries heat or coolant:
+
+1. **Two frame segments, not four.** A lower half (the base, the foot of the rear spine and the front spine up to the
+   board) and an upper half (the rear spine, the crown and the top of the front spine). Two flanges to seal instead of
+   four, four fewer faces to lap, two pressure tests instead of four. Both halves still fit a 300 mm aluminium printer.
+2. **Less dry bone.** The stretches of spine with no canal inside are 12-14 mm across instead of 14-16, and each
+   radiator hangs on four screws instead of six (the middle pair of outer ribs is gone). The frame went from
+   510 to {CB['v2_alu']['frame_volume_cm3']:.0f} cm3 and from 1.36 to {CB['v2_alu']['frame_mass_kg']:.2f} kg; the stress check below still finds a wide margin.
+3. **No decorative skin.** The organs lost the bone-like gyroid skin over their tops. It was dry and there for the look;
+   smooth tops shake out powder more easily and are simpler to finish. The gyroid cores that do the cooling are unchanged.
+
+The M.2 sink stays: alone in still air it sheds about 3 W of the drive's and chipset's 13 W, so it still needs the
+monoblock's tail to reach the coolant.
+
+{v2_parts}
 
 ### How it plugs together
 
@@ -261,7 +284,7 @@ it hands the CPU the coolest coolant in the loop.
 - **Docking.** The 4090 and the board sit on their standoffs 12 mm short of the frame, slide up the show plane until
   both sleeves seat, then screw down. The heart drops straight onto its pad.
 - **Vertebrae.** Where the canal crosses a joint, the two segments meet on a horizontal 37 mm flange: an O-ring in the
-  lower face, two M5 screws across the canal. Four of them; the frame is four segments now, not five.
+  lower face, two M5 screws across the canal. Two of them, one on each spine: the frame is two segments.
 - **Aorta.** The radiators are turned round so their ports face backwards, into terminals on a canal behind them,
   through G1/4 fittings for 12 mm hard tube.
 - **M.2 and chipset.** Not plumbed. They stay on the monoblock's conduction tail as in V1: a wet plate would add two
@@ -291,7 +314,7 @@ margin on yield (`sim/v2/frame2_fea.py`, same solver and load cases as V1, the c
 {fea2}
 ### V2 prints
 
-<details><summary>The eight V2 parts as a table</summary>
+<details><summary>The six V2 parts as a table</summary>
 
 | File | Part | Metal | Mass | Bounding box (mm) | JLC3DP | PCBWay |
 |---|---|---|---|---|---|---|
@@ -309,14 +332,14 @@ Hardware that changes, against V1 (retail estimates):
 
 </details>
 
-**Before you order V2,** in addition to the V1 list below:
+**Before you order V2,** in addition to the general list under [Before you order](#before-you-order):
 
-1. **Ream and lap.** Ream 16 bores to 12 mm H8 (printed 11.4 mm): ten frame terminals and six organ hilums. Lap the eight flange faces flat.
+1. **Ream and lap.** Ream 16 bores to 12 mm H8 (printed 11.4 mm): ten frame terminals and six organ hilums. Lap the four flange faces flat.
 2. **Get the powder out.** There are {HY2['canal_length_mm'] / 1000:.1f} m of 10 mm canal with bends inside the frame. Ask for powder removal, then flush, clean
    ultrasonically, look inside with a borescope, and pressure-test each segment with its terminals capped before assembly.
 3. **Support one duct.** The monoblock's inlet duct bridges about 25 mm over the socket area and prints on supports; remove them and check the duct.
-4. **Size limits.** The dorsal segment is 294 mm tall: it fits the 300 mm aluminium envelope upright, but in 316L it is over JLC3DP's 290 mm,
-   so PCBWay only (or split it). The pelvis, lumbar and dorsal are over JLC3DP's 250 mm surcharge line (the lumbar by 0.2 mm).
+4. **Size limits.** The upper segment is 294 mm tall: it fits the 300 mm aluminium envelope upright, but in 316L it is over JLC3DP's 290 mm,
+   so PCBWay only. Both segments are over JLC3DP's 250 mm surcharge line, which the quotes above leave out.
 5. **Coolant.** The default loop is all aluminium: use an aluminium-safe inhibited coolant. With the 316L frame, use a coolant made for
    mixed-metal systems (automotive OAT/HOAT type).
 6. **Envelope.** V2 is about 300 x 312 x 394 mm: the crown and its bleed screw add 18 mm of height, the aorta 7 mm of depth.
@@ -324,33 +347,64 @@ Hardware that changes, against V1 (retail estimates):
 
 """
 
-README = f"""<p align="center"><a href="{PAGES}/"><img src="docs/readme/banner.jpg" alt="MARROW. Printed bone. Liquid marrow. A mini-ITX board and an RTX 4090 on a tilted plane, under printed aluminium cold plates, on a thin printed-steel frame." width="100%"></a></p>
+v2_vitals = chart("v2-vitals", "V2: no tubes; " + (f"{CB['v2_alu']['frame_mass_kg']} kg aluminium frame; {a2['flow_lpm']} L/min; {money(-dv['v2_alu'][1])} to {money(-dv['v2_alu'][0])} less than V1" if V2P.exists() else ""))
+SHOP = ROOT / "shop" / "products.json"
+kits = ""
+if SHOP.exists():
+    sh = json.loads(SHOP.read_text())
+    krows = "\n".join(f"| **{k['title'].replace('MARROW V2 · ', '')}** | {k['summary']} | {money(k['price_usd'])} | {money(k['print_usd'])} + {money(k['hardware_usd'])} + {money(k['labour_usd'])} |"
+                      for k in sh["products"])
+    kits = f"""## Kits
+
+**Not on sale.** No orders or payments are being taken. Three made-to-order kits are drafted for when a printed
+prototype has been built and pressure-tested; until then the files above are the way to build one.
+
+| Kit | What it is | Estimated price | Prints + hardware + finishing |
+|---|---|---|---|
+{krows}
+
+Estimates: the PCBWay quote for the prints, the high hardware estimate and the finishing hours at ${sh['labour_rate']:.0f}/h, plus
+{sh['margin'] * 100:.0f} %. The Shopify listings are in [`shop/`](shop) as a product import, every product a draft; see [`shop/README.md`](shop/README.md).
+
+"""
+
+README = f"""<p align="center"><a href="{PAGES}/"><img src="docs/readme/banner.jpg" alt="MARROW. Printed bone. Liquid marrow. A mini-ITX board and an RTX 4090 on a tilted plane under printed aluminium cold plates, with no tubes: the coolant runs inside the aluminium frame." width="100%"></a></p>
 
 <p align="center">
 <b><a href="{PAGES}/">Website</a></b> &nbsp;·&nbsp;
-<b><a href="{PAGES}/theatre.html">3D theatre</a></b> &nbsp;·&nbsp;
-<b><a href="#v2-the-frame-is-the-manifold">V2: no tubes</a></b> &nbsp;·&nbsp;
-<b><a href="{PAGES}/v2.html">V2 in 3D</a></b> &nbsp;·&nbsp;
-<b><a href="docs/media/film.mp4">Film</a></b> &nbsp;·&nbsp;
+<b><a href="{PAGES}/v2.html">3D</a></b> &nbsp;·&nbsp;
+<b><a href="#what-we-cut">What we cut</a></b> &nbsp;·&nbsp;
+<b><a href="#kits">Kits</a></b> &nbsp;·&nbsp;
 <b><a href="exports/print">Print files</a></b> &nbsp;·&nbsp;
-<b><a href="#before-you-order">Before you order</a></b>
+<b><a href="#before-you-order">Before you order</a></b> &nbsp;·&nbsp;
+<b><a href="#v1-the-first-build">V1</a></b>
 </p>
 
-An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled RTX 4090. Five 316L steel "bones",
-four AlSi10Mg "organs", one coolant loop. Every printed part fits a 300 mm metal printer at JLC3DP or PCBWay.
+An open small-form-factor chassis for a mini-ITX AM5 board and a liquid-cooled RTX 4090, in which **the frame is the
+plumbing**: one coolant canal runs inside two printed aluminium segments, and the cold plates plug straight into it.
+No tubes, one metal in the loop, six printed parts. Every one fits a 300 mm metal printer at JLC3DP or PCBWay.
 
 > **Status: design study.** Nothing in this repository has been printed, assembled or tested. Every temperature,
 > pressure and stress quoted here comes from the simulations in `sim/`. Read [Before you order](#before-you-order) first.
 
-{chart("vitals", "Envelope 300 x 305 x 376 mm; 2.3 kg of printed steel; 4090 hot spot 73 C at full load; all nine prints 865 to 1278 US dollars")}
+{v2_vitals}
 
-{v2_section}## Take it apart
+{v2_section}{kits}## V1: the first build
+
+MARROW began with five 316L steel bones, four aluminium organs and a loop of five soft tubes and ten fittings. It is
+still a complete design, and its files are still here. Everything from here down to [Before you order](#before-you-order)
+is V1: the film, the 3D theatre, the skeleton and the loop model. The organs' cooling cores, and the simulations behind
+them, carried over to V2 unchanged.
+
+{chart("vitals", "V1: envelope 300 x 305 x 376 mm; 2.3 kg of printed steel; 4090 hot spot 73 C at full load; all nine prints 865 to 1278 US dollars")}
+
+### Take it apart
 
 {moving}
 
 {exploded}
 
-### The 3D theatre
+#### The 3D theatre
 
 The [theatre]({PAGES}/theatre.html) is the same model in your browser: orbit it, pull every part out, select one for its mass,
 size and print price, slide the fan speed and watch the coolant temperatures respond, follow the flow round the loop, or
@@ -358,7 +412,7 @@ look into the 4090 block cut through the die. There is a guided tour if you woul
 
 {theatre}
 
-## Anatomy
+### Anatomy
 
 {gallery}
 
@@ -366,7 +420,7 @@ Films: [`docs/media/film.mp4`](docs/media/film.mp4) (84 s launch film) and [`doc
 (30 s engineering cut). The score is original and synthesised; it was checked by measurement only
 (`media/score/QA.md`), nobody has listened to it.
 
-## How it cools
+### How V1 cools
 
 One loop: pump, 4090, processor and VRM, upper radiator, lower radiator, pump. Each cold plate is a single
 aluminium print with a sheet-gyroid core that needs no supports and leaves no sealed pockets.
@@ -394,7 +448,7 @@ aluminium print with a sheet-gyroid core that needs no supports and leaves no se
 Why two metals: neither service prints copper, and steel cold plates do not work on a 4090 (the same block in 316L
 puts the hot spot at {lp('316L', 'full', 1500)['gpu_hotspot_c']:.0f} C). So the structure is steel and everything that carries heat is aluminium.
 
-## How close to the limits
+### How close to the limits
 
 {chart("margins", "Each quantity against its limit: 4090 hot spot, CPU junction, frame stress, longest printed part")}
 
@@ -406,7 +460,7 @@ puts the hot spot at {lp('316L', 'full', 1500)['gpu_hotspot_c']:.0f} C). So the 
 |---|---|---|---|
 {fea_rows}
 
-## Nine prints
+### Nine prints
 
 {chart("parts", "Mass and print price of the nine printed parts")}
 
@@ -478,8 +532,9 @@ on the cold-plate temperature rises.
    thing to upgrade.
 4. **Keep the loop all-aluminium.** Aluminium blocks with copper or brass radiators corrode. Use aluminium radiators
    (the SUPRIM's own 240 mm radiator is aluminium), stainless or anodised fittings, and coolant with aluminium inhibitors.
-5. **Post-process the prints.** Tap the G1/4 ports (11.8 mm pilots) and spot-face their seats, tap the M3/M4 pilots,
-   lap the die / IHS / memory lands flat, then leak-test at 1 bar before filling. Thin printed aluminium often needs sealing.
+5. **Post-process the prints.** For V2, ream, lap, flush and pressure-test as listed under [V2 prints](#v2-prints). For V1,
+   tap the G1/4 ports (11.8 mm pilots) and spot-face their seats. Either way tap the M3/M4 pilots, lap the die / IHS /
+   memory lands flat, and leak-test before filling. Thin printed aluminium often needs sealing.
 6. **Tail joint.** The monoblock's tail lands on the M.2 sink with a 0.5 mm gap pad (6 W/mK assumed) and two M3 x 6
    screws into blind holes. Fit the sink first, then the monoblock; check the gap on your board before choosing the pad.
 7. **Check the riser.** The card sits below the board on a 200 mm PCIe 4.0 riser that runs behind the PCB.
@@ -490,9 +545,9 @@ on the cold-plate temperature rises.
 |---|---|
 | `design/params.py` | Single source of truth for every dimension; writes `design/layout.json` |
 | `design/sdf.py`, `part.py`, `meshfix.py` | Implicit-modelling toolkit (gyroid, Voronoi, bones), meshing, watertight export |
-| `design/gpu_block.py`, `monoblock.py`, `heart.py`, `m2_sink.py`, `frame.py` | Generators for the nine printed parts |
+| `design/gpu_block.py`, `monoblock.py`, `heart.py`, `m2_sink.py`, `frame.py` | Generators for the printed parts (`--v2` for the V2 organs; `frame.py` is V1's frame) |
 | `design/explode.json` | The exploded-view offsets, shared by the renders and the web theatre |
-| `design/canals.py`, `hilum.py`, `frame2.py` | V2: the canal network, the organs' hilums, the four-segment manifold frame |
+| `design/canals.py`, `hilum.py`, `frame2.py` | V2: the canal network, the organs' hilums, the two-segment manifold frame |
 | `design/explode_v2.json` | V2 undock offsets, shared by the exploded render and the V2 viewer |
 | `sim/cell/` | Resolved lattice flow and heat transfer (LBM + finite volume) |
 | `sim/macro/` | Block-level conjugate model, M.2 sink model |
@@ -503,7 +558,8 @@ on the cold-plate temperature rises.
 | `media/score/`, `media/film/` | Score synthesiser and its QA; film editor and simulation plates |
 | `docs/` | The website, served by GitHub Pages: `index.html`, `theatre.html`, `v2.html`, models, data, and the README's images |
 | `exports/print/` | 3MF print files; `exports/meta/` per-part mass, size, cost, checks |
-| `tools/` | Rebuild scripts, README and chart generators, 3MF export, interference check |
+| `tools/` | Rebuild scripts, README and chart generators, 3MF export, interference check, shop drafts (`make_shop.py`), mesh winding repair (`fix_winding.py`) |
+| `shop/` | Shopify product drafts for the V2 kits (`products.csv`, import as drafts) and how the prices are worked out |
 
 **The website** is plain static files in `docs/`. To publish it, open the repository's Settings, Pages, choose
 "Deploy from a branch", branch `main`, folder `/docs`. To look at it locally: `cd docs && python3 -m http.server`.

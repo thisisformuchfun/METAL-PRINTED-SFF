@@ -317,8 +317,18 @@ V2 = dict(
     gpu_hilum=dict(inlet=(190.0, 124.0), outlet=(166.0, 124.0), z=20.0),      # GPU frame, faces +y
     mono_hilum=dict(inlet=(89.0, 174.0), outlet=(115.0, 174.0), z=30.0),      # BOARD frame, faces +y
     heart_ports=dict(inlet=(2.0, 47.0), outlet=(-24.0, 44.0), face_z=4.0),     # HEART frame, faces -z
-    # joints (world z of the horizontal flange faces, or the crown plane)
-    joints=dict(J3=40.0, J1=228.0, J5=313.5, J4=100.0),
+    # The frame prints as two segments: "lower" (pelvis + lumbar) and "upper" (thoracic + dorsal). They meet at
+    # two vertebrae: J1 on the front spine, J4 on the rear spine (world z of the horizontal flange faces).
+    # J3 and J5 are only region boundaries now (they were joints when the frame was four prints).
+    joints=dict(J1=228.0, J4=100.0),
+    regions=dict(J3=40.0, J5=313.5),
+    segments=dict(lower=("pelvis", "lumbar"), upper=("thoracic", "dorsal")),
+    # lean build: what was cut to bring V2 under V1's price
+    dry_spine_r=6.0,                     # front-spine stretch with no canal in it: 12 mm, not the wet 16 mm
+    rear_spine_r=6.0,                    # dry rear spine above the aorta (was 7.0; the dorsal sees <= 7 MPa)
+    rad_mid_ribs=False,                  # each radiator on four screws: outer rib top or bottom, inner pads at the middle
+    skin_scale=0.0,                      # no decorative bone skin on the organs (1.0 = the V1 skin): smooth tops,
+                                         # easier to clear of powder and finish
     roughness_um=30.0,                   # equivalent sand-grain roughness of an as-printed bore [ASM]
 )
 

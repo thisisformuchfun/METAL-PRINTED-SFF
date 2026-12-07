@@ -247,8 +247,7 @@ PRINTED = [
 
 PRINTED_V2 = [
     ("gpu_block_v2", M_GPU, "alu"), ("monoblock_v2", M_BOARD, "alu"), ("m2_sink", M_BOARD, "alu"), ("heart_v2", M_HEART, "alu"),
-    ("frame2_pelvis", None, "alu_frame"), ("frame2_lumbar", None, "alu_frame"), ("frame2_thoracic", None, "alu_frame"),
-    ("frame2_dorsal", None, "alu_frame"),
+    ("frame2_lower", None, "alu_frame"), ("frame2_upper", None, "alu_frame"),
 ]
 
 

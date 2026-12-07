@@ -1,5 +1,5 @@
 {
- "note": "V2 exploded view (same conventions as design/explode.json). The organs come off their hilums and the radiators off the aorta; the segments part at their vertebra flanges.",
+ "note": "V2 exploded view (same conventions as design/explode.json). The organs come off their hilums and the radiators off the aorta; the upper segment lifts off the lower at its two vertebra flanges.",
  "basis": {
   "en": [
    0.0,
@@ -15,8 +15,8 @@
  "lift": 140,
  "parts": [
   {
-   "match": "frame2_pelvis",
-   "label": "pelvis",
+   "match": "frame2_lower",
+   "label": "lower segment",
    "nolift": true
   },
   {
@@ -33,14 +33,6 @@
    "match": "riser",
    "en": 48,
    "es": -28
-  },
-  {
-   "match": "frame2_lumbar",
-   "es": -28
-  },
-  {
-   "match": "frame2_thoracic",
-   "es": 28
   },
   {
    "match": "gpu_4090",
@@ -153,9 +145,9 @@
    "y": 190
   },
   {
-   "match": "frame2_dorsal",
-   "y": 335,
-   "z": 40
+   "match": "frame2_upper",
+   "z": 150,
+   "y": 40
   }
  ]
 }

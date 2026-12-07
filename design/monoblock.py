@@ -231,14 +231,15 @@ def build(h=0.25, verbose=True, v2=False):
     a2k = arms2(xk, yk)
     seeds = sdf.hex_seeds((25.0, 43.0), (124.0, 171.0), 24.0, seed=11)
     pillow = 0.10 + 0.90 * sdf.smoothstep(sdf.voronoi2_edge(xk, yk, seeds) / 3.8)
-    top_c = Z_ROOF1 + 1.5 + (M["skin_h"] - 1.5) * sdf.smoothstep(-b2k / 9.0) * pillow
-    top_a = AZ1 + 1.3 + (M["arm_skin_h"] - 1.3) * sdf.smoothstep(-a2k / 6.0) * pillow
+    ss = P.V2["skin_scale"] if v2 else 1.0           # V2 (lean): the skin at a fraction of its V1 height
+    top_c = Z_ROOF1 + 1.5 + (M["skin_h"] - 1.5) * ss * sdf.smoothstep(-b2k / 9.0) * pillow
+    top_a = AZ1 + 1.3 + (M["arm_skin_h"] - 1.3) * ss * sdf.smoothstep(-a2k / 6.0) * pillow
     env_c = np.maximum(b2k + 0.8, np.maximum(Z_ROOF1 - 0.6 - zk, zk - top_c))
     env_a = np.maximum(a2k + 0.8, np.maximum(zs0 - zk, zk - top_a))
     env_a = np.maximum(env_a, -(b2k + 0.6))
     env = np.minimum(env_c, env_a)
     net = sdf.gyroid_network(grid, sk, LT["skin_cell"] * 0.9, bias=0.62, phase=(1.9, 0.4, 1.1), warp_amp=1.4, warp_len=37.0)
-    skin = sdf.smax(net, env, 1.0)
+    skin = sdf.smax(net, env, 1.0) if ss > 0 else np.full_like(env, 50.0)
     del net, env, env_c, env_a
     for (px, py), zb_ in ((IN, Z_BOSS), (OUT, Z_ABOSS)):
         keep = sdf.circle2(xk, yk, (px, py), rs + 3.0)
