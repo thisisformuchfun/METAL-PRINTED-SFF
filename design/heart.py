@@ -143,6 +143,82 @@ def build(h=0.25, verbose=True, v2=False):
     return f, grid, info
 
 
+# ----------------------------------------------------------------------------
+# V3: the heart printed as part of the upper frame segment
+# ----------------------------------------------------------------------------
+# The frame prints upright (world Z up), so in the heart's own frame "up" is e_s cos(tilt) + e_n sin(tilt).
+UP_FUSED = (0.0, float(np.cos(np.radians(P.TILT))), float(np.sin(np.radians(P.TILT))))
+VOL_ALPHA = float(np.arcsin(np.cos(np.radians(45.0)) / np.cos(np.radians(P.TILT))))   # 51.3 degrees
+VOL_ROOF_Y = 1.25 * VOL_R
+
+
+def _cone_roof(X, Y, Z, c, r, u):
+    """The 3-D teardrop cap over a sphere (centre c, radius r): a 45-degree cone along u, tangent to it."""
+    a = np.asarray(c, float) + np.asarray(u, float) * r * np.sqrt(2.0)
+    vx, vy, vz = X - a[0], Y - a[1], Z - a[2]
+    hh = -(vx * u[0] + vy * u[1] + vz * u[2])                         # depth below the apex
+    q = np.sqrt(np.maximum(vx * vx + vy * vy + vz * vz - hh * hh, 0.0))
+    return np.maximum((q - hh) / np.sqrt(2.0), hh - r / np.sqrt(2.0)).astype(np.float32)
+
+
+def fused_fields(h=0.5):
+    """V3 pump top, in the heart's own frame, as two fields for the frame generator to place:
+         solid  the body (pump flange and housing, atrium shell with its 45-degree roof cone, fill boss,
+                two lugs where the frame's struts meet it); no ports, no ears, no hilum
+         cav    everything cut out of it: volute (with a teardrop roof toward the print direction), eye,
+                tangential discharge (teardrop), atrium (with its cone), fill port, O-ring groove, M4 pilots
+       The frame unions `solid` with its bones, cuts its canals (H ends in the atrium floor, P starts in the
+       discharge), then cuts `cav`. The canals' own bores are the frame's; nothing here faces a sleeve."""
+    u = UP_FUSED
+    top = RES_B[2] + RES_R + WALL + 1.0
+    grid = sdf.Grid((-46.0, -48.0, -1.0), (38.0, RES_B[1] + (RES_R + WALL) * np.sqrt(2.0) * u[1] + 6.0, top + 12.0), h)
+    x, y, z = grid.coords()
+    flange = sdf.smax(sdf.rect2(x, y, (-32, -32), (32, 32), r=9.0), np.maximum(-z, z - 6.0), 1.2)
+    ro = VOL_R + 4.0                             # the housing carries the volute's roof too (4 mm wall)
+    hplan = np.minimum(sdf.circle2(x, y, (0, 0), ro),
+                       np.maximum((np.abs(x) + y - ro * np.sqrt(2.0)) / np.sqrt(2.0), y - (1.38 * VOL_R + 4.0)))
+    housing = sdf.smax(hplan, np.maximum(-z, z - (VOL_H + 3.2)), 2.0)
+    del hplan
+    res = np.minimum(sdf.capsule(x, y, z, RES_A, RES_B, RES_R + WALL), _cone_roof(x, y, z, RES_B, RES_R + WALL, u))
+    solid = sdf.smin(sdf.smin(flange, housing, 5.0), res, 7.0)
+    del flange, housing, res
+    rs = P.LOOP["port_seat_d"] / 2
+    fa, fb = (0.0, RES_B[1], RES_B[2]), (0.0, FILL_Y, RES_B[2])
+    sdf.apply(solid, grid, (-rs, RES_B[1], RES_B[2] - rs), (rs, FILL_Y, RES_B[2] + rs),
+              lambda X, Y, Z: sdf.cylinder(X, Y, Z, fa, fb, rs), op="union", k=3.0)
+    for (ex, ey) in EARS_V2[:2]:                 # lugs where the thoracic rib and the heart pad strut meet the body
+        sdf.add_capsule(solid, grid, (ex * 0.55, ey * 0.55, 3.0), (ex, ey, 3.0), 5.2, 5.0, k=4.0)
+    solid = np.maximum(solid, -z)                # flat mating face for the pump
+    cav = grid.new()
+    vol = lambda X, Y, Z: sdf.smax(sdf.circle2(X, Y, (0, 0), VOL_R), Z - VOL_H, 2.5)
+    # volute: in its own plane "up" is +y, and the plane leans back by the tilt, so a roof line whose in-plane
+    # normal is ALPHA from +x prints at exactly 45 degrees. The roof starts 3 mm above the pump face: below
+    # that the rim stays round, inside the pump's O-ring (the groove is 1.9 deep, so 1.1 mm of metal is left
+    # between it and the roof pocket). Cut flat where the bridge is 1.6 mm wide.
+    ca, sa = np.cos(VOL_ALPHA), np.sin(VOL_ALPHA)
+    vroof = lambda X, Y, Z: np.maximum(np.maximum((np.abs(X) * ca + Y * sa - VOL_R), Y - VOL_ROOF_Y),
+                                       np.maximum(np.maximum(Z - VOL_H, 3.0 - Z), -Y))
+    sdf.apply(cav, grid, (-VOL_R, -VOL_R, -2), (VOL_R, VOL_ROOF_Y + 1.0, VOL_H), lambda X, Y, Z: np.minimum(vol(X, Y, Z), vroof(X, Y, Z)),
+              op="union")
+    sdf.apply(cav, grid, (-RES_R, RES_A[1] - RES_R, RES_A[2] - RES_R), (RES_R, RES_B[1] + 2 * RES_R, RES_A[2] + 2 * RES_R),
+              lambda X, Y, Z: np.minimum(sdf.capsule(X, Y, Z, RES_A, RES_B, RES_R), _cone_roof(X, Y, Z, RES_B, RES_R, u)), op="union")
+    sdf.add_cyl(cav, grid, (0, 0, VOL_H - 1.0), (0, 6.0, RES_A[2] - RES_R + 4.0), 5.0)                      # eye
+    dpl = np.array([(4.0, -(VOL_R - 4.6), 5.6), (-21.5, -(VOL_R - 3.4), 5.8)])
+    sdf._chain(cav, grid, dpl, lambda X, Y, Z, a, b: sdf.canal(X, Y, Z, a, b, 4.4, u, 1.2), 4.4 * 1.6, "union")  # discharge
+    tap = P.LOOP["port_tap"] / 2
+    sdf.add_cyl(cav, grid, (0, RES_B[1] + RES_R - 3.0, RES_B[2]), (0, FILL_Y + 3, RES_B[2]), tap)          # fill port (G1/4)
+    sdf.apply(cav, grid, (-27, -27, -1), (27, 27, 2.2),
+              lambda X, Y, Z: np.maximum(np.abs(sdf.circle2(X, Y, (0, 0), 24.3)) - 1.15, Z - 1.9), op="union")   # O-ring groove
+    for (sx, sy) in SCREW:
+        sdf.add_cyl(cav, grid, (sx, sy, -2), (sx, sy, 5.0), 1.65)                                            # M4 pilots
+    # anti-vortex vane: solid, standing on the atrium floor (taken out of the cavity)
+    sdf.add_box(cav, grid, (-0.6, 2.0, RES_A[2] - RES_R - 0.5), (0.6, 30.0, RES_A[2] - 2.0), op="cut")
+    sdf.add_cyl(cav, grid, (0, 0, VOL_H - 1.0), (0, 6.0, RES_A[2] - RES_R + 4.0), 3.6)
+    info = dict(fill=(0.0, FILL_Y, RES_B[2]), fill_dir=(0.0, 1.0, 0.0), pump_face_r=26.0, screws=SCREW,
+                pump_footprint=(31.5, 31.5), atrium_ml=round(float((sdf.capsule(x, y, z, RES_A, RES_B, RES_R) < 0).sum()) * h ** 3 / 1000.0, 1))
+    return grid, solid, cav, info
+
+
 def wet_check(f, grid):
     """Inlet bore -> atrium -> eye -> volute -> discharge -> outlet bore, with the pump face closed."""
     from scipy import ndimage as ndi

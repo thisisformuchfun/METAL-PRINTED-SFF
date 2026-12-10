@@ -4,6 +4,7 @@
 <b><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/">Website</a></b> &nbsp;·&nbsp;
 <b><a href="https://thisisformuchfun.github.io/METAL-PRINTED-SFF/v2.html">3D</a></b> &nbsp;·&nbsp;
 <b><a href="#what-we-cut">What we cut</a></b> &nbsp;·&nbsp;
+<b><a href="#v3-proposal-fused-heart-lean-bones">V3</a></b> &nbsp;·&nbsp;
 <b><a href="#kits">Kits</a></b> &nbsp;·&nbsp;
 <b><a href="exports/print">Print files</a></b> &nbsp;·&nbsp;
 <b><a href="#before-you-order">Before you order</a></b> &nbsp;·&nbsp;
@@ -150,6 +151,70 @@ Hardware that changes, against V1 (retail estimates):
    mixed-metal systems (automotive OAT/HOAT type).
 6. **Envelope.** V2 is about 300 x 312 x 394 mm: the crown and its bleed screw add 18 mm of height, the aorta 7 mm of depth.
 7. **Fill and bleed.** Fill at the heart, bleed at the screw on the crown (the loop's highest point), drain at the keel.
+
+## V3 proposal: fused heart, lean bones
+
+**A proposal, not the default build.** V2 stays the build the site, the print files list and the kits describe. V3 sits
+next to it (`--v3` on the same generators, `sim/v3/`), and every number below is simulated or estimated, like V2's.
+
+<table><tr><td width="58%" valign="top"><img src="docs/media/v3_hero.jpg" alt="V3. Same machine; the pump top is now part of the frame." width="100%"><br><sub><b>V3.</b> Same machine; the pump top is now part of the frame.</sub></td><td width="42%" valign="top"><img src="docs/media/v3_heart_ghost.jpg" alt="Fused heart. Two canals run straight into the pump top: no sleeves." width="100%"><br><sub><b>Fused heart.</b> Two canals run straight into the pump top: no sleeves.</sub></td></tr></table>
+
+Three directions were weighed ([`design/V3.md`](design/V3.md)): open up the plumbing only, fuse and slim the frame, or
+fit bigger radiators. V3 is the second, with the first folded in, because it is the only one that removes seals, bores
+and supports as well as pressure drop:
+
+- **The pump top is printed into the upper frame segment.** No heart organ, no heart sleeves: canal H runs straight into
+  the atrium floor and canal P out of the volute's discharge. The atrium gets a 45-degree cone roof and the volute a
+  roof that starts 3 mm above the pump face (1.1 mm of metal over the O-ring groove), so they print upright in the
+  frame's orientation.
+- **Wet bones are teardrops with a uniform 2 mm wall** instead of 16 mm round bars.
+- **Organ ducts are 10 mm** instead of 8, and every sleeve is 14/10 mm in a 14 mm H8 bore: one reamer for all twelve.
+- **The monoblock's inlet duct rides a 45-degree web** where it leaves the block, so it no longer prints on supports.
+
+| | V2 | V3 |
+|---|---|---|
+| Printed parts | 6 | 5 |
+| Frame volume (cm3) / mass (kg) | 446.0 / 1.19 | 461.6 / 1.23 |
+| All prints, mass (kg) | 2.09 | 2.0 |
+| Prints, JLC3DP-PCBWay ($) | 829-1173 | 794-1123 |
+| Hardware ($) | 74-143 | 69-132 |
+| Prints + plumbing ($) | 903-1316 | 863-1255 |
+| Sleeves / sleeve O-rings | 10 / 20 | 8 / 16 |
+| Bores to ream | 16 | 12 |
+| Finishing (h) | 2.0-3.5 | 1.7-3.0 |
+| Internal duct on supports | monoblock inlet, 26 mm | none |
+| Plumbing dp at 5 L/min (kPa) | 25.5 | 16.15 |
+| Flow, full load, 1500 rpm (L/min) | 4.42 | 4.79 |
+| 4090 hot spot, full load (C) | 74.3 (71.2-78.8) | 73.9 (70.8-78.4) |
+| CPU junction, full load (C) | 88.3 (85.3-92.9) | 88.2 (85.2-92.8) |
+| Flow, gaming, 1500 rpm (L/min) | 4.42 | 4.79 |
+| 4090 hot spot, gaming (C) | 66.1 (63.7-69.7) | 65.8 (63.4-69.4) |
+| CPU junction, gaming (C) | 67.3 (65.0-70.9) | 67.3 (64.9-70.9) |
+| Frame FEA, standing 1 g | 0.36 mm, 12 MPa, SF 19.5 | 0.39 mm, 12 MPa, SF 19.5 |
+| Frame FEA, 1 g down + 1 g sideways | 1.67 mm, 24 MPa, SF 9.7 | 2.36 mm, 26 MPa, SF 8.7 |
+| Frame FEA, lifted by the crown | 0.47 mm, 8 MPa, SF 29.7 | 0.68 mm, 9 MPa, SF 25.8 |
+| Frame bounding box (mm) | 268 x 294 x 392 | 269 x 294 x 391 |
+| Segments over JLC's 250 mm line | frame2_lower, frame2_upper | frame3_lower, frame3_upper |
+
+**What it buys.** $40 to $61 less than V2 ($863-$1,255), one print fewer, two
+sleeves and four bores fewer, nothing to cut out of a duct, and 16.15 kPa of plumbing
+loss at 5 L/min instead of 25.5.
+
+**What it does not.** Cooling barely moves: the extra flow is worth a few tenths of a degree, because the slim radiators'
+air side, not the coolant flow, sets the coolant temperature. The CPU still sits at its limit at the synthetic full load.
+The frame weighs about the same: the slimmer bones save metal, and the pump top puts about as much back. It is also
+softer: the sideways load case bends it 2.36 mm against V2's
+1.67 mm at the same mesh (1.25 mm voxels), with a safety factor on
+yield of 8.7 or more in every case. Both segments are still over JLC3DP's 250 mm surcharge line, the board layout is
+still representative, the power supply is still under MSI's 850 W minimum, and nothing has been pressure-tested.
+A pump-top defect now scraps a frame segment instead of a small organ.
+
+<table><tr><td width="33%" valign="top"><img src="docs/media/v3_heart.jpg" alt="Pump top in the frame. The DDC pump bolts to the upper segment." width="100%"><br><sub><b>Pump top in the frame.</b> The DDC pump bolts to the upper segment.</sub></td><td width="33%" valign="top"><img src="docs/media/v3_frame.jpg" alt="The V3 frame. Teardrop wet bones with a 2 mm wall." width="100%"><br><sub><b>The V3 frame.</b> Teardrop wet bones with a 2 mm wall.</sub></td><td width="33%" valign="top"><img src="docs/media/v3_ghost.jpg" alt="Marrow, V3. The frame as glass, the coolant lit." width="100%"><br><sub><b>Marrow, V3.</b> The frame as glass, the coolant lit.</sub></td></tr></table>
+
+Print files: [`gpu_block_v3`](exports/print/gpu_block_v3.3mf), [`monoblock_v3`](exports/print/monoblock_v3.3mf),
+[`frame3_lower`](exports/print/frame3_lower.3mf), [`frame3_upper`](exports/print/frame3_upper.3mf), with the V2 M.2 sink.
+**Proposed next step:** make V3 the default build and re-price the kits from it, once someone has reviewed the fused
+pump top against a real DDC pump's face and impeller. Neither the default build nor the shop is changed here.
 
 ## Kits
 

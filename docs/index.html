@@ -211,6 +211,7 @@ footer p + p { margin-top: 0.6rem; }
     <li><a href="#manifold">Manifold</a></li>
     <li><a href="v2.html">3D</a></li>
     <li class="opt"><a href="#cuts">What we cut</a></li>
+    <li class="opt"><a href="#v3">V3</a></li>
     <li><a href="#shop">Shop</a></li>
     <li><a href="#print">Print it</a></li>
     <li><a href="#v1">V1</a></li>
@@ -306,6 +307,35 @@ footer p + p { margin-top: 0.6rem; }
   </div>
   <div class="finding"><p><strong>What stayed.</strong> The M.2 sink stays. Alone in still air it can shed about 3&nbsp;W of the drive's and chipset's 13&nbsp;W, so it still needs the monoblock's tail to reach the coolant. The trade-off for the lower price is the finishing work: 2 to 3.5 hours of reaming, lapping, flushing and pressure testing, against about an hour of tapping ports for V1.</p></div>
 </div></section>
+
+<section id="v3"><div class="wrap">
+  <div class="head">
+    <div><div class="mono plate-no">Proposal &middot; V3</div><h2>Fused heart, lean bones.</h2></div>
+    <div>
+      <p><strong>A proposal, not the default build.</strong> V3 prints the pump top into the upper frame segment, gives the wet bones a uniform 2&nbsp;mm wall, widens the organ ducts to 10&nbsp;mm and the sleeves to 14/10&nbsp;mm, and carries the monoblock's inlet duct on a 45-degree web instead of supports. Every figure here is simulated or estimated. Nothing has been printed or tested.</p>
+    </div>
+  </div>
+  <div class="two">
+    <figure class="plate"><img src="media/v3_hero.jpg" alt="MARROW V3 from the front left. It looks like V2, but the pump top is part of the aluminium frame on the right." loading="lazy"><figcaption><b>V3.1</b> &nbsp;The same machine: the pump top is now part of the frame.</figcaption></figure>
+    <figure class="plate"><img src="media/v3_heart_ghost.jpg" alt="The frame drawn as glass around the pump top, with the coolant lit red: two canals run straight into it." loading="lazy"><figcaption><b>V3.2</b> &nbsp;Fused heart: two canals run straight into the pump top, no sleeves.</figcaption></figure>
+  </div>
+  <div class="scroll" style="margin-top:1.25rem"><table id="v3-table"><thead><tr><th></th><th>V2</th><th>V3</th></tr></thead><tbody></tbody></table></div>
+  <div class="finding"><p><strong>What it buys, and what it does not.</strong> V3 is cheaper and has fewer seals, bores and supports, and it loses about a third of the plumbing's pressure drop. Cooling barely changes: the slim radiators' air side sets the coolant temperature, so the CPU still sits at its limit at full load. The frame is also softer sideways. Both segments are still over JLC3DP's 250&nbsp;mm line, and the shop and the default build stay V2. Read the full write-up in <a href="https://github.com/thisisformuchfun/METAL-PRINTED-SFF/blob/main/design/V3.md">design/V3.md</a>.</p></div>
+  <div class="two" style="margin-top:1.25rem">
+    <figure class="plate"><img src="media/v3_heart.jpg" alt="Close-up of the pump top printed into the upper frame segment, with the pump bolted to it." loading="lazy"><figcaption><b>V3.3</b> &nbsp;The DDC pump bolts straight to the upper segment.</figcaption></figure>
+    <figure class="plate"><img src="media/v3_frame.jpg" alt="The bare V3 frame: two aluminium segments with slimmer, ridged wet bones and the pump top on the right." loading="lazy"><figcaption><b>V3.4</b> &nbsp;The V3 frame: teardrop wet bones with a 2&nbsp;mm wall.</figcaption></figure>
+  </div>
+</div></section>
+<script>
+fetch("data/v3.json").then(r => r.json()).then(d => {
+  const tb = document.querySelector("#v3-table tbody");
+  for (const r of d.compare.rows) {
+    const tr = document.createElement("tr");
+    for (const v of [r.metric, r.v2, r.v3]) { const td = document.createElement("td"); td.textContent = String(v); tr.appendChild(td); }
+    tb.appendChild(tr);
+  }
+}).catch(() => {});
+</script>
 
 <section id="shop"><div class="wrap">
   <div class="head">

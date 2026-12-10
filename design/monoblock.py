@@ -42,13 +42,13 @@ IN = (SX + M["inlet_offset"][0], SY + M["inlet_offset"][1])
 HOT = (SX + BD["hotspot_offset"][0], SY + BD["hotspot_offset"][1])
 OUT = M["outlet"]
 # V2: knots + ducts to a hilum on the board's top edge (see design/hilum.py)
-Z_DUCT = Z_BOSS - 2.4
-Z_V2_TOP = max(Z_DUCT + P.V2["duct_bone_r"], P.V2["mono_hilum"]["z"] + P.V2["hilum_r"]) + 0.5
+Z_DUCT = Z_BOSS - P.WET["duct_drop"]
+Z_V2_TOP = max(Z_DUCT + P.WET["duct_bone_r"], P.WET["mono_hilum"]["z"] + P.WET["hilum_r"]) + 0.5
 
 
 def v2_ports():
     """V2: the old port positions become knots; ducts run to the hilum on the board-edge side."""
-    mh = P.V2["mono_hilum"]
+    mh = P.WET["mono_hilum"]
     return dict(inlet=dict(knot=IN, solid_z=Z_ROOF1 - 1.0, wet_z=Z_GAL1 - 1.0, hilum=mh["inlet"]),
                 outlet=dict(knot=OUT, solid_z=AZ1 - 1.0, wet_z=CZ1 - 1.0, hilum=mh["outlet"]))
 TL = M["tail"]
@@ -107,7 +107,7 @@ def arms2(x, y, shrink=0.0):
 
 def build(h=0.25, verbose=True, v2=False):
     tm = part.Timer()
-    grid = sdf.Grid((25.0, 34.0, 1.5), (124.0, (P.V2['mono_hilum']['inlet'][1] + 1.5) if v2 else 171.0, (Z_V2_TOP if v2 else Z_BOSS) + 1.5), h)
+    grid = sdf.Grid((25.0, 34.0, 1.5), (124.0, (P.WET['mono_hilum']['inlet'][1] + 1.5) if v2 else 171.0, (Z_V2_TOP if v2 else Z_BOSS) + 1.5), h)
     if verbose:
         print(f"monoblock grid {grid.shape} = {np.prod(grid.n) / 1e6:.1f} M voxels")
     x, y, z = grid.coords()
@@ -231,7 +231,7 @@ def build(h=0.25, verbose=True, v2=False):
     a2k = arms2(xk, yk)
     seeds = sdf.hex_seeds((25.0, 43.0), (124.0, 171.0), 24.0, seed=11)
     pillow = 0.10 + 0.90 * sdf.smoothstep(sdf.voronoi2_edge(xk, yk, seeds) / 3.8)
-    ss = P.V2["skin_scale"] if v2 else 1.0           # V2 (lean): the skin at a fraction of its V1 height
+    ss = P.WET["skin_scale"] if v2 else 1.0           # V2 (lean): the skin at a fraction of its V1 height
     top_c = Z_ROOF1 + 1.5 + (M["skin_h"] - 1.5) * ss * sdf.smoothstep(-b2k / 9.0) * pillow
     top_a = AZ1 + 1.3 + (M["arm_skin_h"] - 1.3) * ss * sdf.smoothstep(-a2k / 6.0) * pillow
     env_c = np.maximum(b2k + 0.8, np.maximum(Z_ROOF1 - 0.6 - zk, zk - top_c))
@@ -252,7 +252,7 @@ def build(h=0.25, verbose=True, v2=False):
     tap = P.LOOP["port_tap"] / 2
     if v2:
         from . import hilum as HL
-        mh = P.V2["mono_hilum"]
+        mh = P.WET["mono_hilum"]
         ports = v2_ports()
         body = lambda X, Y: (body2(np.array([[[X]]]), np.array([[[Y]]]))[0, 0, 0] < 0) or (arms2(np.array([[[X]]]), np.array([[[Y]]]))[0, 0, 0] < 0)
         paths = HL.add_hilum(f, grid, ports, Z_DUCT, mh["z"], fin_floor=Z_ROOF1 - 0.5, fin_keep=body)
@@ -276,6 +276,10 @@ def build(h=0.25, verbose=True, v2=False):
 
     removed = sdf.keep_largest_solid(f, h)
     info = analyse_v2(f, grid) if v2 else analyse(f, grid)
+    if v2:
+        from . import hilum as HL
+        info["duct_spans_off_body"] = list(HL.WEBS)
+        info["duct_needs_supports"] = any(not w["webbed"] for w in HL.WEBS)
     info["islands_removed_voxels"] = removed
     tm(f"clean-up: wet volume {info['wet_volume_ml']:.1f} mL, closed voids filled {info['closed_void_voxels']}")
     return f, grid, info
@@ -286,7 +290,7 @@ def analyse_v2(f, grid):
     h = grid.h
     x, y, z = grid.coords()
     void = f >= 0
-    mh = P.V2["mono_hilum"]
+    mh = P.WET["mono_hilum"]
     faces = np.zeros_like(void)
     for k in ("inlet", "outlet"):
         xh, yf = mh[k]
@@ -386,7 +390,7 @@ def main(h=0.25, do_export=True, v2=False):
     f, grid, info = build(h=h, v2=v2)
     print(json.dumps(info, indent=1))
     if do_export and v2:
-        meta = part.export_part("monoblock_v2", f, grid, "AlSi10Mg", "board", extra=dict(checks=info),
+        meta = part.export_part(P.NAMES["monoblock"], f, grid, "AlSi10Mg", "board", extra=dict(checks=info),
                                 print_faces=900_000, web_faces=140_000, hero_faces=3_500_000)
         print(json.dumps({k: meta[k] for k in ("volume_cm3", "mass_g", "bbox_mm", "cost_usd_jlc_pcbway")}))
     elif do_export:
@@ -401,4 +405,4 @@ def main(h=0.25, do_export=True, v2=False):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     hh = float(args[0]) if args else 0.25
-    main(h=hh, do_export=("--noexport" not in sys.argv), v2=("--v2" in sys.argv))
+    main(h=hh, do_export=("--noexport" not in sys.argv), v2=("--v2" in sys.argv or P.GEN == "v3"))

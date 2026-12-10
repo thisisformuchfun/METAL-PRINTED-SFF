@@ -111,7 +111,14 @@ def show_only(prefixes):
 
 
 VARIANTS = {"frame_only": ("hero_front", ("frame_",)),
-            "v2_frame": ("v2_hero", ("frame2_",))}      # the V2 manifold frame on its own, from the hero view
+            "v2_frame": ("v2_hero", ("frame2_",)),       # the V2 manifold frame on its own, from the hero view
+            "v3_frame": ("v3_hero", ("frame3_",))}
+# V3 (build/marrow_v3_hero.blend) uses the V2 framings; v3_heart looks at the pump top printed into the frame
+for _k in [k for k in SHOTS if k.startswith("v2_")]:
+    SHOTS["v3_" + _k[3:]] = dict(SHOTS[_k])
+SHOTS["v3_heart"] = dict(loc=S(420, 380, 520), tgt=S(70, 250, 0), lens=60, fstop=8.0)
+SHOTS["v3_heart_ghost"] = dict(loc=S(420, 380, 520), tgt=S(70, 250, 0), lens=60, fstop=10.0, ghost=True,
+                               hide=("gpu_4090", "itx_board", "psu_atx", "radiator_240", "fan_120", "riser", "cable_", "ddc_pump", "scr_"))
 
 
 _SAVED_MATS = {}
@@ -130,7 +137,7 @@ def v2_look(sh):
             o.hide_render = True
         if o.name.startswith("marrow_"):
             o.hide_render = not ghost
-        if o.name.startswith("frame2_") and o.type == "MESH":
+        if o.name.startswith(("frame2_", "frame3_")) and o.type == "MESH":
             if o.name not in _SAVED_MATS:
                 _SAVED_MATS[o.name] = o.data.materials[0]
             gm = bpy.data.materials.get("MAT_frame_ghost") or ms.mat_ghost()
@@ -152,7 +159,7 @@ def render_still(name, out_dir, res=(1920, 1080), spp=96, depth=True, threads=4,
         show_only(only)
     else:
         show_only(None)
-    if bpy.data.objects.get("frame2_lower") is not None:
+    if bpy.data.objects.get("frame2_lower") is not None or bpy.data.objects.get("frame3_lower") is not None:
         v2_look(SHOTS[name])
     sc = ms.render_settings(res=res, spp=spp, threads=threads, exposure=exposure)
     sh = apply_shot(name)

@@ -1,17 +1,19 @@
 """MARROW V2 loop: operating point and temperatures with the frame as the manifold.
 
-    /opt/venv/bin/python -m sim.v2.loop_v2
+    /opt/venv/bin/python -m sim.v2.loop_v2 [--v3]
 
 Three cases, same pump, same radiators, same cold-plate curves (sim/out/<block>_*):
     v1_published   V1 as published: tubes + fittings as a lump-sum allowance
     v1_repriced    V1's five tubes and ten fittings priced with the V2 physics (like for like)
     v2             V2: canals, sleeves, radiator adapters, flanges and organ ducts, V2 loop order
-Output: sim/out/v2/loop_v2.json
+Output: sim/out/v2/loop_v2.json; with --v3 the third case is the V3 manifold (same loop order as V2) and the
+output is sim/out/v3/loop.json
 """
 from __future__ import annotations
 
 import json
 
+from design import params as P
 from sim.loop import loop_model as LM
 
 from . import hydraulics as HY
@@ -23,7 +25,7 @@ def main():
     blocks = LM.gather_blocks()
     cases = dict(v1_published=dict(plumbing=None, order="v1"),
                  v1_repriced=dict(plumbing=HY.plumbing("v1"), order="v1"),
-                 v2=dict(plumbing=HY.plumbing("v2"), order="v2"))
+                 **{P.GEN: dict(plumbing=HY.plumbing("v2"), order="v2")})
     res = dict(cases=list(cases), sweep=[], loads=LM.LOADS)
     mat = "AlSi10Mg"
     for name, kw in cases.items():
@@ -45,7 +47,7 @@ def main():
         pl = kw["plumbing"] or (lambda q: a["n_fittings"] * a["k_fittings"] * q ** 2)
         res["curves"][name] = [round(base(q) + pl(q), 2) for q in qs]
     HY.OUT.mkdir(parents=True, exist_ok=True)
-    (HY.OUT / "loop_v2.json").write_text(json.dumps(res, indent=1))
+    (HY.OUT / ("loop_v2.json" if P.GEN == "v2" else "loop.json")).write_text(json.dumps(res, indent=1))
     print("case          load    rpm  L/min  dp_kPa  links_kPa  coolant_max  GPU_hot  CPU_Tj")
     for r in res["sweep"]:
         if r["rpm"] in (1000, 1200, 1500):

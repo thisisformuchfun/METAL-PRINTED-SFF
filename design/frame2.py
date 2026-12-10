@@ -15,7 +15,13 @@ meet on a horizontal "vertebra" flange: an O-ring in a gland in the lower face, 
 segments print upright (Z up), so every canal uses the self-supporting teardrop section.
 Coordinates: WORLD (mm).
 
-    /opt/venv/bin/python -m design.frame2 [h=0.5] [segment ...] [--noexport]
+V3 (--v3, or MARROW_GEN=v3; exports frame3_lower / frame3_upper): the same two segments, with
+    - wet bones as teardrops with a uniform 2 mm wall round the canal (V2: 16 mm round bars)
+    - the pump top (design/heart.py fused_fields) printed into the thoracic region of the upper segment:
+      H ends in its atrium floor, P starts in its volute discharge, no heart terminals, no heart ears to screw
+    - 14 mm H8 terminal bores for 14/10 sleeves
+
+    /opt/venv/bin/python -m design.frame2 [h=0.5] [segment ...] [--noexport] [--v3]
 """
 from __future__ import annotations
 
@@ -30,7 +36,8 @@ from . import heart as HT
 from . import params as P
 from . import part, sdf
 
-V = P.V2
+V = P.WET
+FUSED = V["heart_fused"]
 RB, RC = V["bone_r"], V["canal_r"]
 FX, RY = V["spine_x"], V["rear_y"]
 EX, ES, EN = np.array(P.E_X), np.array(P.E_S), np.array(P.E_N)
@@ -169,6 +176,46 @@ def cut_flange_holes(f, grid, jn, c, role):
                                              np.maximum(zj - 1.5 - Z, Z - zj - 0.5)), op="cut")
 
 
+def add_wet_bone(f, grid, pl, k=2.0):
+    """The bone round a canal: V2 a round bar (bone_r); V3 the canal's own section grown by a uniform wall,
+    so where the canal prints with its teardrop roof the bone has a ridge over it."""
+    if not V["bone_teardrop"]:
+        sdf.add_tube(f, grid, pl, RB, k=k)
+        return
+    ro = RC + V["bone_wall"]
+    flat = (RC * V["canal_flat"] + V["bone_wall"]) / ro
+    sdf._chain(f, grid, np.asarray(pl, float), lambda x, y, z, a, b: sdf.canal(x, y, z, a, b, ro, (0.0, 0.0, 1.0), flat),
+               ro * 1.6, "union", k)
+
+
+def heart_to_world_fields(grid, h):
+    """V3: the fused pump top's solid and cavity fields, resampled from its own frame onto this grid.
+    Returns (slice, solid, cav, info) or None if the heart is not in this grid."""
+    from scipy import ndimage as ndi
+    hg, hs, hc, info = HT.fused_fields(h=min(h, 0.5))
+    cx, cs = P.HEART["centre_show"]
+    o = np.array(P.show(cx, cs, P.HEART.get("n0", 0.0)))
+    corners = np.array([[a, b, c] for a in (hg.lo[0], hg.hi[0]) for b in (hg.lo[1], hg.hi[1]) for c in (hg.lo[2], hg.hi[2])])
+    wc = o + corners @ np.array([EX, ES, EN])
+    sl = grid.box(wc.min(axis=0), wc.max(axis=0))
+    if sl is None:
+        return None
+    x, y, z = grid.coords(sl)
+    X, Y, Z = np.broadcast_arrays(x - o[0], y - o[1], z - o[2])
+    loc = [X * e[0] + Y * e[1] + Z * e[2] for e in (EX, ES, EN)]
+    idx = [(loc[i] - hg.lo[i]) / hg.h for i in range(3)]
+    solid = ndi.map_coordinates(hs, idx, order=1, mode="constant", cval=50.0).astype(np.float32)
+    cav = ndi.map_coordinates(hc, idx, order=1, mode="constant", cval=50.0).astype(np.float32)
+    # the pump motor's box behind the mating face stays clear of everything the frame adds there
+    px, py = info["pump_footprint"]
+    keep = np.maximum(np.maximum(np.abs(loc[0]) - px, np.abs(loc[1]) - py), np.maximum(loc[2], -40.0 - loc[2])).astype(np.float32)
+    return sl, solid, cav, keep, info
+
+
+def heart_world(xh, yh, zh):
+    return C.heart(xh, yh, zh)
+
+
 def add_terminal(f, grid, t):
     face, d = t["face"], t["dir"]
     back = t["bottom"] - d * (6.0 if t["organ"] not in ("radA", "radB") else 0.0)
@@ -204,8 +251,9 @@ def tap_port(f, grid, p, d, depth=10.0, boss=True):
     sdf.add_cyl(f, grid, p + d * 2.0, p - d * depth, P.LOOP["port_tap"] / 2, op="cut")
 
 
-def wet(f, grid, segs, own_pieces, terms, joints, ports=()):
-    """Each canal piece in this segment: one connected void, open only at its flange faces / terminal bores."""
+def wet(f, grid, segs, own_pieces, terms, joints, ports=(), joined=()):
+    """Each canal piece in this segment: one connected void, open only at its flange faces / terminal bores.
+    joined: sets of runs that are meant to share one void (V3: H and P meet inside the fused heart)."""
     from scipy import ndimage as ndi
     h = grid.h
     void = f >= 0
@@ -246,9 +294,13 @@ def wet(f, grid, segs, own_pieces, terms, joints, ports=()):
             L_ = -1
         res.append(dict(run=pc["run"], label=L_, leaks=L_ == outside or L_ == 0, length_mm=float(np.linalg.norm(np.diff(core, axis=0), axis=1).sum())))
         seen.setdefault(L_, []).append(pc["run"])
-    crosstalk = {k: v for k, v in seen.items() if len(set(v)) > 1}
-    return dict(pieces=[dict(run=r["run"], leaks=bool(r["leaks"]), length_mm=round(r["length_mm"], 1)) for r in res],
-                crosstalk=bool(crosstalk), any_leak=any(r["leaks"] for r in res))
+    crosstalk = {k: v for k, v in seen.items() if len(set(v)) > 1 and not any(set(v) <= set(j) for j in joined)}
+    out = dict(pieces=[dict(run=r["run"], leaks=bool(r["leaks"]), length_mm=round(r["length_mm"], 1)) for r in res],
+               crosstalk=bool(crosstalk), any_leak=any(r["leaks"] for r in res))
+    for j in joined:              # runs meant to meet (V3: H into the atrium, P out of the volute) must share one void
+        labs = {r["label"] for r in res if r["run"] in j}
+        out["joined_" + "".join(j)] = bool(len(labs) == 1 and not any(r["leaks"] for r in res if r["run"] in j))
+    return out
 
 
 # ----------------------------------------------------------------------------
@@ -264,7 +316,7 @@ def build(seg, h=0.5):
     PC, R, T = pieces()
     own = PC[seg]
     jc = joint_centres()
-    terms = [t for k, t in T.items() if owner(t["bottom"]) == seg]
+    terms = [t for k, t in T.items() if owner(t["bottom"]) == seg and not t["fused"]]
     feats = [pc["pl"] for pc in own] + [np.array([t["face"], t["bottom"]]) for t in terms]
     regs = V["segments"][seg]
     extra_pts = np.vstack([EXTRA_POINTS[r]() for r in regs])
@@ -274,7 +326,13 @@ def build(seg, h=0.5):
     tm(f"{seg}: grid {grid.shape} = {np.prod(grid.n) / 1e6:.0f} M voxels")
     # wet bones
     for pc in own:
-        sdf.add_tube(f, grid, pc["pl"], RB, k=2.0)
+        add_wet_bone(f, grid, pc["pl"], k=2.0)
+    hrt = None
+    if FUSED and "thoracic" in V["segments"][seg]:
+        hrt = heart_to_world_fields(grid, h)
+        hsl, hsolid, _, _, _ = hrt
+        f[hsl] = sdf.smin(f[hsl], hsolid, 2.0)
+        tm("fused heart: body placed")
     for t in terms:
         add_terminal(f, grid, t)
     joints = [(jn, jc[jn], "lower" if JOINT_SEGS[jn][0] == seg else "upper") for jn in J if seg in JOINT_SEGS[jn]]
@@ -284,6 +342,10 @@ def build(seg, h=0.5):
     # dry structure for this segment
     holes = {r: DRY[r](f, grid, T, jc) for r in regs}
     ports = []
+    if hrt is not None:
+        fill = np.array(heart_world(*hrt[4]["fill"]))
+        ports.append((fill, tuple(ES), P.LOOP["port_tap"] / 2 + 1.0))                       # fill port: plugged in service
+        ports.append((heart_world(0.0, 0.0, 0.0), tuple(-EN), hrt[4]["pump_face_r"]))        # the pump closes the volute
     for hr in holes.values():
         if "drain" in hr:
             ports.append((hr["drain"], (1.0, 0.0, 0.0), P.LOOP["port_tap"] / 2))
@@ -301,11 +363,17 @@ def build(seg, h=0.5):
         cut_flange_holes(f, grid, jn, c, role)
     for r in regs:
         CUTS[r](f, grid, holes[r])
+    if hrt is not None:
+        hsl, _, hcav, hkeep, _ = hrt
+        f[hsl] = np.maximum(f[hsl], -hcav)                       # volute, eye, discharge, atrium, fill, groove, pilots
+        f[hsl] = np.maximum(f[hsl], -hkeep)                      # nothing behind the mating face inside the pump's box
     tm("canals, bores, holes")
     removed = sdf.keep_largest_solid(f, h)
-    info = wet(f, grid, seg, own, terms, [c for _, c, _ in joints], ports)
+    info = wet(f, grid, seg, own, terms, [c for _, c, _ in joints], ports, joined=[("H", "P")] if hrt is not None else ())
     info["islands_removed_voxels"] = removed
-    info["terminals"] = sorted(k for k, t in T.items() if owner(t["bottom"]) == seg)
+    info["terminals"] = sorted(k for k, t in T.items() if owner(t["bottom"]) == seg and not t["fused"])
+    if hrt is not None:
+        info["fused_heart"] = dict(atrium_ml=hrt[4]["atrium_ml"], junctions=["H -> atrium floor", "volute discharge -> P"])
     info["joints"] = {jn: dict(z=round(float(c[2]), 1), role=role) for jn, c, role in joints}
     tm(f"wet check: leak={info['any_leak']} crosstalk={info['crosstalk']}")
     return f, grid, info
@@ -450,9 +518,10 @@ def dry_lumbar(f, grid, T, jc):
         rib(f, grid, root, tip, N_BRD_PAD - 2.0, bow=bow)
         bholes.append(standoff(f, grid, tip, N_BRD_PAD - 2.0, -P.BOARD["pcb_t"], 7.5, 2.5))
     e = heart_ears_v2()[2]
-    p0 = S(gp["MEC8"][0], gp["MEC8"][1], N_GPU_PAD - 2.0)
-    F1.bone(f, grid, [p0, S(96, 168, -10), S(e[0], e[1], N_HEART - 3.0)], F1.R_RIB0 - 0.3, F1.R_RIB1, k=3.0)
-    sdf.add_cyl(f, grid, S(e[0], e[1], N_HEART - 5.0), S(e[0], e[1], N_HEART), 5.0, k=1.5)
+    if not FUSED:                # V3: the heart is part of the upper segment; no bracket to it from below
+        p0 = S(gp["MEC8"][0], gp["MEC8"][1], N_GPU_PAD - 2.0)
+        F1.bone(f, grid, [p0, S(96, 168, -10), S(e[0], e[1], N_HEART - 3.0)], F1.R_RIB0 - 0.3, F1.R_RIB1, k=3.0)
+        sdf.add_cyl(f, grid, S(e[0], e[1], N_HEART - 5.0), S(e[0], e[1], N_HEART), 5.0, k=1.5)
     # a short bridge between the two 4090 terminals
     sdf.add_capsule(f, grid, T["gpu_inlet"]["face"] + ES * 9.0 - EN * 4.0, T["gpu_outlet"]["face"] + ES * 9.0 - EN * 4.0, 4.5, k=2.0)
     return dict(holes=holes, bholes=bholes, ear=e)
@@ -468,7 +537,8 @@ def cut_lumbar(f, grid, H):
     drill(f, grid, H["holes"])
     blind(f, grid, H["bholes"])
     e = H["ear"]
-    sdf.add_cyl(f, grid, S(e[0], e[1], N_HEART - 9), S(e[0], e[1], N_HEART + 2), 1.65, op="cut")
+    if not FUSED:
+        sdf.add_cyl(f, grid, S(e[0], e[1], N_HEART - 9), S(e[0], e[1], N_HEART + 2), 1.65, op="cut")
 
 
 def dry_thoracic(f, grid, T, jc):
@@ -484,14 +554,14 @@ def dry_thoracic(f, grid, T, jc):
     # heart pad: ear B boss between the two heart terminals, tied to both
     eb = S(ears[1][0], ears[1][1], N_HEART - 5.0)
     sdf.add_cyl(f, grid, eb, S(ears[1][0], ears[1][1], N_HEART), 5.0, k=1.5)
-    for k in ("heart_inlet", "heart_outlet"):
+    for k in (("heart_inlet", "heart_outlet") if not FUSED else ()):
         sdf.add_capsule(f, grid, eb - EN * 2.0, T[k]["bottom"] - EN * 3.0, 4.5, k=2.5)
     return dict(holes=holes, ears=ears[:2])
 
 
 def cut_thoracic(f, grid, H):
     blind(f, grid, H["holes"])
-    for e in H["ears"]:
+    for e in (H["ears"] if not FUSED else ()):
         sdf.add_cyl(f, grid, S(e[0], e[1], N_HEART - 9), S(e[0], e[1], N_HEART + 2), 1.65, op="cut")
 
 
@@ -580,12 +650,12 @@ def main(h=0.5, only=None, do_export=True):
         f, grid, info = build(seg, h)
         print(seg, json.dumps({k: info[k] for k in ("any_leak", "crosstalk", "pieces", "joints", "terminals")}))
         if do_export:
-            meta = part.export_part(f"frame2_{seg}", f, grid, MAT, "world", extra=dict(checks=info),
+            meta = part.export_part(f"{P.NAMES['frame']}{seg}", f, grid, MAT, "world", extra=dict(checks=info),
                                     print_faces=500_000, web_faces=70_000, hero_faces=1_400_000, smooth_iters=2)
             out[seg] = meta
             print(seg, json.dumps({k: meta[k] for k in ("volume_cm3", "mass_g", "bbox_mm", "fits_envelope", "cost_usd_jlc_pcbway")}))
         else:
-            sdf.mesh(f, grid).export(part.WORK / f"frame2_{seg}_c.ply")
+            sdf.mesh(f, grid).export(part.WORK / f"{P.NAMES['frame']}{seg}_c.ply")
     return out
 
 

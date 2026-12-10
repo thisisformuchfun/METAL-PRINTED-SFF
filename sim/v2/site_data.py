@@ -1,6 +1,6 @@
 """Everything V2 the renders, the site and the README need, in one file:
 
-    /opt/venv/bin/python -m sim.v2.site_data
+    /opt/venv/bin/python -m sim.v2.site_data            (python -m sim.v3.site_data: the same for V3, build/v3_paths.json, docs/data/v3.json)
 
     build/v2_paths.json   canal centre-lines, terminals, sleeves, flanges (WORLD mm) for Blender
     docs/data/v2.json     the same geometry (decimated) + hydraulics, loop, FEA and cost results for the site
@@ -17,8 +17,8 @@ from design import frame2 as F2
 from design import params as P
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUTD = ROOT / "sim" / "out" / "v2"
-V = P.V2
+OUTD = ROOT / "sim" / "out" / P.GEN
+V = P.WET
 
 
 def r2(a):
@@ -39,7 +39,8 @@ def geometry(step):
     terms = {}
     for k, t in T.items():
         rad = k.startswith("rad")
-        terms[k] = dict(face=r2(t["face"]), dir=[round(float(v), 4) for v in t["dir"]], bottom=r2(t["bottom"]), kind="adapter" if rad else "sleeve")
+        terms[k] = dict(face=r2(t["face"]), dir=[round(float(v), 4) for v in t["dir"]], bottom=r2(t["bottom"]),
+                        kind="fused" if t["fused"] else ("adapter" if rad else "sleeve"))
         # the sleeve (or the adapter's spigot) runs from 1 mm off the terminal's bore bottom into the organ's bore
         a = t["bottom"] + t["dir"] * 1.0
         b = t["face"] + t["dir"] * (V["sleeve_gap"] + V["bore_depth"] - 1.0) if not rad else t["face"] + t["dir"] * 5.0
@@ -60,14 +61,14 @@ def results():
         out["hydraulics"] = dict(q_ref=hy["q_ref_lpm"], v2_total=hy["v2_total_kpa"], v1_total=hy["v1_total_kpa"],
                                  canal_length_mm=hy["canal_length_mm"], v1_tube_length_mm=hy["v1_tube_length_mm"],
                                  v2=grp(hy["v2"]), v1=grp(hy["v1"]), section=hy["canal_section"])
-    lp = load("loop_v2.json")
+    lp = load("loop_v2.json") or load("loop.json")
     if lp:
         keep = ("case", "load", "rpm", "flow_lpm", "loop_dp_kpa", "coolant_max_c", "gpu_hotspot_c", "cpu_tj_c", "tubes_c",
                 "dp_parts_kpa", "gpu_hotspot_band_c", "cpu_tj_band_c", "coolant_gpu_in_c", "coolant_mono_in_c")
         out["loop"] = dict(sweep=[{k: r[k] for k in keep} for r in lp["sweep"]], curves=lp["curves"])
     fea = {}
     for m in ("AlSi10Mg", "316L"):
-        s = load(f"fea_summary_{m}.json") or load(f"summary_{m}.json")
+        s = load(f"fea_summary_{m}.json") or load(f"summary_{m}.json") or load(f"summary_{m}_1.25mm.json")
         if s:
             fea[m] = dict(elements=s["elements"], mass_frame_kg=round(s["mass_frame_kg"], 2), mass_components_kg=round(s["mass_components_kg"], 2),
                           material=s["material"],
@@ -91,12 +92,15 @@ def results():
 def main():
     g = geometry(3.0)
     (ROOT / "build").mkdir(exist_ok=True)
-    (ROOT / "build" / "v2_paths.json").write_text(json.dumps(g))
+    (ROOT / "build" / f"{P.GEN}_paths.json").write_text(json.dumps(g))
     site = dict(geometry=geometry(6.0), **results())
+    if P.GEN != "v2" and (OUTD / "compare.json").exists():
+        site["compare"] = json.loads((OUTD / "compare.json").read_text())
     (ROOT / "docs" / "data").mkdir(parents=True, exist_ok=True)
-    (ROOT / "docs" / "data" / "v2.json").write_text(json.dumps(site, separators=(",", ":")))
-    print("v2_paths:", {k: len(v["pts"]) for k, v in g["runs"].items()}, "| site keys:", list(site),
-          round((ROOT / "docs" / "data" / "v2.json").stat().st_size / 1e3), "kB")
+    out = ROOT / "docs" / "data" / f"{P.GEN}.json"
+    out.write_text(json.dumps(site, separators=(",", ":")))
+    print(f"{P.GEN}_paths:", {k: len(v["pts"]) for k, v in g["runs"].items()}, "| site keys:", list(site),
+          round(out.stat().st_size / 1e3), "kB")
 
 
 if __name__ == "__main__":

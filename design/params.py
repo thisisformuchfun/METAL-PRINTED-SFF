@@ -29,7 +29,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 GPU_JSON = HERE / "data" / "gpu_pcb_layout.json"
@@ -331,6 +333,47 @@ V2 = dict(
                                          # easier to clear of powder and finish
     roughness_um=30.0,                   # equivalent sand-grain roughness of an as-printed bore [ASM]
 )
+
+# ----------------------------------------------------------------------------
+# V3: "fused heart, lean bones". Same machine, same canal route, same loop order as V2. What changes:
+#   - the pump top is printed into the upper frame segment: no heart organ, no heart sleeves, the canals run
+#     straight into the atrium and out of the volute (every cavity in it reshaped to print upright, world Z up)
+#   - wet bones are teardrops with a uniform 2 mm wall instead of 16 mm round bars
+#   - organ ducts 10 mm instead of 8; every sleeve 14/10 mm in a 14 mm H8 bore (one reamer for all twelve)
+#   - the monoblock inlet duct rides a 45-degree web where it leaves the block, so nothing prints on supports
+# The generation is picked per process: MARROW_GEN=v3 in the environment, or --v3 on a generator's command
+# line. Everything that differs between V2 and V3 is read from WET below.
+# ----------------------------------------------------------------------------
+V3 = dict(
+    V2,
+    gen="v3",
+    bone_r=7.0,                          # round part of a wet bone: 14 mm (2 mm wall round the 10 mm canal)
+    bone_wall=2.0,                       # uniform wall; where the canal has its teardrop roof, so does the bone
+    bone_teardrop=True,
+    duct_r=5.0, duct_bone_r=7.6,         # organ ducts: 10 mm teardrop bore, >= 1.6 mm wall at the roof
+    duct_drop=1.4,                       # duct centreline below the old port tops (V2: 2.4): keeps 3 mm over the gallery roof
+    duct_web=True,                       # where a duct leaves the organ body: a 45-degree web under it, not supports
+    sleeve_od=14.0, sleeve_id=10.0, sleeve_len=22.0, bore_pilot=13.4,
+    hilum_r=11.0,
+    oring_sleeve=(11.0, 1.5),            # two per sleeve, groove root 11.6 mm
+    heart_fused=True,                    # the pump top is part of the upper frame segment
+    dry_spine_r=6.0, rear_spine_r=6.0,
+)
+for _k in ("gpu_hilum", "mono_hilum", "heart_ports", "joints", "regions", "segments"):
+    V3[_k] = dict(V2[_k])
+V2["gen"] = "v2"
+V2.setdefault("bone_teardrop", False)
+V2.setdefault("duct_drop", 2.4)
+V2.setdefault("duct_web", False)
+V2.setdefault("heart_fused", False)
+V2.setdefault("sleeve_id", 8.0)
+
+GEN = "v3" if (os.environ.get("MARROW_GEN", "").lower() == "v3" or "--v3" in sys.argv) else "v2"
+WET = V3 if GEN == "v3" else V2          # the manifold generation this process builds and simulates
+NAMES = dict(                            # export names per generation
+    v2=dict(gpu_block="gpu_block_v2", monoblock="monoblock_v2", heart="heart_v2", frame="frame2_"),
+    v3=dict(gpu_block="gpu_block_v3", monoblock="monoblock_v3", heart=None, frame="frame3_"),
+)[GEN]
 
 MASSES = dict(  # kg, for FEA load cases  [ASM]
     gpu_pcb=GPU["mass_pcb_kg"], board=BOARD["mass_kg"], ram=0.08, psu=PSU["mass_kg"],

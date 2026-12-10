@@ -1,8 +1,10 @@
-"""Clearance checks for the V2 canal network:  /opt/venv/bin/python -m design.v2check [--plot]
+"""Clearance checks for the V2 canal network:  /opt/venv/bin/python -m design.v2check [--plot] [--v3]
 
   - canal to canal (different runs): centrelines >= 2 r + 4 mm, so at least 4 mm of metal between bores
   - wet bones to everything the machine carries (boards, blocks, riser, heart, pump, radiators, PSU,
     the screw holes of the board and GPU standoffs): bone surface >= 1.5 mm away
+  - V3 (pump top fused into the frame): the two canals that run into the heart are allowed inside the heart
+    body, which is now frame; against the pump motor they keep >= 2 mm of metal under the canal
 """
 from __future__ import annotations
 
@@ -13,7 +15,7 @@ import numpy as np
 from . import canals as C
 from . import params as P
 
-V = P.V2
+V = P.WET
 E = np.array([P.E_X, P.E_S, P.E_N])            # rows: e_x, e_s, e_n
 O = np.array(P.SHOW_O)
 
@@ -68,6 +70,8 @@ def dist_seg(pts, a, b):
 def check(verbose=True):
     R, T = C.runs()
     rb, rc = V["bone_r"], V["canal_r"]
+    if V["bone_teardrop"]:                       # the teardrop bone reaches higher on its roof side: take that everywhere
+        rb = max(rb, rc * V["canal_flat"] + V["bone_wall"])
     worst = []
     names = list(R)
     for i, a in enumerate(names):
@@ -76,9 +80,12 @@ def check(verbose=True):
             d = np.min(np.linalg.norm(A[:, None, :] - B[None, :, :], axis=2))
             ok = d >= 2 * rc + 4.0
             worst.append((f"canal {a}-{b}", d - (2 * rc + 4.0), ok))
+    fused = {k for k, r in R.items() if T[r["start"]]["fused"] or T[r["end"]]["fused"]}
     for name, kind, *data in keepouts():
         for k, r in R.items():
             pl = r["pl"]
+            if k in fused and name == "heart body":
+                continue
             if kind == "show":
                 d = dist_box(to_show(pl), *data)
             elif kind == "world":
@@ -88,7 +95,7 @@ def check(verbose=True):
             # the last few mm at an organ terminal are allowed to approach that organ
             dd = d[6:-6] if len(d) > 14 else d
             m = float(np.min(dd))
-            margin = m - (rb + 1.5)
+            margin = m - ((rc + 2.0) if (k in fused and name == "pump body") else (rb + 1.5))
             if margin < 0:
                 j = int(np.argmin(dd)) + (6 if len(d) > 14 else 0)
                 xs = to_show(pl[j:j + 1])[0]
@@ -140,4 +147,4 @@ def plot(path):
 if __name__ == "__main__":
     check()
     if "--plot" in sys.argv:
-        plot("build/v2/canals.png")
+        plot(f"build/{P.GEN}/canals.png")

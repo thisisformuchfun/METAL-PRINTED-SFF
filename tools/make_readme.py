@@ -177,6 +177,71 @@ if r_full and "budget" in r_full:
     budget_rows = "\n".join(f"| {n} | {a[1]:.1f} | {b[1]:.1f} |" for n, a, b in zip(names, g_, c_))
     budget_rows += f"\n| **Hottest point** | **{sum(v for _, v in g_):.1f} C** | **{sum(v for _, v in c_):.1f} C** |"
 
+# ---------------------------------------------------------------- V3 (proposal; the default build stays V2)
+V3P = ROOT / "docs" / "data" / "v3.json"
+v3_section = ""
+if V3P.exists():
+    V3 = json.loads(V3P.read_text())
+    CMP = V3["compare"]
+    tbl = "\n".join(f"| {r['metric']} | {r['v2']} | {r['v3']} |" for r in CMP["rows"])
+    R3 = {r["metric"]: r for r in CMP["rows"]}
+    C3 = V3["cost"]["builds"]["v3_alu"]
+    d3 = V3["cost"]["delta_v3_vs_v2"]["total"]
+    sf3 = min(c["sf"] for c in V3["fea"]["AlSi10Mg"]["cases"])
+    v3_top = grid([
+        cell(f"{M}/v3_hero.jpg", "<b>V3.</b> Same machine; the pump top is now part of the frame.", None, "58%"),
+        cell(f"{M}/v3_heart_ghost.jpg", "<b>Fused heart.</b> Two canals run straight into the pump top: no sleeves.", None, "42%"),
+    ], per=2)
+    v3_more = grid([
+        cell(f"{M}/v3_heart.jpg", "<b>Pump top in the frame.</b> The DDC pump bolts to the upper segment."),
+        cell(f"{M}/v3_frame.jpg", "<b>The V3 frame.</b> Teardrop wet bones with a 2 mm wall."),
+        cell(f"{M}/v3_ghost.jpg", "<b>Marrow, V3.</b> The frame as glass, the coolant lit."),
+    ])
+    v3_section = f"""## V3 proposal: fused heart, lean bones
+
+**A proposal, not the default build.** V2 stays the build the site, the print files list and the kits describe. V3 sits
+next to it (`--v3` on the same generators, `sim/v3/`), and every number below is simulated or estimated, like V2's.
+
+{v3_top}
+
+Three directions were weighed ([`design/V3.md`](design/V3.md)): open up the plumbing only, fuse and slim the frame, or
+fit bigger radiators. V3 is the second, with the first folded in, because it is the only one that removes seals, bores
+and supports as well as pressure drop:
+
+- **The pump top is printed into the upper frame segment.** No heart organ, no heart sleeves: canal H runs straight into
+  the atrium floor and canal P out of the volute's discharge. The atrium gets a 45-degree cone roof and the volute a
+  roof that starts 3 mm above the pump face (1.1 mm of metal over the O-ring groove), so they print upright in the
+  frame's orientation.
+- **Wet bones are teardrops with a uniform 2 mm wall** instead of 16 mm round bars.
+- **Organ ducts are 10 mm** instead of 8, and every sleeve is 14/10 mm in a 14 mm H8 bore: one reamer for all twelve.
+- **The monoblock's inlet duct rides a 45-degree web** where it leaves the block, so it no longer prints on supports.
+
+| | V2 | V3 |
+|---|---|---|
+{tbl}
+
+**What it buys.** {money(-d3[0])} to {money(-d3[1])} less than V2 ({money(C3['total_low'])}-{money(C3['total_high'])}), one print fewer, two
+sleeves and four bores fewer, nothing to cut out of a duct, and {R3['Plumbing dp at 5 L/min (kPa)']['v3']} kPa of plumbing
+loss at 5 L/min instead of {R3['Plumbing dp at 5 L/min (kPa)']['v2']}.
+
+**What it does not.** Cooling barely moves: the extra flow is worth a few tenths of a degree, because the slim radiators'
+air side, not the coolant flow, sets the coolant temperature. The CPU still sits at its limit at the synthetic full load.
+The frame weighs about the same: the slimmer bones save metal, and the pump top puts about as much back. It is also
+softer: the sideways load case bends it {R3['Frame FEA, 1 g down + 1 g sideways']['v3'].split(',')[0]} against V2's
+{R3['Frame FEA, 1 g down + 1 g sideways']['v2'].split(',')[0]} at the same mesh (1.25 mm voxels), with a safety factor on
+yield of {sf3:.1f} or more in every case. Both segments are still over JLC3DP's 250 mm surcharge line, the board layout is
+still representative, the power supply is still under MSI's 850 W minimum, and nothing has been pressure-tested.
+A pump-top defect now scraps a frame segment instead of a small organ.
+
+{v3_more}
+
+Print files: [`gpu_block_v3`](exports/print/gpu_block_v3.3mf), [`monoblock_v3`](exports/print/monoblock_v3.3mf),
+[`frame3_lower`](exports/print/frame3_lower.3mf), [`frame3_upper`](exports/print/frame3_upper.3mf), with the V2 M.2 sink.
+**Proposed next step:** make V3 the default build and re-price the kits from it, once someone has reviewed the fused
+pump top against a real DDC pump's face and impeller. Neither the default build nor the shop is changed here.
+
+"""
+
 # ---------------------------------------------------------------- V2: the frame is the manifold
 V2P = ROOT / "docs" / "data" / "v2.json"
 v2_section = ""
@@ -374,6 +439,7 @@ README = f"""<p align="center"><a href="{PAGES}/"><img src="docs/readme/banner.j
 <b><a href="{PAGES}/">Website</a></b> &nbsp;·&nbsp;
 <b><a href="{PAGES}/v2.html">3D</a></b> &nbsp;·&nbsp;
 <b><a href="#what-we-cut">What we cut</a></b> &nbsp;·&nbsp;
+<b><a href="#v3-proposal-fused-heart-lean-bones">V3</a></b> &nbsp;·&nbsp;
 <b><a href="#kits">Kits</a></b> &nbsp;·&nbsp;
 <b><a href="exports/print">Print files</a></b> &nbsp;·&nbsp;
 <b><a href="#before-you-order">Before you order</a></b> &nbsp;·&nbsp;
@@ -389,7 +455,7 @@ No tubes, one metal in the loop, six printed parts. Every one fits a 300 mm meta
 
 {v2_vitals}
 
-{v2_section}{kits}## V1: the first build
+{v2_section}{v3_section}{kits}## V1: the first build
 
 MARROW began with five 316L steel bones, four aluminium organs and a loop of five soft tubes and ten fittings. It is
 still a complete design, and its files are still here. Everything from here down to [Before you order](#before-you-order)

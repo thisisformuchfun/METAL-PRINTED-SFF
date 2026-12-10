@@ -1,6 +1,6 @@
 """MARROW V2 hydraulics - pressure drop of everything between the organs, read from the CAD curves.
 
-    /opt/venv/bin/python -m sim.v2.hydraulics
+    /opt/venv/bin/python -m sim.v2.hydraulics [--v3]
 
 In V1 the organs were joined by five soft tubes and ten G1/4 fittings. In V2 the coolant runs inside
 the frame: five canals (design/canals.py), six sleeves, four radiator adapters, the vertebra flanges,
@@ -13,7 +13,7 @@ loop model used a lump-sum allowance; both numbers are reported).
 Physics: Darcy-Weisbach with Colebrook friction on the hydraulic diameter of the real section (round, or
 the self-supporting teardrop); Idelchik's smooth-bend loss on top of the friction for every bend found
 in a polyline; K values for steps, sleeves, adapters and flanges (every K is flagged [ASM]).
-Output: sim/out/v2/hydraulics.json
+Output: sim/out/v2/hydraulics.json (with --v3 or MARROW_GEN=v3: the V3 manifold, sim/out/v3/hydraulics.json)
 """
 from __future__ import annotations
 
@@ -28,14 +28,14 @@ from design import hilum as HL
 from design import params as P
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT = ROOT / "sim" / "out" / "v2"
-V = P.V2
+OUT = ROOT / "sim" / "out" / P.GEN
+V = P.WET
 
 FLUID = dict(rho=1035.0, mu=1.45e-3)             # 30 % EG at ~40 C [ASM]
 ASSUME = dict(
     rough_am_um=V["roughness_um"],               # as-printed AlSi10Mg bore, unmachined [ASM]
     rough_tube_um=1.5,                           # PETG / acrylic tube [ASM]
-    sleeve_id=8.0,                               # 12/8 acrylic tube cut to 22 mm, an O-ring groove at each end
+    sleeve_id=V["sleeve_id"],                    # V2 12/8, V3 14/10 acrylic tube cut to 22 mm, an O-ring groove at each end
     k_sleeve=0.35,                               # bore step in + bore step out, on the sleeve velocity [ASM]
     adapter_id=7.5, k_adapter=0.45,              # G1/4 -> Ø12 spigot on each radiator port [ASM]
     k_flange=0.10,                               # O-ring counterbore step where a canal crosses a joint [ASM]
@@ -158,11 +158,13 @@ def v2_elements():
         row = [Element(f"{k} canal", L, A, Pw, eps, kb + nj * ASSUME["k_flange"],
                        f"{len(st['bends'])} bends, {nj} flange(s), {100 * fr:.0f} % teardrop")]
         for end in (r["start"], r["end"]):
+            if T[end]["fused"]:
+                continue                          # V3: the canal runs straight into the fused heart (its losses are k_heart)
             if end.startswith("rad"):
-                row.append(Element(f"{k} adapter ({end})", 18.0, a_ad, p_ad, 5.0, ASSUME["k_adapter"], "G1/4 -> Ø12 spigot"))
+                row.append(Element(f"{k} adapter ({end})", 18.0, a_ad, p_ad, 5.0, ASSUME["k_adapter"], f"G1/4 -> Ø{V['sleeve_od']:.0f} spigot"))
             else:
                 row.append(Element(f"{k} sleeve ({end})", V["sleeve_len"], a_sl, p_sl, ASSUME["rough_tube_um"], ASSUME["k_sleeve"],
-                                   "12/8 acrylic, O-ring each end"))
+                                   f"{V['sleeve_od']:.0f}/{V['sleeve_id']:.0f} acrylic, O-ring each end"))
         els[k] = row
     # organ ducts (V1's port bosses are inside the CHT results; these are what V2 adds on top)
     from design import gpu_block as GB
@@ -176,10 +178,11 @@ def v2_elements():
             L = float(np.linalg.norm(np.diff(pl, axis=0), axis=1).sum()) + V["bore_depth"]
             kb, st = bends_k(pl, 2 * V["duct_r"])
             org.append(Element(f"{name} duct ({pk})", L, a_du, p_du, eps, kb + ASSUME["k_knot"], f"{len(st['bends'])} bends + knot turn"))
-    pl = np.array(HT.sdf.polyline(HT.DISCHARGE_V2, step=1.0, radius=8.0))
-    L = float(np.linalg.norm(np.diff(pl, axis=0), axis=1).sum())
-    kb, st = bends_k(pl, 2 * V["duct_r"])
-    org.append(Element("heart discharge duct", L, a_du, p_du, eps, kb + 0.5, f"{len(st['bends'])} bends + turn into the back face"))
+    if not V["heart_fused"]:                      # V3: the discharge is the start of canal P, counted there
+        pl = np.array(HT.sdf.polyline(HT.DISCHARGE_V2, step=1.0, radius=8.0))
+        L = float(np.linalg.norm(np.diff(pl, axis=0), axis=1).sum())
+        kb, st = bends_k(pl, 2 * V["duct_r"])
+        org.append(Element("heart discharge duct", L, a_du, p_du, eps, kb + 0.5, f"{len(st['bends'])} bends + turn into the back face"))
     els["organs"] = org
     return els
 
@@ -221,7 +224,7 @@ def main(q_ref=5.0):
     v1 = v1_elements()
     a_round, p_round = section(V["canal_r"], False)
     a_tear, p_tear = section(V["canal_r"], True)
-    res = dict(assumptions=ASSUME, fluid=FLUID, q_ref_lpm=q_ref,
+    res = dict(gen=P.GEN, assumptions=ASSUME, fluid=FLUID, q_ref_lpm=q_ref,
                canal_section=dict(round_area_mm2=round(a_round, 1), teardrop_area_mm2=round(a_tear, 1),
                                   teardrop_dh_mm=round(4 * a_tear / p_tear, 2)),
                v2={k: [e.row(q_ref) for e in grp] for k, grp in v2.items()},
@@ -234,7 +237,7 @@ def main(q_ref=5.0):
     (OUT / "hydraulics.json").write_text(json.dumps(res, indent=1))
     print(f"canal section: round {a_round:.1f} mm2, teardrop {a_tear:.1f} mm2 (Dh {4 * a_tear / p_tear:.2f} mm)")
     print(f"at {q_ref} L/min:")
-    for tag, els in (("V2", v2), ("V1", v1)):
+    for tag, els in ((P.GEN.upper(), v2), ("V1", v1)):
         for k, grp in els.items():
             for e in grp:
                 r = e.row(q_ref)

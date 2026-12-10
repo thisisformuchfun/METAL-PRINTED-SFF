@@ -16,6 +16,11 @@ direction in which each organ's take-off and return branches leave the spine wit
 Every run is a list of WORLD control points (mm); the CAD smooths them into a dense polyline and
 uses the same curve for the bone (outer) and the canal (inner), so the hydraulic model reads the
 exact geometry that gets printed. Each end is a terminal: a reamed bore facing an organ's port.
+
+V3 (params.WET["heart_fused"]): the pump top is part of the upper frame segment, so the two heart ends
+are not terminals but junctions inside it. H runs straight into the bottom of the atrium, and P starts in
+the volute's tangential discharge and runs left, in front of the pump face, before it turns back to the
+spine (behind the face is the pump motor). Every other run is the V2 route.
 """
 from __future__ import annotations
 
@@ -24,7 +29,7 @@ import numpy as np
 from . import params as P
 from . import sdf
 
-V = P.V2
+V = P.WET
 FX = V["spine_x"]
 RY = V["rear_y"]
 EX, ES, EN = np.array(P.E_X), np.array(P.E_S), np.array(P.E_N)
@@ -81,6 +86,12 @@ def terminals():
         T[name] = dict(face=np.array([xr, yf, z]), dir=np.array([0.0, -1.0, 0.0]), organ=name[:4], port=name[5:])
     for t in T.values():
         t["bottom"] = t["face"] - t["dir"] * dep           # where the reamed bore meets the canal
+        t["fused"] = False
+    if V["heart_fused"]:
+        # no bores at the heart: the canal ends inside it (H in the atrium floor, P in the volute discharge)
+        hi = V["heart_ports"]["inlet"]
+        T["heart_inlet"].update(face=heart(hi[0], hi[1], HEART_ATRIUM_Z), bottom=heart(hi[0], hi[1], HEART_ATRIUM_Z), fused=True)
+        T["heart_outlet"].update(face=heart(*HEART_DISCHARGE), bottom=heart(*HEART_DISCHARGE), dir=np.array(P.E_X), fused=True)
     return T
 
 
@@ -92,6 +103,8 @@ def into(t, extra=8.0):
 # ----------------------------------------------------------------------------
 # runs
 # ----------------------------------------------------------------------------
+HEART_ATRIUM_Z = 16.5                                    # heart frame: just inside the atrium floor (13.5)
+HEART_DISCHARGE = (-14.0, -17.6, 5.8)                    # heart frame: inside the volute's tangential discharge
 XR = P.RAD["core"][0] / 2 - P.RAD["tank_len"] / 2      # 128.75: radiator end-tank ports
 YA = P.RAD["y_rear"] + 19.0                              # aorta centreline, behind the radiators
 KZ = 13.0                                                # keel height
@@ -125,12 +138,20 @@ def runs():
     # H: monoblock outlet -> spine head -> front spine (down) -> heart inlet
     R["H"] = dict(start="mono_outlet", end="heart_inlet", pts=ent("mono_outlet", 6.0) + [
         S(-14, 365, 4.0), S(4, 356, -17.0), F(346), F(298), S(26, 293.5, -24.0), S(70, 297.5, -14.0)]
-        + ent("heart_inlet", 5.0)[::-1])
+        + ([heart(*V["heart_ports"]["inlet"], 2.0), T["heart_inlet"]["bottom"]] if V["heart_fused"] else ent("heart_inlet", 5.0)[::-1]))
     # P: heart outlet -> front spine (down) -> behind the board's corner -> out through the gap right of the
     #    board -> 4090 inlet
-    R["P"] = dict(start="heart_outlet", end="gpu_inlet", pts=ent("heart_outlet", 5.0) + [
-        S(56, 276, -19.0), S(30, 264, -24.0), F(250), F(222), F(188), S(46, 191, -26.0), S(54, 172, -9.0)]
-        + ent("gpu_inlet", 2.0)[::-1])
+    if V["heart_fused"]:
+        # V3: out of the volute discharge, left in front of the pump face (rising off it), round the pump's
+        # left edge, back to the spine above the J1 flange, then the V2 route down to the 4090
+        R["P"] = dict(start="heart_outlet", end="gpu_inlet", pts=[
+            T["heart_outlet"]["bottom"], heart(-30.0, -16.5, 9.0), S(50, 225, 5.0), S(50, 236, -15.0), S(26, 266, -25.0), F(250), F(222),
+            F(188),
+            S(46, 191, -26.0), S(54, 172, -9.0)] + ent("gpu_inlet", 2.0)[::-1])
+    else:
+        R["P"] = dict(start="heart_outlet", end="gpu_inlet", pts=ent("heart_outlet", 5.0) + [
+            S(56, 276, -19.0), S(30, 264, -24.0), F(250), F(222), F(188), S(46, 191, -26.0), S(54, 172, -9.0)]
+            + ent("gpu_inlet", 2.0)[::-1])
     for r in R.values():
         r["pl"] = sdf.polyline(r["pts"], step=1.5, radius=r.get("bend_r", 12.0))
     return R, T

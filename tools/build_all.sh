@@ -37,6 +37,20 @@ $PY -m sim.v2.loop_v2               # loop temperatures with that plumbing
 $PY -m sim.v2.frame2_fea 1.5        # frame FEA, AlSi10Mg and 316L
 $PY -m sim.v2.cost
 $PY -m sim.v2.site_data             # build/v2_paths.json for Blender, docs/data/v2.json for the site
+$PY -m sim.v2.frame2_fea 1.25 AlSi10Mg   # V2 again at 1.25 mm voxels, to compare with V3's thinner bones like for like
+
+# 2c. V3: fused heart, lean bones (same generators with --v3; nothing in the default build or the shop changes)
+for p in gpu_block monoblock; do $PY -m design.$p 0.25 --v3; done
+$PY -m design.frame2 0.5 --v3
+PYTHONPATH=. $PY tools/export_3mf.py gpu_block_v3 monoblock_v3 frame3_lower frame3_upper
+$PY -m design.v2check --v3
+PYTHONPATH=. $PY tools/check_interference.py --v3
+$PY -m sim.v2.hydraulics --v3       # -> sim/out/v3/hydraulics.json
+$PY -m sim.v2.loop_v2 --v3          # -> sim/out/v3/loop.json
+$PY -m sim.v2.frame2_fea 1.25 AlSi10Mg --v3
+$PY -m sim.v3.cost
+$PY -m sim.v3.compare               # V2 vs V3 table, sim/out/v3/compare.json
+$PY -m sim.v3.site_data             # docs/data/v3.json for the site
 
 # 3. Scene, stills, film (long: path tracing on CPU)
 $BLENDER -b --python render/build_blend.py -- hero
@@ -62,6 +76,10 @@ $BLENDER -b build/marrow_v2_hero.blend --python render/shots.py -- still v2_fram
 $BLENDER -b build/marrow_v2_hero.blend --python render/exploded.py -- still v2_exploded --table explode_v2 --res 1920x1080 --spp 64 \
     --tz 270 --dist 2900 --tx -60 --el 14
 $BLENDER -b --python render/still_parts.py -- organs_v2
+# V3 proposal stills
+$BLENDER -b --python render/build_blend.py -- hero v3
+$BLENDER -b build/marrow_v3_hero.blend --python render/shots.py -- still v3_hero v3_ghost v3_heart v3_heart_ghost v3_frame \
+    --res 1600x900 --spp 64 --exposure 0.25 --out build/v3_stills
 (cd media/score && $PY score.py)
 PYTHONPATH=. $PY media/film/simviz.py
 $PY media/film/make_film.py

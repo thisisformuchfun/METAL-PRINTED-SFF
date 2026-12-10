@@ -1,0 +1,101 @@
+{
+ "name": "frame3_upper",
+ "material": "AlSi10Mg",
+ "frame": "world",
+ "voxel_mm": 0.5,
+ "volume_cm3": 274.43,
+ "mass_g": 732.7,
+ "bbox_mm": [
+  269.0,
+  200.4,
+  292.8
+ ],
+ "bbox_lo": [
+  -129.26,
+  112.58,
+  100.05
+ ],
+ "bbox_hi": [
+  139.74,
+  312.99,
+  392.82
+ ],
+ "fits_envelope": true,
+ "longest_mm": 292.8,
+ "cost_usd_jlc_pcbway": [
+  290.9,
+  411.65
+ ],
+ "print_stl": {
+  "faces": 500000,
+  "watertight": true,
+  "topology": {
+   "faces": 500000,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "non_manifold_vertices": 0,
+   "components": 1,
+   "watertight": true
+  },
+  "mesh_volume_cm3": 273.67
+ },
+ "surface_area_cm2": 1427.6,
+ "checks": {
+  "pieces": [
+   {
+    "run": "K",
+    "leaks": false,
+    "length_mm": 170.7
+   },
+   {
+    "run": "R",
+    "leaks": false,
+    "length_mm": 88.0
+   },
+   {
+    "run": "M",
+    "leaks": false,
+    "length_mm": 302.8
+   },
+   {
+    "run": "H",
+    "leaks": false,
+    "length_mm": 225.9
+   },
+   {
+    "run": "P",
+    "leaks": false,
+    "length_mm": 128.9
+   }
+  ],
+  "crosstalk": false,
+  "any_leak": false,
+  "joined_HP": true,
+  "islands_removed_voxels": 0,
+  "terminals": [
+   "mono_inlet",
+   "mono_outlet",
+   "radA_hi",
+   "radA_lo",
+   "radB_hi",
+   "radB_lo"
+  ],
+  "fused_heart": {
+   "atrium_ml": 40.8,
+   "junctions": [
+    "H -> atrium floor",
+    "volute discharge -> P"
+   ]
+  },
+  "joints": {
+   "J1": {
+    "z": 228.0,
+    "role": "upper"
+   },
+   "J4": {
+    "z": 100.0,
+    "role": "upper"
+   }
+  }
+ }
+}

@@ -40,9 +40,9 @@ Z_BOSS = Z_ROOF1 + B["skin_h"] + 0.3
 WING_TOP = B["wing_top"]
 CX, CY = G["centre"]
 # V2: knots + ducts to a hilum on the top edge (see design/hilum.py)
-Z_DUCT = Z_BOSS - 2.4                    # duct centreline, just under the old port tops
-Z_V2_TOP = max(Z_DUCT + P.V2["duct_bone_r"], P.V2["gpu_hilum"]["z"] + P.V2["hilum_r"]) + 0.5
-V2_PORTS = {k: dict(knot=B[k], solid_z=Z_ROOF1 - 1.0, wet_z=Z_GAL1 - 1.0, hilum=P.V2["gpu_hilum"][k]) for k in ("inlet", "outlet")}
+Z_DUCT = Z_BOSS - P.WET["duct_drop"]                    # duct centreline, just under the old port tops
+Z_V2_TOP = max(Z_DUCT + P.WET["duct_bone_r"], P.WET["gpu_hilum"]["z"] + P.WET["hilum_r"]) + 0.5
+V2_PORTS = {k: dict(knot=B[k], solid_z=Z_ROOF1 - 1.0, wet_z=Z_GAL1 - 1.0, hilum=P.WET["gpu_hilum"][k]) for k in ("inlet", "outlet")}
 
 
 def plan2(x, y):
@@ -215,7 +215,7 @@ def build(h=0.25, verbose=True, v2=False):
     # along the cell boundaries -> a tessellated, shell-like relief carved from gyroid.
     seeds = sdf.hex_seeds((14.0, -1.0), (229.0, 128.5), B.get("voronoi_cell", 27.0), seed=7)
     pillow = 0.10 + 0.90 * smooth(sdf.voronoi2_edge(xk, yk, seeds) / 4.2)
-    ss = P.V2["skin_scale"] if v2 else 1.0           # V2 (lean): the skin at a fraction of its V1 height
+    ss = P.WET["skin_scale"] if v2 else 1.0           # V2 (lean): the skin at a fraction of its V1 height
     top_w = WING_TOP + 1.3 + 5.4 * ss * smooth(-p2k / 9.0) * pillow
     top_c = Z_ROOF1 + 1.6 + (B["skin_h"] - 1.6) * ss * smooth(-cok / 11.0) * pillow
     env_w = np.maximum(p2k + 1.0, np.maximum(zs0 - zk, zk - top_w))
@@ -239,7 +239,7 @@ def build(h=0.25, verbose=True, v2=False):
     tap = P.LOOP["port_tap"] / 2
     if v2:
         from . import hilum as HL
-        zh = P.V2["gpu_hilum"]["z"]
+        zh = P.WET["gpu_hilum"]["z"]
         paths = HL.add_hilum(f, grid, V2_PORTS, Z_DUCT, zh, fin_floor=WING_TOP - 0.5)
         HL.cut_hilum(f, grid, V2_PORTS, paths, zh)
         tm("V2 hilum: knots, ducts, bosses, bores")
@@ -304,7 +304,7 @@ def analyse_v2(f, grid):
     h = grid.h
     x, y, z = grid.coords()
     void = f >= 0
-    g = P.V2["gpu_hilum"]
+    g = P.WET["gpu_hilum"]
     faces = np.zeros_like(void)
     for k in ("inlet", "outlet"):
         xh, yf = g[k]
@@ -376,7 +376,7 @@ def main(h=0.25, do_export=True, v2=False):
     f, grid, info = build(h=h, v2=v2)
     print(json.dumps(info, indent=1))
     if do_export and v2:
-        meta = part.export_part("gpu_block_v2", f, grid, "AlSi10Mg", "gpu", extra=dict(checks=info),
+        meta = part.export_part(P.NAMES["gpu_block"], f, grid, "AlSi10Mg", "gpu", extra=dict(checks=info),
                                 print_faces=1_100_000, web_faces=170_000, hero_faces=4_500_000)
         print(json.dumps({k: meta[k] for k in ("volume_cm3", "mass_g", "bbox_mm", "cost_usd_jlc_pcbway")}))
     elif do_export:
@@ -392,4 +392,4 @@ def main(h=0.25, do_export=True, v2=False):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     hh = float(args[0]) if args else 0.25
-    main(h=hh, do_export=("--noexport" not in sys.argv), v2=("--v2" in sys.argv))
+    main(h=hh, do_export=("--noexport" not in sys.argv), v2=("--v2" in sys.argv or P.GEN == "v3"))
