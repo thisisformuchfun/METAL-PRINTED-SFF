@@ -31,6 +31,8 @@ jpg $S/macro_tube.png   docs/media/macro_tube.jpg    1600
 # (the exploded views and the assembly loop are cropped and written by tools/make_readme_media.py)
 # V2 (the frame as the manifold): render/shots.py v2_* and render/exploded.py --table explode_v2
 jpg $S/v2_hero.png       docs/media/v2_hero.jpg       1920 2
+# V3 proposal stills (build/marrow_v3_hero.blend, rendered into build/v3_stills)
+for n in v3_hero v3_ghost v3_heart v3_heart_ghost v3_frame; do jpg build/v3_stills/$n.png docs/media/$n.jpg 1600; done
 jpg $S/v2_hero_wide.png  docs/media/v2_hero_wide.jpg  1920 2     # the site's hero (V2 is the default build)
 for n in v2_ghost v2_ghost_rear v2_rear v2_hilum v2_vertebra v2_frame organs_v2; do jpg $S/$n.png docs/media/$n.jpg 1600; done
 # the exploded still is framed wide: crop it to the parts (and off the floor's edge)

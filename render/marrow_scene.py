@@ -251,11 +251,18 @@ PRINTED_V2 = [
 ]
 
 
+# V3: the pump top is printed into the upper frame segment, so there is no heart organ
+PRINTED_V3 = [
+    ("gpu_block_v3", M_GPU, "alu"), ("monoblock_v3", M_BOARD, "alu"), ("m2_sink", M_BOARD, "alu"),
+    ("frame3_lower", None, "alu_frame"), ("frame3_upper", None, "alu_frame"),
+]
+
+
 def add_printed(lod="hero", only=None, variant="v1"):
     mats = materials()
     coll = collection("printed")
     objs = {}
-    for name, M, mk in (PRINTED_V2 if variant == "v2" else PRINTED):
+    for name, M, mk in {"v2": PRINTED_V2, "v3": PRINTED_V3}.get(variant, PRINTED):
         if only and name not in only:
             continue
         p = BUILD / f"{name}_{lod}.ply"
@@ -508,7 +515,7 @@ def add_components(variant="v1"):
     for i, zc in enumerate(R["centres_z"]):
         rad = pc_parts.build_radiator_240(L)
         M_rad = Matrix.Translation(Vector((0, R["y_core0"] + R["core"][1] / 2, zc)))
-        if variant == "v2":           # V2: turned so the ports face the rear spine (mirror in y about the core)
+        if variant in ("v2", "v3"):   # V2/V3: turned so the ports face the rear spine (mirror in y about the core)
             M_rad = M_rad @ Matrix.Scale(-1.0, 4, (0.0, 1.0, 0.0))
         place(rad, M_rad)
         out[f"rad{i}"] = rad
@@ -696,8 +703,8 @@ def render_still(path, **kw):
     print("RENDERED", path, flush=True)
 
 
-def v2_paths():
-    return json.loads((BUILD / "v2_paths.json").read_text())
+def v2_paths(variant="v2"):
+    return json.loads((BUILD / f"{variant}_paths.json").read_text())
 
 
 def add_torus(name, centre, axis, R, r, mat, coll):
@@ -712,28 +719,30 @@ def add_torus(name, centre, axis, R, r, mat, coll):
     return o
 
 
-def add_v2_plumbing():
+def add_v2_plumbing(variant="v2"):
     """Sleeves (clear acrylic, ruby core, an O-ring near each end) at every organ terminal, black-nickel G1/4
     adapters at the radiator ports, and the coolant inside the canals (hidden unless a shot asks for it)."""
-    d = v2_paths()
+    d = v2_paths(variant)
     mats = materials()
     coll = collection("v2_plumbing")
     out = {}
     so, si = d["sleeve"]["od"] / 2, d["sleeve"]["id"] / 2
     for k, t in d["terminals"].items():
+        if t["kind"] == "fused":                  # V3: the canal runs straight into the pump top, nothing to draw
+            continue
         a, b = Vector(t["sleeve"][0]), Vector(t["sleeve"][1])
         ax = (b - a).normalized()
         if t["kind"] == "sleeve":
             out["sleeve_" + k] = add_cylinder("sleeve_" + k, a, b, so, mats["acrylic"], coll, verts=48)
             out["sleeve_core_" + k] = add_cylinder("sleeve_core_" + k, a + ax * 0.3, b - ax * 0.3, si - 0.05, mats["coolant"], coll, verts=32)
             for j, u in enumerate((3.5, (b - a).length - 3.5)):
-                add_torus(f"oring_{k}_{j}", a + ax * u, ax, 5.55, 0.75, mats["rubber"], coll)
+                add_torus(f"oring_{k}_{j}", a + ax * u, ax, so - 0.45, 0.75, mats["rubber"], coll)
         else:
             face = Vector(t["face"])
             y0 = L["rad"]["y_rear"]
             p0 = Vector((face.x, y0, face.z))
             out["adapter_" + k] = add_cylinder("adapter_" + k, p0, p0 + Vector((0, 4.0, 0)), 8.6, mats["fitting"], coll, verts=6)
-            add_cylinder("adapter_neck_" + k, p0 + Vector((0, 4.0, 0)), face + Vector((0, 0.4, 0)), 6.0, mats["fitting"], coll, verts=40)
+            add_cylinder("adapter_neck_" + k, p0 + Vector((0, 4.0, 0)), face + Vector((0, 0.4, 0)), so, mats["fitting"], coll, verts=40)
     # marrow: the coolant in the canals, as curves with a round bevel
     mcoll = collection("v2_marrow")
     for k, r in d["runs"].items():
@@ -762,8 +771,8 @@ def build(lod="hero", components=True, tubes=True, floor=True, only=None, cables
     if components:
         add_components(variant=variant)
         add_fasteners()
-        if variant == "v2":
-            add_v2_plumbing()
+        if variant in ("v2", "v3"):
+            add_v2_plumbing(variant)
         elif tubes:
             add_loop()
         if cables:

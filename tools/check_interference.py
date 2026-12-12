@@ -1,8 +1,10 @@
 """Interference check: printed frame segments against the keep-out volumes of the hardware they carry.
-    /opt/venv/bin/python tools/check_interference.py [--v2]
+    /opt/venv/bin/python tools/check_interference.py [--v2 | --v3]
 Reports metal volume (mm3) of each segment found inside each keep-out box (0 = clear).
---v2 checks the V2 manifold frame (design/frame2.py) instead of the V1 skeleton."""
+--v2 checks the V2 manifold frame (design/frame2.py) instead of the V1 skeleton; --v3 the V3 one (the same module
+with the pump top printed in: its mating face sits on the pump box, which must stay empty)."""
 import json
+import pathlib
 import sys
 
 import numpy as np
@@ -54,7 +56,7 @@ def near_boss(x, y, z):
     return m
 
 
-V2 = "--v2" in sys.argv
+V2 = "--v2" in sys.argv or P.GEN == "v3"
 if V2:
     from design import frame2 as F2
     SEGS = {name: (lambda h, name=name: F2.build(name, h)[:2]) for name in F2.SEGMENTS}
@@ -70,3 +72,7 @@ for name, fn in SEGS.items():
 print(json.dumps(out, indent=1))
 bad = {(a, b): v for a, d in out.items() for b, v in d.items() if v > 0}
 print("INTERFERENCES:" if bad else "no interference", bad if bad else "")
+if V2:                                   # the V2 / V3 comparison reads this
+    od = pathlib.Path(__file__).resolve().parent.parent / "sim" / "out" / P.GEN
+    od.mkdir(parents=True, exist_ok=True)
+    (od / "interference.json").write_text(json.dumps(dict(volumes_mm3=out, clear=not bad), indent=1))

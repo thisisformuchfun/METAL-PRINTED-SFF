@@ -13,6 +13,20 @@
   "mf3_mb": 8.8,
   "volume_cm3": 233.94
  },
+ "frame3_lower": {
+  "faces": 500000,
+  "watertight": true,
+  "stl_mb": 25.0,
+  "mf3_mb": 9.1,
+  "volume_cm3": 186.15
+ },
+ "frame3_upper": {
+  "faces": 500000,
+  "watertight": true,
+  "stl_mb": 25.0,
+  "mf3_mb": 8.8,
+  "volume_cm3": 273.67
+ },
  "frame_cervical": {
   "faces": 161636,
   "watertight": true,
@@ -62,6 +76,13 @@
   "mf3_mb": 17.6,
   "volume_cm3": 183.55
  },
+ "gpu_block_v3": {
+  "faces": 1099972,
+  "watertight": true,
+  "stl_mb": 55.0,
+  "mf3_mb": 17.6,
+  "volume_cm3": 187.02
+ },
  "heart": {
   "faces": 500000,
   "watertight": true,
@@ -96,5 +117,12 @@
   "stl_mb": 45.0,
   "mf3_mb": 12.1,
   "volume_cm3": 86.71
+ },
+ "monoblock_v3": {
+  "faces": 899980,
+  "watertight": true,
+  "stl_mb": 45.0,
+  "mf3_mb": 12.2,
+  "volume_cm3": 89.3
  }
 }

@@ -13,7 +13,7 @@ import numpy as np
 from . import params as P
 from . import sdf
 
-V = P.V2
+V = P.WET
 
 
 def duct_path(knot_xy, z_d, hil_xy, z_h):
@@ -52,12 +52,67 @@ def add_hilum(f, grid, ports, z_d, z_h, fin_floor=None, fin_keep=None):
                     continue
                 sdf.add_capsule(f, grid, (a[0], a[1], fin_floor), (b[0], b[1], fin_floor), 1.2, k=0.0)
                 sdf.apply(f, grid, lo, hi, lambda X, Y, Z, a=a, b=b: _fin(X, Y, Z, a, b, fin_floor), op="union", k=1.5)
+        if fin_floor is not None and fin_keep is not None:
+            add_webs(f, grid, name, pl, fin_keep, fin_floor)
         # hilum boss: round boss along +y, flat face at y_face
         y0 = yf - V["bore_depth"] - 7.0
         sdf.apply(f, grid, (xh - rh, y0, z_h - rh), (xh + rh, yf, z_h + rh),
                   lambda X, Y, Z, xh=xh, yf=yf, y0=y0: sdf.smax(sdf.capsule(X, Y, Z, (xh, y0, z_h), (xh, yf + rh, z_h), rh), Y - yf, 0.6),
                   op="union", k=2.5)
     return paths
+
+
+WEBS = []          # per duct: the stretches with nothing under them, and how each was carried (read by the organs' checks)
+
+
+def add_webs(f, grid, name, pl, fin_keep, z_floor):
+    """Where a duct leaves the organ body (fin_keep False) nothing is under it to grow a fin from. V2 printed
+    those stretches on supports. V3 (WET["duct_web"]) hangs a 2.4 mm web under them whose underside rises at
+    45 degrees from the body on either side, so it prints like the fins. Records every stretch in WEBS."""
+    pl = np.asarray(pl, float)
+    sup = np.array([bool(fin_keep(p[0], p[1])) for p in pl])
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pl[:, :2], axis=0), axis=1))])
+    i = 0
+    while i < len(pl):
+        if sup[i] or i == 0:
+            i += 1
+            continue
+        j = i
+        while j < len(pl) and not sup[j]:
+            j += 1
+        if j >= len(pl):                         # runs off the end (the hilum boss carries it): not a bridge
+            break
+        a0, a1 = i - 1, j                         # last supported sample before, first after
+        span = s[a1] - s[a0]
+        e = np.minimum(s[a0:a1 + 1] - s[a0], s[a1] - s[a0:a1 + 1])
+        zb = pl[a0:a1 + 1, 2] - V["duct_bone_r"]
+        z_anchor = float(np.min(zb - e))
+        rec = dict(duct=name, span_mm=round(float(span), 1), webbed=bool(V["duct_web"]),
+                   web_root_z=round(z_anchor, 1) if V["duct_web"] else None)
+        if V["duct_web"]:
+            zu = z_anchor + e
+            for k in range(a0, a1):
+                pa, pb = pl[k], pl[k + 1]
+                lo = np.minimum(pa, pb) - [1.6, 1.6, 0]
+                hi = np.maximum(pa, pb) + [1.6, 1.6, 0]
+                lo[2] = min(zu[k - a0], zu[k + 1 - a0]) - 0.5
+                hi[2] = max(pa[2], pb[2])
+                sdf.apply(f, grid, lo, hi, lambda X, Y, Z, pa=pa, pb=pb, za=zu[k - a0], zz=zu[k + 1 - a0]: _web(X, Y, Z, pa, pb, za, zz),
+                          op="union", k=1.5)
+        WEBS.append(rec)
+        i = j
+    return WEBS
+
+
+def _web(X, Y, Z, a, b, za, zb):
+    """Wall 2.4 mm thick under segment a-b, its underside going linearly from za to zb."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    ll = max(dx * dx + dy * dy, 1e-9)
+    t = np.clip(((X - a[0]) * dx + (Y - a[1]) * dy) / ll, 0, 1)
+    d2 = np.sqrt((X - a[0] - t * dx) ** 2 + (Y - a[1] - t * dy) ** 2)
+    ztop = a[2] + t * (b[2] - a[2])
+    zbot = za + t * (zb - za)
+    return np.maximum(d2 - 1.2, np.maximum(zbot - Z, Z - ztop)).astype(np.float32)
 
 
 def _fin(X, Y, Z, a, b, z0):

@@ -9,8 +9,12 @@ Same solver as V1 (sim/fea/frame_fea.py: voxel hex-8 elements, AMG-CG, same thre
     - the crown lifted at the loop's highest point (the bleed boss)
 and two metals: AlSi10Mg (the default: one metal in the whole loop) and 316L (the option).
 
-    /opt/venv/bin/python -m sim.v2.frame2_fea [voxel_mm=1.5] [AlSi10Mg|316L ...]
-Outputs: sim/out/v2/fea_summary_<metal>.json (+ fields)
+    /opt/venv/bin/python -m sim.v2.frame2_fea [voxel_mm=1.5] [AlSi10Mg|316L ...] [--v3]
+Outputs: sim/out/v2/summary_<metal>.json (+ fields); --v3 (or MARROW_GEN=v3): the V3 frame, sim/out/v3/. A voxel size
+other than 1.5 mm is added to the file name (summary_<metal>_1.25mm.json), so runs at two resolutions sit side by side.
+
+V3: the pump top is part of the frame, so its printed mass is frame self-weight; the pump motor and the coolant in
+the heart hang on the four M4 screw bosses of its mating face.
 """
 from __future__ import annotations
 
@@ -82,7 +86,7 @@ def voxelise_v2(hv):
 
 def canal_points(step=15.0):
     """(point, coolant mass kg) along every canal."""
-    a, _ = HY.section(P.V2["canal_r"], True)
+    a, _ = HY.section(P.WET["canal_r"], True)
     kg_per_mm = a * 1e-9 * HY.FLUID["rho"]
     R, _ = C.runs()
     out = []
@@ -98,15 +102,21 @@ def canal_points(step=15.0):
 def load_points_v2():
     L = []
     gp = F1.gpu_points()
-    m_gpu = P.GPU["mass_pcb_kg"] + meta_mass("gpu_block_v2", 0.554) + 0.0634 * 1.035 + 0.10
+    m_gpu = P.GPU["mass_pcb_kg"] + meta_mass(P.NAMES["gpu_block"], 0.554) + 0.0634 * 1.035 + 0.10
     for (x, s) in gp.values():
         L.append((F1.S(x, s, F1.N_GPU_PAD - 2.0), m_gpu / 4, "gpu"))
-    m_brd = P.BOARD["mass_kg"] + 0.08 + meta_mass("monoblock_v2", 0.244) + 0.0559 * 1.035 + 0.031 + 0.20
+    m_brd = P.BOARD["mass_kg"] + 0.08 + meta_mass(P.NAMES["monoblock"], 0.244) + 0.0559 * 1.035 + 0.031 + 0.20
     for (x, s) in F1.board_points():
         L.append((F1.S(x, s, F1.N_BRD_PAD - 2.0), m_brd / 4, "board"))
-    m_heart = 0.22 + meta_mass("heart_v2", 0.170) + 0.0631 * 1.035
-    for (x, s) in F2.heart_ears_v2():
-        L.append((F1.S(x, s, F1.N_HEART - 3.0), m_heart / 3, "heart"))
+    if P.WET["heart_fused"]:
+        from design import heart as HT
+        m_heart = 0.22 + 0.0631 * 1.035                   # pump motor + the coolant in the pump top (the top is frame)
+        for (sx, sy) in HT.SCREW:
+            L.append((np.array(C.heart(sx, sy, 2.0)), m_heart / 4, "heart"))
+    else:
+        m_heart = 0.22 + meta_mass("heart_v2", 0.170) + 0.0631 * 1.035
+        for (x, s) in F2.heart_ears_v2():
+            L.append((F1.S(x, s, F1.N_HEART - 3.0), m_heart / 3, "heart"))
     rz = F2.rad_z()
     outer_rows = list(rz) if P.V2["rad_mid_ribs"] else ["top", "bot"]
     pads = [(sx * 112.5, rz[k]) for k in outer_rows for sx in (-1, 1)] + [(sx * 7.5, rz[k]) for k in ("mid_lo", "mid_hi") for sx in (-1, 1)]
@@ -134,17 +144,20 @@ def main(hv=1.5, metals=("AlSi10Mg", "316L")):
     for m in metals:
         print(f"== {m} ==", flush=True)
         s = FEA.solve(hv, vox=voxelise_v2, loads_fn=load_points_v2, crown_pt=crown_point(), mat=METALS[m], out=out,
-                      parts=list(F2.SEGMENTS), tag=f"_{m}",
+                      parts=list(F2.SEGMENTS), tag=f"_{m}" + ("" if hv == 1.5 else f"_{hv:g}mm"),
                       notes=["vertebra flanges modelled as bonded where their faces meet (2 x M5 each)",
                              "coolant in the canals included as a distributed load",
-                             "voxel hex-8 mesh: a 16 mm wet bone with a 10 mm canal has ~2 elements through its wall at "
-                             "1.5 mm voxels, so stiffness is approximate (deflections likely under-predicted by 10-25 %)"])
+                             (f"voxel hex-8 mesh at {hv} mm: a 16 mm wet bone with a 10 mm canal has ~{3.0 / hv:.0f} elements "
+                              f"through its wall" if P.GEN == "v2" else
+                              f"voxel hex-8 mesh at {hv} mm: the V3 wet bones have a 2 mm wall, ~{2.0 / hv:.0f} elements through it")
+                             + ", so stiffness is approximate (deflections likely under-predicted by 10-25 %)"])
         res[m] = s
     return res
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    args = [a for a in args if not a.startswith("--")]
     hv = float(args[0]) if args and args[0][0].isdigit() else 1.5
     mets = [a for a in args if a in METALS] or ["AlSi10Mg", "316L"]
     main(hv, mets)
